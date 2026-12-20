@@ -1,0 +1,128 @@
+{
+ "url": "https://anungbowie.github.io/hargapas/",
+ "results": [
+  {
+   "name": "Manifest dapat diambil (200, JSON)",
+   "ok": true,
+   "info": "200 application/manifest+json; charset=utf-8"
+  },
+  {
+   "name": "start_url & scope di bawah base path",
+   "ok": true,
+   "info": "start_url=/hargapas/ scope=/hargapas/ id=/hargapas/"
+  },
+  {
+   "name": "name/short_name/display/theme_color/background_color",
+   "ok": true,
+   "info": "HargaPas standalone #6d28d9 #f6f3ff"
+  },
+  {
+   "name": "Ikon 192, 512, 512 maskable dideklarasikan",
+   "ok": true,
+   "info": "192x192:any, 512x512:any, 512x512:maskable"
+  },
+  {
+   "name": "Ikon icons/icon-192.png ada & ukurannya sesuai",
+   "ok": true,
+   "info": "200 192x192"
+  },
+  {
+   "name": "Ikon icons/icon-512.png ada & ukurannya sesuai",
+   "ok": true,
+   "info": "200 512x512"
+  },
+  {
+   "name": "Ikon icons/maskable-512.png ada & ukurannya sesuai",
+   "ok": true,
+   "info": "200 512x512"
+  },
+  {
+   "name": "Halaman tidak blank (root berisi konten)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "Service worker aktif & mengontrol, scope = base path",
+   "ok": true,
+   "info": "{\"scope\":\"https://anungbowie.github.io/hargapas/\",\"active\":\"activated\",\"script\":\"https://anungbowie.github.io/hargapas/sw.js\",\"controller\":true}"
+  },
+  {
+   "name": "Precache terisi",
+   "ok": true,
+   "info": "{\"keys\":[\"workbox-precache-v2-https://anungbowie.github.io/hargapas/\"],\"n\":23}"
+  },
+  {
+   "name": "Deep link /#/harga tampil (tab Harga, tidak blank)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "Info: GET sub-path tak dikenal (tanpa SW)",
+   "ok": true,
+   "info": "status 404 (hash routing, jadi sub-path tidak dipakai app)"
+  },
+  {
+   "name": "Offline: reload deep link #/harga tetap jalan",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "Offline: tab baru detail produk",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "Tidak ada respons 4xx/5xx",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "Tidak ada request ke origin lain",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "Tidak ada error JS",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "manifest": {
+  "name": "HargaPas – Kalkulator Harga Jual",
+  "short_name": "HargaPas",
+  "description": "Hitung HPP dan harga jual produk UMKM. Offline, data tersimpan di HP kamu.",
+  "start_url": "/hargapas/",
+  "display": "standalone",
+  "background_color": "#f6f3ff",
+  "theme_color": "#6d28d9",
+  "lang": "id",
+  "scope": "/hargapas/",
+  "id": "/hargapas/",
+  "orientation": "portrait",
+  "categories": [
+   "business",
+   "finance",
+   "productivity"
+  ],
+  "icons": [
+   {
+    "src": "icons/icon-192.png",
+    "sizes": "192x192",
+    "type": "image/png",
+    "purpose": "any"
+   },
+   {
+    "src": "icons/icon-512.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "any"
+   },
+   {
+    "src": "icons/maskable-512.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "maskable"
+   }
+  ]
+ }
+}

@@ -344,3 +344,24 @@ ol.howto li::marker { font-weight: 800; color: var(--primary); }
   .sticky-bar .sticky-wide .sticky-actions { margin: 0; flex: 0 0 auto; min-width: 300px; }
 }
 .screen-body.has-sticky { padding-bottom: calc(170px + var(--safe-bottom)); }
+
+/* ---------- perbaikan hasil audit ---------- */
+/* T3: angka di kartu produk tidak boleh terpotong "…" */
+.kv-value { white-space: normal; overflow: visible; text-overflow: clip; font-size: 0.92rem; line-height: 1.25; overflow-wrap: anywhere; }
+@media (max-width: 380px) { .kv { gap: 6px; } .kv-item { padding: 7px 8px; } .kv-value { font-size: 0.86rem; } }
+/* T7: target sentuh minimal 44 px */
+.btn-sm { min-height: 44px; }
+.chip, .step { min-height: 44px; }
+.seg button { min-height: 44px; }
+/* T8: tabel scroll bisa difokus keyboard */
+.table-scroll:focus-visible { outline: 3px solid var(--primary-2); outline-offset: 2px; }
+/* T9: header muat di 360 px */
+@media (max-width: 380px) {
+  .hero-top { gap: 6px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand > div { min-width: 0; }
+  .brand-logo { width: 36px; height: 36px; flex-shrink: 0; }
+  .brand-tag { white-space: normal; }
+  .pill-btn { padding: 0 11px; font-size: 0.84rem; }
+  .pill-btn.icon { width: 40px; padding: 0; }
+}

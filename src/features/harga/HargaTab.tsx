@@ -45,7 +45,7 @@ export function HargaTab({ data }: { data: AppData }) {
     <div className="stack-lg">
       <section className="stack">
         <div className="row between"><h2 className="section-title">Ringkasan harga</h2><span className="small muted">{products.length} produk</span></div>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Tabel, geser ke samping untuk melihat semua kolom">
           <table className="tbl">
             <thead><tr><th className="sticky-col">Produk</th><th className="num">HPP</th><th className="num">Eceran</th><th className="num">Margin</th><th>Status</th><th className="num">Reseller</th><th className="num">Grosir</th></tr></thead>
             <tbody>
@@ -151,7 +151,7 @@ function WhatIf({ data, products }: { data: AppData; products: P }) {
       {allSim && (
         <details open>
           <summary className="small bold" style={{ cursor: 'pointer' }}>Dampak ke semua produk (di harga sekarang)</summary>
-          <div className="table-scroll mt">
+          <div className="table-scroll mt" tabIndex={0} role="region" aria-label="Tabel, geser ke samping untuk melihat semua kolom">
             <table className="tbl">
               <thead><tr><th className="sticky-col">Produk</th><th className="num">HPP lama</th><th className="num">HPP baru</th><th className="num">Margin</th><th>Status</th></tr></thead>
               <tbody>{allSim.map((r) => <tr key={r.p.id}><td className="sticky-col">{r.p.name}</td><td className="num">{formatRp(r.oldHpp)}</td><td className="num bold">{formatRp(r.hpp)}</td><td className="num">{r.margin === null ? '–' : formatBp(r.margin)}</td><td><StatusBadge status={r.status} /></td></tr>)}</tbody>
@@ -173,6 +173,7 @@ function ChannelCompare({ data, products }: { data: AppData; products: P }) {
   return (
     <section className="card stack">
       <h2 className="section-title">🛒 Perbandingan channel</h2>
+      <p className="small muted">Harga yang perlu dipasang di tiap channel supaya margin bersih tetap sesuai target. Untuk harga ke reseller/grosir dari harga eceran, lihat kolom Reseller/Grosir di ringkasan (tier harga).</p>
       <ProductPicker products={products} value={p.id} onChange={setPid} label="Produk untuk perbandingan channel" />
       <div className="stack">
         {rows.map((r) => (
@@ -199,7 +200,7 @@ function BreakEven({ data, products }: { data: AppData; products: P }) {
     <section className="card stack">
       <h2 className="section-title">⚖️ Break-even</h2>
       <p className="small muted">Biaya tetap bulanan (overhead) <b>{formatRp(fixed)}</b>. Berapa unit harus terjual per bulan kalau hanya menjual satu produk:</p>
-      <div className="table-scroll">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Tabel, geser ke samping untuk melihat semua kolom">
         <table className="tbl">
           <thead><tr><th className="sticky-col">Produk</th><th className="num">Harga</th><th className="num">Biaya variabel</th><th className="num">Kontribusi</th><th className="num">BEP / bulan</th></tr></thead>
           <tbody>

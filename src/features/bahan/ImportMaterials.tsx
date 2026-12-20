@@ -57,7 +57,7 @@ export function ImportMaterials({ data }: { data: AppData }) {
         <Notice kind="info">
           File Excel (.xlsx) atau CSV dengan 3 kolom: <b>nama, satuan, harga</b>. Satuan: kg, gram, liter, ml, pcs, meter, cm. Bahan yang namanya sama akan diperbarui harganya.
         </Notice>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Tabel, geser ke samping untuk melihat semua kolom">
           <table className="tbl"><thead><tr><th>nama</th><th>satuan</th><th className="num">harga</th></tr></thead>
             <tbody><tr><td>Tepung terigu</td><td>kg</td><td className="num">12000</td></tr><tr><td>Kain katun</td><td>meter</td><td className="num">45000</td></tr></tbody></table>
         </div>
@@ -69,7 +69,7 @@ export function ImportMaterials({ data }: { data: AppData }) {
         {rows && (
           <section className="stack">
             <div className="row between"><b>{valid.length} siap diimpor</b>{rows.length - valid.length > 0 && <span className="small" style={{ color: 'var(--rugi)' }}>{rows.length - valid.length} baris dilewati</span>}</div>
-            <div className="table-scroll" style={{ maxHeight: 360 }}>
+            <div className="table-scroll" tabIndex={0} role="region" aria-label="Tabel, geser ke samping untuk melihat semua kolom" style={{ maxHeight: 360 }}>
               <table className="tbl">
                 <thead><tr><th>Baris</th><th className="sticky-col">Nama</th><th>Satuan</th><th className="num">Harga</th><th>Keterangan</th></tr></thead>
                 <tbody>

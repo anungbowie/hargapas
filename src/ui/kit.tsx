@@ -99,8 +99,15 @@ export function NumberField({ label, value, onChange, kind = 'rupiah', prefix, s
     onChange(r.value);
   };
 
+  // Tampilkan tafsiran angka kalau ada titik/koma, supaya salah ketik tidak lolos diam-diam.
+  const parsedNow = !error && /[.,]/.test(text) ? parse(text) : null;
+  const readAs = parsedNow && parsedNow.ok
+    ? kind === 'percent' ? `${formatNumber(bpToPercent(parsedNow.value), 2)}%` : formatNumber(parsedNow.value, kind === 'decimal' ? 4 : 0)
+    : null;
+  const shownHint = readAs && focused.current ? <>Dibaca sebagai <b>{readAs}</b>{hint ? <> · {hint}</> : null}</> : hint;
+
   return (
-    <Field label={label} hint={compact ? undefined : hint} error={error} htmlFor={id}>
+    <Field label={label} hint={compact ? undefined : shownHint} error={error} htmlFor={id}>
       <div className={`input-wrap ${error ? 'invalid' : ''}`}>
         {prefix && <span className="input-affix">{prefix}</span>}
         <input

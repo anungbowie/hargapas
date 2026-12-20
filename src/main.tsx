@@ -18,6 +18,13 @@ async function boot() {
     return;
   }
   requestPersistence();
+  // Tunggu font utama (sudah ada di cache offline) supaya layout tidak bergeser saat font diganti (CLS).
+  try {
+    await Promise.race([
+      Promise.all(['400', '700', '800'].map((w) => document.fonts.load(`${w} 16px "Plus Jakarta Sans Variable"`))),
+      new Promise((r) => setTimeout(r, 1200)),
+    ]);
+  } catch { /* abaikan */ }
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <FeedbackProvider>

@@ -1,0 +1,2036 @@
+[
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "pill-btn",
+  "text": "Cara pakai",
+  "w": 104,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "pill-btn icon",
+  "text": "Menu lainnya",
+  "w": 40,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "tab",
+  "text": "Produk",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "tab",
+  "text": "Bahan",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "tab",
+  "text": "Harga",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "chip",
+  "text": "Semua jenis",
+  "w": 108,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "chip",
+  "text": "Makanan & Minuman",
+  "w": 180,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "chip",
+  "text": "Garmen & Jahit",
+  "w": 143,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "chip",
+  "text": "Kerajinan Handmade",
+  "w": 180,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "chip",
+  "text": "Percetakan & Sablon",
+  "w": 182,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "chip",
+  "text": "Manufaktur & Assembly",
+  "w": 201,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "chip",
+  "text": "Jasa",
+  "w": 72,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "chip",
+  "text": "Semua status",
+  "w": 119,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "chip",
+  "text": "🟢 Sehat",
+  "w": 88,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "chip",
+  "text": "🟡 Tipis",
+  "w": 80,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "chip",
+  "text": "🔴 Rugi",
+  "w": 79,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "btn-link",
+  "text": "Pengaturan",
+  "w": 80,
+  "h": 20,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Stiker vinyl A3 (contoh)\nPerce",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Servis AC rumahan (contoh)\nJas",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Rak besi mini (contoh)\nManufak",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Gantungan kunci rajut (contoh)",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Kaos sablon (contoh)\nGarmen & ",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Brownies panggang (contoh)\nMak",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Supercalifragilisticexpialidoc",
+  "w": 358,
+  "h": 252,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Kue lapis legit premium spesia",
+  "w": 358,
+  "h": 229,
+  "primary": false
+ },
+ {
+  "screen": "#/produk",
+  "el": "button",
+  "cls": "btn btn-lime fab",
+  "text": "Tambah produk",
+  "w": 212,
+  "h": 58,
+  "primary": true
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "pill-btn",
+  "text": "Cara pakai",
+  "w": 104,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "pill-btn icon",
+  "text": "Menu lainnya",
+  "w": 40,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "tab",
+  "text": "Produk",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "tab",
+  "text": "Bahan",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "tab",
+  "text": "Harga",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "btn btn-primary",
+  "text": "Tambah bahan",
+  "w": 173,
+  "h": 50,
+  "primary": true
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "btn btn-soft",
+  "text": "Import Excel/CSV",
+  "w": 173,
+  "h": 50,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Baut + mur\nUpdate 20 Des 2026 ",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Benang rajut katun\nUpdate 20 D",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Besi hollow 2x2\nUpdate 20 Des ",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Cairan pembersih AC\nUpdate 20 ",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Cat besi\nUpdate 20 Des 2026 · ",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Dark chocolate compound\nUpdate",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Gula pasir\nUpdate 20 Des 2026 ",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Kain cotton combed 30s\nUpdate ",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Label & hangtag\nUpdate 20 Des ",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Mentega\nUpdate 20 Des 2026 · d",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Ring gantungan kunci\nUpdate 20",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Supercalifragilisticexpialidoc",
+  "w": 358,
+  "h": 201,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Telur ayam\nUpdate 20 Des 2026 ",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Tepung terigu\nUpdate 20 Des 20",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/bahan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Vinyl stiker A3\nUpdate 20 Des ",
+  "w": 358,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/harga",
+  "el": "button",
+  "cls": "pill-btn",
+  "text": "Cara pakai",
+  "w": 104,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/harga",
+  "el": "button",
+  "cls": "pill-btn icon",
+  "text": "Menu lainnya",
+  "w": 40,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/harga",
+  "el": "button",
+  "cls": "tab",
+  "text": "Produk",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/harga",
+  "el": "button",
+  "cls": "tab",
+  "text": "Bahan",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/harga",
+  "el": "button",
+  "cls": "tab",
+  "text": "Harga",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/harga",
+  "el": "button",
+  "cls": "btn btn-lime btn-sm",
+  "text": "Salin WA",
+  "w": 113,
+  "h": 44,
+  "primary": true
+ },
+ {
+  "screen": "#/harga",
+  "el": "button",
+  "cls": "btn btn-soft btn-sm",
+  "text": "Excel",
+  "w": 113,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/harga",
+  "el": "button",
+  "cls": "btn btn-soft btn-sm",
+  "text": "PDF HPP",
+  "w": 113,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/harga",
+  "el": "button",
+  "cls": "icon-btn",
+  "text": "Reset simulasi",
+  "w": 44,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/harga",
+  "el": "input",
+  "cls": "",
+  "text": "",
+  "w": 324,
+  "h": 32,
+  "primary": false
+ },
+ {
+  "screen": "#/harga",
+  "el": "input",
+  "cls": "",
+  "text": "",
+  "w": 324,
+  "h": 32,
+  "primary": false
+ },
+ {
+  "screen": "#/harga",
+  "el": "input",
+  "cls": "",
+  "text": "",
+  "w": 324,
+  "h": 32,
+  "primary": false
+ },
+ {
+  "screen": "#/harga",
+  "el": "button",
+  "cls": "btn btn-ghost btn-sm",
+  "text": "Atur fee & channel",
+  "w": 324,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "pill-btn",
+  "text": "Cara pakai",
+  "w": 104,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "pill-btn icon",
+  "text": "Menu lainnya",
+  "w": 40,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "tab",
+  "text": "Produk",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "tab",
+  "text": "Bahan",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "tab",
+  "text": "Harga",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "chip",
+  "text": "Semua jenis",
+  "w": 108,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "chip",
+  "text": "Makanan & Minuman",
+  "w": 180,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "chip",
+  "text": "Garmen & Jahit",
+  "w": 143,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "chip",
+  "text": "Kerajinan Handmade",
+  "w": 180,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "chip",
+  "text": "Percetakan & Sablon",
+  "w": 182,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "chip",
+  "text": "Manufaktur & Assembly",
+  "w": 201,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "chip",
+  "text": "Jasa",
+  "w": 72,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "chip",
+  "text": "Semua status",
+  "w": 119,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "chip",
+  "text": "🟢 Sehat",
+  "w": 88,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "chip",
+  "text": "🟡 Tipis",
+  "w": 80,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "chip",
+  "text": "🔴 Rugi",
+  "w": 79,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "btn-link",
+  "text": "Pengaturan",
+  "w": 80,
+  "h": 20,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Stiker vinyl A3 (contoh)\nPerce",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Servis AC rumahan (contoh)\nJas",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Rak besi mini (contoh)\nManufak",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Gantungan kunci rajut (contoh)",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Kaos sablon (contoh)\nGarmen & ",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Brownies panggang (contoh)\nMak",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Supercalifragilisticexpialidoc",
+  "w": 358,
+  "h": 252,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Kue lapis legit premium spesia",
+  "w": 358,
+  "h": 229,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "btn btn-lime fab",
+  "text": "Tambah produk",
+  "w": 212,
+  "h": 58,
+  "primary": true
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "icon-btn",
+  "text": "Kembali",
+  "w": 44,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "icon-btn",
+  "text": "Edit produk",
+  "w": 44,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "btn btn-lime",
+  "text": "Salin teks WA",
+  "w": 173,
+  "h": 50,
+  "primary": true
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "btn btn-soft",
+  "text": "PDF kartu HPP",
+  "w": 173,
+  "h": 50,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "summary",
+  "cls": "small bold",
+  "text": "Lihat resep / BOM (2 bahan, pe",
+  "w": 324,
+  "h": 32,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "btn btn-ghost btn-sm",
+  "text": "Atur fee channel",
+  "w": 324,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "btn btn-ghost",
+  "text": "Duplikat",
+  "w": 173,
+  "h": 50,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "btn btn-danger",
+  "text": "Hapus",
+  "w": 173,
+  "h": 50,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos",
+  "el": "button",
+  "cls": "btn btn-primary btn-block",
+  "text": "Edit produk",
+  "w": 358,
+  "h": 50,
+  "primary": true
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "pill-btn",
+  "text": "Cara pakai",
+  "w": 104,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "pill-btn icon",
+  "text": "Menu lainnya",
+  "w": 40,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "tab",
+  "text": "Produk",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "tab",
+  "text": "Bahan",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "tab",
+  "text": "Harga",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "chip",
+  "text": "Semua jenis",
+  "w": 108,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "chip",
+  "text": "Makanan & Minuman",
+  "w": 180,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "chip",
+  "text": "Garmen & Jahit",
+  "w": 143,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "chip",
+  "text": "Kerajinan Handmade",
+  "w": 180,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "chip",
+  "text": "Percetakan & Sablon",
+  "w": 182,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "chip",
+  "text": "Manufaktur & Assembly",
+  "w": 201,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "chip",
+  "text": "Jasa",
+  "w": 72,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "chip",
+  "text": "Semua status",
+  "w": 119,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "chip",
+  "text": "🟢 Sehat",
+  "w": 88,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "chip",
+  "text": "🟡 Tipis",
+  "w": 80,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "chip",
+  "text": "🔴 Rugi",
+  "w": 79,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "btn-link",
+  "text": "Pengaturan",
+  "w": 80,
+  "h": 20,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Stiker vinyl A3 (contoh)\nPerce",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Servis AC rumahan (contoh)\nJas",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Rak besi mini (contoh)\nManufak",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Gantungan kunci rajut (contoh)",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Kaos sablon (contoh)\nGarmen & ",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Brownies panggang (contoh)\nMak",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Supercalifragilisticexpialidoc",
+  "w": 358,
+  "h": 252,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Kue lapis legit premium spesia",
+  "w": 358,
+  "h": 229,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "btn btn-lime fab",
+  "text": "Tambah produk",
+  "w": 212,
+  "h": 58,
+  "primary": true
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "icon-btn",
+  "text": "Kembali",
+  "w": 44,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "step ",
+  "text": "1\nInfo",
+  "w": 79,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "step ",
+  "text": "2\nBahan",
+  "w": 94,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "step ",
+  "text": "3\nTenaga kerja",
+  "w": 133,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "step ",
+  "text": "4\nKemasan & lain",
+  "w": 150,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "step ",
+  "text": "5\nHarga",
+  "w": 92,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Makanan & Minuman",
+  "w": 173,
+  "h": 64,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Garmen & Jahit",
+  "w": 173,
+  "h": 64,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Kerajinan Handmade",
+  "w": 173,
+  "h": 64,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Percetakan & Sablon",
+  "w": 173,
+  "h": 64,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Manufaktur & Assembly",
+  "w": 173,
+  "h": 64,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Jasa",
+  "w": 173,
+  "h": 64,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "btn btn-ghost btn-sm",
+  "text": "Simpan",
+  "w": 175,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/produk/smp-p-kaos/edit",
+  "el": "button",
+  "cls": "btn btn-primary btn-sm",
+  "text": "Lanjut: Bahan",
+  "w": 175,
+  "h": 44,
+  "primary": true
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "pill-btn",
+  "text": "Cara pakai",
+  "w": 104,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "pill-btn icon",
+  "text": "Menu lainnya",
+  "w": 40,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "tab",
+  "text": "Produk",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "tab",
+  "text": "Bahan",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "tab",
+  "text": "Harga",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "chip",
+  "text": "Semua jenis",
+  "w": 108,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "chip",
+  "text": "Makanan & Minuman",
+  "w": 180,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "chip",
+  "text": "Garmen & Jahit",
+  "w": 143,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "chip",
+  "text": "Kerajinan Handmade",
+  "w": 180,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "chip",
+  "text": "Percetakan & Sablon",
+  "w": 182,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "chip",
+  "text": "Manufaktur & Assembly",
+  "w": 201,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "chip",
+  "text": "Jasa",
+  "w": 72,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "chip",
+  "text": "Semua status",
+  "w": 119,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "chip",
+  "text": "🟢 Sehat",
+  "w": 88,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "chip",
+  "text": "🟡 Tipis",
+  "w": 80,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "chip",
+  "text": "🔴 Rugi",
+  "w": 79,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "btn-link",
+  "text": "Pengaturan",
+  "w": 80,
+  "h": 20,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Stiker vinyl A3 (contoh)\nPerce",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Servis AC rumahan (contoh)\nJas",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Rak besi mini (contoh)\nManufak",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Gantungan kunci rajut (contoh)",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Kaos sablon (contoh)\nGarmen & ",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Brownies panggang (contoh)\nMak",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Supercalifragilisticexpialidoc",
+  "w": 358,
+  "h": 252,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Kue lapis legit premium spesia",
+  "w": 358,
+  "h": 229,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "btn btn-lime fab",
+  "text": "Tambah produk",
+  "w": 212,
+  "h": 58,
+  "primary": true
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "icon-btn",
+  "text": "Kembali",
+  "w": 44,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "btn btn-lime btn-block",
+  "text": "Unduh file backup (.json)",
+  "w": 324,
+  "h": 50,
+  "primary": true
+ },
+ {
+  "screen": "#/backup",
+  "el": "label",
+  "cls": "btn btn-ghost btn-block",
+  "text": "Pilih file backup",
+  "w": 324,
+  "h": 50,
+  "primary": true
+ },
+ {
+  "screen": "#/backup",
+  "el": "button",
+  "cls": "btn btn-ghost btn-sm",
+  "text": "Baca: tentang data kamu",
+  "w": 324,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "pill-btn",
+  "text": "Cara pakai",
+  "w": 104,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "pill-btn icon",
+  "text": "Menu lainnya",
+  "w": 40,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "tab",
+  "text": "Produk",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "tab",
+  "text": "Bahan",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "tab",
+  "text": "Harga",
+  "w": 113,
+  "h": 46,
+  "primary": true
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "chip",
+  "text": "Semua jenis",
+  "w": 108,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "chip",
+  "text": "Makanan & Minuman",
+  "w": 180,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "chip",
+  "text": "Garmen & Jahit",
+  "w": 143,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "chip",
+  "text": "Kerajinan Handmade",
+  "w": 180,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "chip",
+  "text": "Percetakan & Sablon",
+  "w": 182,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "chip",
+  "text": "Manufaktur & Assembly",
+  "w": 201,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "chip",
+  "text": "Jasa",
+  "w": 72,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "chip",
+  "text": "Semua status",
+  "w": 119,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "chip",
+  "text": "🟢 Sehat",
+  "w": 88,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "chip",
+  "text": "🟡 Tipis",
+  "w": 80,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "chip",
+  "text": "🔴 Rugi",
+  "w": 79,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "btn-link",
+  "text": "Pengaturan",
+  "w": 80,
+  "h": 20,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Stiker vinyl A3 (contoh)\nPerce",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Servis AC rumahan (contoh)\nJas",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Rak besi mini (contoh)\nManufak",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Gantungan kunci rajut (contoh)",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Kaos sablon (contoh)\nGarmen & ",
+  "w": 358,
+  "h": 136,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Brownies panggang (contoh)\nMak",
+  "w": 358,
+  "h": 160,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Supercalifragilisticexpialidoc",
+  "w": 358,
+  "h": 252,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "card product-card",
+  "text": "Kue lapis legit premium spesia",
+  "w": 358,
+  "h": 229,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "btn btn-lime fab",
+  "text": "Tambah produk",
+  "w": 212,
+  "h": 58,
+  "primary": true
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "icon-btn",
+  "text": "Kembali",
+  "w": 44,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "icon-btn",
+  "text": "Hapus Penyusutan alat",
+  "w": 44,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "icon-btn",
+  "text": "Hapus Internet",
+  "w": 44,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "icon-btn",
+  "text": "Hapus Listrik & air",
+  "w": 44,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "icon-btn",
+  "text": "Hapus Sewa tempat",
+  "w": 44,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "btn btn-soft btn-sm",
+  "text": "Tambah overhead",
+  "w": 324,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "",
+  "text": "Rata per unit",
+  "w": 155,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "",
+  "text": "Per jam kerja",
+  "w": 155,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "summary",
+  "cls": "row between",
+  "text": "Offline / langsung\nfee 0%",
+  "w": 290,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "input",
+  "cls": "",
+  "text": "",
+  "w": 52,
+  "h": 32,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "btn btn-danger btn-sm",
+  "text": "",
+  "w": 290,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "summary",
+  "cls": "row between",
+  "text": "Shopee\nfee 8%",
+  "w": 290,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "input",
+  "cls": "",
+  "text": "",
+  "w": 52,
+  "h": 32,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "btn btn-danger btn-sm",
+  "text": "",
+  "w": 290,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "summary",
+  "cls": "row between",
+  "text": "Tokopedia / TikTok Shop\nfee 6,",
+  "w": 290,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "input",
+  "cls": "",
+  "text": "",
+  "w": 52,
+  "h": 32,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "btn btn-danger btn-sm",
+  "text": "",
+  "w": 290,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "summary",
+  "cls": "row between",
+  "text": "Channel reseller (diskon 20%)\n",
+  "w": 290,
+  "h": 46,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "input",
+  "cls": "",
+  "text": "",
+  "w": 52,
+  "h": 32,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "btn btn-danger btn-sm",
+  "text": "",
+  "w": 290,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "summary",
+  "cls": "row between",
+  "text": "Channel grosir (diskon 25%)\nfe",
+  "w": 290,
+  "h": 40,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "input",
+  "cls": "",
+  "text": "",
+  "w": 52,
+  "h": 32,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "btn btn-danger btn-sm",
+  "text": "",
+  "w": 290,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "btn btn-soft btn-sm",
+  "text": "Tambah channel",
+  "w": 324,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "input",
+  "cls": "",
+  "text": "",
+  "w": 52,
+  "h": 32,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "input",
+  "cls": "",
+  "text": "",
+  "w": 52,
+  "h": 32,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Makanan & Minuman\nBahan baku, ",
+  "w": 324,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Garmen & Jahit\nKain per meter ",
+  "w": 324,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Kerajinan Handmade\nBahan, jam ",
+  "w": 324,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Percetakan & Sablon\nBahan, set",
+  "w": 324,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Manufaktur & Assembly\nBOM, jam",
+  "w": 324,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "list-item",
+  "text": "Jasa\nJam kerja, transport, ala",
+  "w": 324,
+  "h": 85,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "btn btn-soft btn-sm",
+  "text": "Tambah jenis produksi",
+  "w": 324,
+  "h": 44,
+  "primary": false
+ },
+ {
+  "screen": "#/pengaturan",
+  "el": "button",
+  "cls": "btn btn-danger",
+  "text": "Hapus data contoh",
+  "w": 324,
+  "h": 50,
+  "primary": false
+ }
+]

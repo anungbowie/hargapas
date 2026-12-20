@@ -22,8 +22,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
+      includeManifestIcons: false,
       injectRegister: false,
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         id: `/${REPO}/`,
         name: 'HargaPas – Kalkulator Harga Jual',
@@ -44,7 +44,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Modul opsional jsPDF (html2canvas, DOMPurify) hanya untuk doc.html(), yang tidak dipakai app ini.
+        globIgnores: ['**/html2canvas*.js', '**/purify*.js'],
         navigateFallback: `/${REPO}/index.html`,
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,

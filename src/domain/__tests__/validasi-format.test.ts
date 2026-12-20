@@ -12,9 +12,12 @@ describe('Validasi input', () => {
     expect(parseRupiah(NaN).ok).toBe(false);
     expect(parseDecimal(Infinity).ok).toBe(false);
   });
-  it.each([['1,2', 1.2], ['1.2', 1.2], ['250', 250], ['1.000', 1000], ['0,25', 0.25]])('desimal "%s" -> %d', (s, v) =>
+  it.each([['1,2', 1.2], ['1.2', 1.2], ['250', 250], ['0,25', 0.25], ['0.250', 0.25], ['1.250', 1.25], ['1.000.000', 1000000], ['1.250,5', 1250.5]])('desimal "%s" -> %d', (s, v) =>
     expect(parseDecimal(s)).toEqual({ ok: true, value: v }));
   it('desimal negatif ditolak', () => expect(parseDecimal('-1').ok).toBe(false));
+  it.each(['1.2.3', '12.5,5', '1..2'])('desimal format salah "%s" ditolak (tidak diam-diam jadi angka lain)', (s) => expect(parseDecimal(s).ok).toBe(false));
+  it.each(['1.2.3', '12.5', '1.25', '1.2500', '.500'])('rupiah dengan titik ribuan salah "%s" ditolak', (s) => expect(parseRupiah(s).ok).toBe(false));
+  it('rupiah "1.250" = seribu dua ratus lima puluh', () => expect(parseRupiah('1.250')).toEqual({ ok: true, value: 1250 }));
   it('persen "8,5" -> 850 bp; "120" ditolak', () => {
     expect(parsePercent('8,5')).toEqual({ ok: true, value: 850 });
     expect(parsePercent('120').ok).toBe(false);

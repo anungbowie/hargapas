@@ -61,7 +61,7 @@ export function MaterialEditor({ data, material }: { data: AppData; material?: M
               <section className="card stack">
                 <h2 className="section-title">Riwayat harga</h2>
                 {!history?.length ? <p className="small muted">Belum ada riwayat.</p> : (
-                  <div className="table-scroll">
+                  <div className="table-scroll" tabIndex={0} role="region" aria-label="Tabel, geser ke samping untuk melihat semua kolom">
                     <table className="tbl">
                       <thead><tr><th>Tanggal</th><th className="num">Harga</th><th className="num">Perubahan</th></tr></thead>
                       <tbody>

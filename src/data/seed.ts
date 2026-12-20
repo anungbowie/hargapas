@@ -34,8 +34,8 @@ export const DEFAULT_CHANNELS: Channel[] = [
   { id: 'offline', name: 'Offline / langsung', feeBp: 0, voucherBp: 0, discountBp: 0, serviceFeeRp: 0, shippingSubsidyRp: 0, enabled: true, order: 1 },
   { id: 'shopee', name: 'Shopee', feeBp: 800, voucherBp: 200, discountBp: 0, serviceFeeRp: 1250, shippingSubsidyRp: 0, enabled: true, order: 2 },
   { id: 'tokotiktok', name: 'Tokopedia / TikTok Shop', feeBp: 650, voucherBp: 200, discountBp: 0, serviceFeeRp: 1000, shippingSubsidyRp: 0, enabled: true, order: 3 },
-  { id: 'reseller', name: 'Reseller', feeBp: 0, voucherBp: 0, discountBp: 2000, serviceFeeRp: 0, shippingSubsidyRp: 0, enabled: true, order: 4 },
-  { id: 'grosir', name: 'Grosir', feeBp: 0, voucherBp: 0, discountBp: 2500, serviceFeeRp: 0, shippingSubsidyRp: 0, enabled: true, order: 5 },
+  { id: 'reseller', name: 'Channel reseller (diskon 20%)', feeBp: 0, voucherBp: 0, discountBp: 2000, serviceFeeRp: 0, shippingSubsidyRp: 0, enabled: true, order: 4 },
+  { id: 'grosir', name: 'Channel grosir (diskon 25%)', feeBp: 0, voucherBp: 0, discountBp: 2500, serviceFeeRp: 0, shippingSubsidyRp: 0, enabled: true, order: 5 },
 ];
 
 export const SAMPLE_OVERHEADS: Overhead[] = [

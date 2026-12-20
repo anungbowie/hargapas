@@ -23,6 +23,17 @@ export class HargaDB extends Dexie {
       overheads: 'id',
       channels: 'id, order',
     });
+    // v2: perjelas nama channel bawaan supaya tidak tertukar dengan "Tier harga" reseller/grosir.
+    this.version(2).upgrade(async (tx) => {
+      const rename: Record<string, [string, string]> = {
+        reseller: ['Reseller', 'Channel reseller (diskon 20%)'],
+        grosir: ['Grosir', 'Channel grosir (diskon 25%)'],
+      };
+      await tx.table('channels').toCollection().modify((c: { id: string; name: string }) => {
+        const r = rename[c.id];
+        if (r && c.name === r[0]) c.name = r[1];
+      });
+    });
   }
 }
 

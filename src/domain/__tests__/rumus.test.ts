@@ -120,6 +120,11 @@ describe('Edge case', () => {
     const r = calcHpp(base({ materials: [{ name: 'Mesin', pricePerUnit: MAX_RP, priceUnit: 'pcs', qty: 3, qtyUnit: 'pcs', wasteBp: 0 }] }));
     expect(r.hpp).toBe(3 * MAX_RP);
   });
+  it('HPP di atas Rp 1 triliun (salah satuan) -> error jelas, harga tidak dihitung dari angka tak aman', () => {
+    const r = calcHpp(base({ materials: [{ name: 'Mesin', pricePerUnit: MAX_RP, priceUnit: 'pcs', qty: 1e9, qtyUnit: 'pcs', wasteBp: 0 }] }));
+    expect(r.errors.join()).toContain('melebihi');
+    expect(priceByMethod(1e18, 'markup', 0).ok).toBe(false);
+  });
   it('tidak ada error float: 0,1 + 0,2 style (3 x Rp 33.333,33)', () => {
     const r = calcHpp(base({ batchYield: 3, materials: [{ name: 'X', pricePerUnit: 100000, priceUnit: 'pcs', qty: 1, qtyUnit: 'pcs', wasteBp: 0 }] }));
     expect(r.hpp).toBe(33333);

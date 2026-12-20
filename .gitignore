@@ -6,3 +6,8 @@ dev-dist
 test-results
 playwright-report
 audit-artifacts/tmp
+audit-artifacts/**/*.png
+audit-artifacts/**/*.jpg
+audit-artifacts/**/*.html
+audit-artifacts/**/*.pdf
+audit-artifacts/**/*.xlsx

@@ -26,6 +26,11 @@ Cukup sekali buka link di atas, lalu:
 
 Setelah itu buka HargaPas dari ikon di layar utama. App tetap jalan tanpa internet.
 
+> **Penting untuk iPhone:** data di Safari dan data di app layar utama itu **terpisah**. Produk yang kamu isi di Safari tidak muncul otomatis di ikon layar utama. Jadi setelah install, **pakai selalu dari ikon layar utama**. Kalau terlanjur mengisi di Safari: Backup di Safari → buka dari ikon → Pulihkan dari file.
+
+### Update ke versi terbaru
+App memeriksa versi baru otomatis saat dibuka (perlu internet). Kalau ada, muncul tulisan **"Versi baru tersedia"** → ketuk **Perbarui**. Bisa juga cek manual: menu ⋮ → **Cek pembaruan**. Data kamu tidak hilang saat update.
+
 ## 2. Cara pakai singkat
 
 1. **Pengaturan** (menu ⋮): isi overhead bulanan (sewa, listrik, internet, penyusutan alat) dan target produksi per bulan. Cek fee channel jualan (Shopee, Tokopedia/TikTok Shop, dll.).
@@ -34,6 +39,15 @@ Setelah itu buka HargaPas dari ikon di layar utama. App tetap jalan tanpa intern
 4. **Harga**: lihat ringkasan, simulasi what-if, perbandingan channel, break-even. Lalu **Salin teks WhatsApp**, **Excel**, atau **PDF kartu HPP**.
 
 Data contoh (1 produk per jenis produksi) bisa dihapus sekali klik di **Pengaturan → Data contoh**.
+
+### Cara mengetik angka
+- Rupiah: `12500` atau `12.500` (titik = pemisah ribuan).
+- Desimal (jumlah pakai, jam, persen): pakai **koma**, mis. `1,25` meter atau `0,5` jam. Satu titik juga dibaca desimal (`0.25` = 0,25) karena keyboard iPhone kadang hanya punya titik.
+- Saat mengetik, di bawah kolom muncul **"Dibaca sebagai …"**. Cek di situ kalau ragu.
+
+### Tier harga vs harga per channel
+- **Tier harga** (eceran / reseller / grosir) = harga eceran dikurangi diskon. Ini harga yang kamu kasih ke reseller atau pembeli grosir. App mengecek apakah masih untung.
+- **Harga per channel** = harga yang harus dipasang di channel itu (mis. Shopee) supaya **margin bersihmu tetap sesuai target** setelah fee, voucher, diskon, dan biaya per order. Makanya angkanya lebih tinggi dari harga eceran.
 
 ### Markup vs margin
 - **Markup** dihitung dari HPP. HPP Rp 10.000, markup 50% → harga **Rp 15.000**.

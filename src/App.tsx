@@ -31,7 +31,8 @@ export default function App() {
 
   useEffect(() => { window.scrollTo(0, 0); }, [tab]);
 
-  if (!data) return <div className="app" style={{ display: 'grid', placeItems: 'center' }}><div className="brand-logo" style={{ width: 64, height: 64, fontSize: 22 }}>Rp</div></div>;
+  // key berbeda: layar memuat diganti utuh (bukan dipakai ulang), supaya tidak dihitung sebagai layout shift.
+  if (!data) return <div key="loading" className="app" style={{ display: 'grid', placeItems: 'center' }} aria-busy="true"><span className="brand-logo" style={{ width: 64, height: 64, fontSize: 22 }}>Rp</span></div>;
 
   let overlay: React.ReactNode = null;
   if (r0 === 'produk' && r1 === 'baru') overlay = <ProductForm data={data} />;
@@ -50,7 +51,7 @@ export default function App() {
   else if (r0 === 'menu') overlay = <Menu data={data} />;
 
   return (
-    <div className="app">
+    <div key="app" className="app">
       <div className="container page-pad" aria-hidden={overlay ? true : undefined}>
         <Header data={data} />
         <div className="tabs-wrap">

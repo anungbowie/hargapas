@@ -64,7 +64,8 @@ export function ProductDetail({ data, product }: { data: AppData; product: Produ
             <div className="grow small" style={{ opacity: 0.9 }}>{t?.name ?? 'Tanpa jenis'}{product.isSample ? ' · contoh' : ''}</div>
             <StatusBadge status={c.status} />
           </div>
-          <div style={{ position: 'relative', zIndex: 1, marginTop: 14 }}>
+          <div style={{ position: 'relative', zIndex: 1, marginTop: 10, fontWeight: 800, fontSize: '1.05rem', overflowWrap: 'anywhere' }}>{product.name}</div>
+          <div style={{ position: 'relative', zIndex: 1, marginTop: 10 }}>
             <div className="small" style={{ opacity: 0.85 }}>{product.currentPrice ? 'Harga jual dipakai' : 'Harga jual rekomendasi'}</div>
             <div className="big">{c.price === null ? '–' : formatRp(c.price)}</div>
             <div className="row-wrap small" style={{ marginTop: 6, opacity: 0.95 }}>
@@ -102,7 +103,7 @@ export function ProductDetail({ data, product }: { data: AppData; product: Produ
           {product.recipe.length > 0 && (
             <details>
               <summary className="small bold" style={{ cursor: 'pointer', minHeight: 32 }}>Lihat resep / BOM ({product.recipe.length} bahan, per batch {product.batchYield} {t?.unitLabel ?? 'unit'})</summary>
-              <div className="table-scroll mt">
+              <div className="table-scroll mt" tabIndex={0} role="region" aria-label="Tabel, geser ke samping untuk melihat semua kolom">
                 <table className="tbl">
                   <thead><tr><th className="sticky-col">Bahan</th><th className="num">Jumlah</th><th className="num">Susut</th></tr></thead>
                   <tbody>
@@ -119,7 +120,8 @@ export function ProductDetail({ data, product }: { data: AppData; product: Produ
 
         <section className="card stack">
           <h2 className="section-title">Tier harga</h2>
-          <div className="table-scroll">
+          <p className="small muted">Harga eceran dikurangi diskon. Ini yang kamu kasih ke reseller/pembeli grosir.</p>
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Tabel, geser ke samping untuk melihat semua kolom">
             <table className="tbl">
               <thead><tr><th className="sticky-col">Tier</th><th className="num">Harga</th><th className="num">Laba</th><th className="num">Margin</th><th>Status</th></tr></thead>
               <tbody>
@@ -140,8 +142,8 @@ export function ProductDetail({ data, product }: { data: AppData; product: Produ
 
         <section className="card stack">
           <h2 className="section-title">Harga per channel</h2>
-          <p className="small muted">Supaya margin bersih tetap sesuai target setelah fee, voucher, diskon{data.settings.pphEnabled ? ', PPh' : ''}, dan biaya per order.</p>
-          <div className="table-scroll">
+          <p className="small muted">Harga yang harus dipasang supaya margin bersih tetap sesuai target setelah fee, voucher, diskon{data.settings.pphEnabled ? ', PPh' : ''}, dan biaya per order. Beda dengan <b>Tier harga</b> di atas (harga eceran dikurangi diskon reseller/grosir).</p>
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Tabel, geser ke samping untuk melihat semua kolom">
             <table className="tbl">
               <thead><tr><th className="sticky-col">Channel</th><th className="num">Harga jual</th><th className="num">Potongan</th><th className="num">Diterima</th><th className="num">Laba</th><th className="num">Margin</th>{data.settings.ppnEnabled && <th className="num">+PPN</th>}</tr></thead>
               <tbody>

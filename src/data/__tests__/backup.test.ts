@@ -75,6 +75,13 @@ describe('Backup round-trip', () => {
     expect(validateBackupText(JSON.stringify(b)).ok).toBe(false);
   });
 
+  it('produk dengan susut 500% (batas form) tetap bisa di-backup & dipulihkan', async () => {
+    const kaos = (await database.products.get('smp-p-kaos'))!;
+    await database.products.put({ ...kaos, recipe: kaos.recipe.map((r) => ({ ...r, wasteBp: 50000 })) });
+    const v = validateBackupText(JSON.stringify(await exportBackup(database)));
+    expect(v.ok).toBe(true);
+  });
+
   it('resep yang menunjuk bahan tidak ada ditolak', async () => {
     const b = await exportBackup(database);
     b.data.materials = b.data.materials.filter((m) => m.id !== 'smp-kain');

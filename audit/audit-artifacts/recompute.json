@@ -1,0 +1,347 @@
+{
+  "results": [
+    {
+      "id": "S1-kue",
+      "hpp": 12900,
+      "hppExact": 12900,
+      "parts": {
+        "mat": 8400,
+        "labor": 2000,
+        "pack": 1500,
+        "other": 0,
+        "setup": 0,
+        "machine": 0,
+        "oh": 1000
+      },
+      "rawPrice": 21500,
+      "price": 21500,
+      "channels": {
+        "offline": {
+          "raw": 21500,
+          "rounded": 21500,
+          "net": 21500,
+          "profitExact": 8600,
+          "marginPct": 40,
+          "marginRawPct": 40,
+          "targetMarginPct": 40,
+          "marginOk": true,
+          "withPpn": null
+        },
+        "shopee": {
+          "raw": 25800,
+          "rounded": 25800,
+          "net": 23220,
+          "profitExact": 10320,
+          "marginPct": 40,
+          "marginRawPct": 40,
+          "targetMarginPct": 40,
+          "marginOk": true,
+          "withPpn": null
+        }
+      },
+      "expectOk": true,
+      "fails": []
+    },
+    {
+      "id": "S2-kaos",
+      "hpp": 77400,
+      "hppExact": 77400,
+      "parts": {
+        "mat": 59400,
+        "labor": 15000,
+        "pack": 0,
+        "other": 0,
+        "setup": 3000,
+        "machine": 0,
+        "oh": 0
+      },
+      "rawPrice": 129000,
+      "price": 129000,
+      "channels": {
+        "offline": {
+          "raw": 129000,
+          "rounded": 129000,
+          "net": 129000,
+          "profitExact": 51600,
+          "marginPct": 40,
+          "marginRawPct": 40,
+          "targetMarginPct": 40,
+          "marginOk": true,
+          "withPpn": null
+        }
+      },
+      "reseller": 103200,
+      "expectOk": true,
+      "fails": []
+    },
+    {
+      "id": "S3-rajut-jam",
+      "hpp": 26343,
+      "hppExact": 26342.5,
+      "parts": {
+        "mat": 3780,
+        "labor": 15000,
+        "pack": 1000,
+        "other": 0,
+        "setup": 0,
+        "machine": 0,
+        "oh": 6562.5
+      },
+      "rawPrice": 40528,
+      "price": 41000,
+      "channels": {
+        "offline": {
+          "raw": 40528,
+          "rounded": 41000,
+          "net": 41000,
+          "profitExact": 14657,
+          "marginPct": 35.74878048780488,
+          "marginRawPct": 35.000493485985,
+          "targetMarginPct": 35,
+          "marginOk": true,
+          "withPpn": null
+        }
+      },
+      "expectOk": true,
+      "fails": []
+    },
+    {
+      "id": "S4-marketplace-pph",
+      "hpp": 50000,
+      "hppExact": 50000,
+      "parts": {
+        "mat": 50000,
+        "labor": 0,
+        "pack": 0,
+        "other": 0,
+        "setup": 0,
+        "machine": 0,
+        "oh": 0
+      },
+      "rawPrice": 71429,
+      "price": 71900,
+      "channels": {
+        "tokotiktok": {
+          "raw": 83607,
+          "rounded": 83900,
+          "net": 75349,
+          "profitExact": 25349,
+          "marginPct": 30.21334922526818,
+          "marginRawPct": 30.000322939466788,
+          "targetMarginPct": 30,
+          "marginOk": true,
+          "withPpn": 93129
+        }
+      },
+      "expectOk": true,
+      "fails": []
+    },
+    {
+      "id": "S5-markup",
+      "hpp": 30000,
+      "hppExact": 30000,
+      "parts": {
+        "mat": 20000,
+        "labor": 10000,
+        "pack": 0,
+        "other": 0,
+        "setup": 0,
+        "machine": 0,
+        "oh": 0
+      },
+      "rawPrice": 48000,
+      "price": 48000,
+      "channels": {
+        "offline": {
+          "raw": 48000,
+          "rounded": 48000,
+          "net": 48000,
+          "profitExact": 18000,
+          "marginPct": 37.5,
+          "marginRawPct": 37.5,
+          "targetMarginPct": 37.5,
+          "marginOk": true,
+          "withPpn": null
+        },
+        "shopee": {
+          "raw": 59524,
+          "rounded": 60000,
+          "net": 52750,
+          "profitExact": 22750,
+          "marginPct": 37.916666666666664,
+          "marginRawPct": 37.500167999462406,
+          "targetMarginPct": 37.5,
+          "marginOk": true,
+          "withPpn": null
+        }
+      },
+      "expectOk": true,
+      "fails": []
+    },
+    {
+      "id": "S6-laba-rp",
+      "hpp": 10000,
+      "hppExact": 10000,
+      "parts": {
+        "mat": 10000,
+        "labor": 0,
+        "pack": 0,
+        "other": 0,
+        "setup": 0,
+        "machine": 0,
+        "oh": 0
+      },
+      "rawPrice": 15000,
+      "price": 15000,
+      "channels": {
+        "shopee": {
+          "raw": 18056,
+          "rounded": 18056,
+          "net": 15000,
+          "profitExact": 5000.4,
+          "marginPct": 27.693841382365974,
+          "marginRawPct": 27.693841382365974,
+          "targetMarginPct": null,
+          "marginOk": true,
+          "withPpn": null
+        }
+      },
+      "expectOk": true,
+      "fails": []
+    },
+    {
+      "id": "S7-penyebut-nol",
+      "hpp": 10000,
+      "hppExact": 10000,
+      "parts": {
+        "mat": 10000,
+        "labor": 0,
+        "pack": 0,
+        "other": 0,
+        "setup": 0,
+        "machine": 0,
+        "oh": 0
+      },
+      "rawPrice": 33334,
+      "price": 33334,
+      "channels": {
+        "mahal": {
+          "error": "penyebut 0 bp <= 0"
+        }
+      },
+      "expectOk": true,
+      "fails": []
+    },
+    {
+      "id": "S8-triliun",
+      "hpp": 1000000000000,
+      "hppExact": 1000000000000,
+      "parts": {
+        "mat": 1000000000000,
+        "labor": 0,
+        "pack": 0,
+        "other": 0,
+        "setup": 0,
+        "machine": 0,
+        "oh": 0
+      },
+      "rawPrice": 1666666666667,
+      "price": 1666666667000,
+      "channels": {
+        "shopee": {
+          "raw": 2000000002500,
+          "rounded": 2000000003000,
+          "net": 1800000001450,
+          "profitExact": 800000001450,
+          "marginPct": 40.000000012499996,
+          "marginRawPct": 40,
+          "targetMarginPct": 40,
+          "marginOk": true,
+          "withPpn": null
+        }
+      },
+      "expectOk": true,
+      "fails": []
+    }
+  ],
+  "rounding": [
+    {
+      "p": 21150,
+      "m": "r500",
+      "exp": 21500,
+      "got": 21500
+    },
+    {
+      "p": 21500,
+      "m": "r500",
+      "exp": 21500,
+      "got": 21500
+    },
+    {
+      "p": 21150,
+      "m": "r1000",
+      "exp": 22000,
+      "got": 22000
+    },
+    {
+      "p": 21000,
+      "m": "r1000",
+      "exp": 21000,
+      "got": 21000
+    },
+    {
+      "p": 21500,
+      "m": "psych",
+      "exp": 21900,
+      "got": 21900
+    },
+    {
+      "p": 21900,
+      "m": "psych",
+      "exp": 21900,
+      "got": 21900
+    },
+    {
+      "p": 21901,
+      "m": "psych",
+      "exp": 22900,
+      "got": 22900
+    },
+    {
+      "p": 500,
+      "m": "psych",
+      "exp": 900,
+      "got": 900
+    },
+    {
+      "p": 1,
+      "m": "psych",
+      "exp": 900,
+      "got": 900
+    },
+    {
+      "p": 900,
+      "m": "psych",
+      "exp": 900,
+      "got": 900
+    },
+    {
+      "p": 901,
+      "m": "psych",
+      "exp": 1900,
+      "got": 1900
+    },
+    {
+      "p": 1,
+      "m": "r500",
+      "exp": 500,
+      "got": 500
+    },
+    {
+      "p": 1,
+      "m": "none",
+      "exp": 1,
+      "got": 1
+    }
+  ]
+}

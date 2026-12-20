@@ -1,0 +1,125 @@
+KARTU HPP
+
+Kaos audit
+
+Garmen & Jahit | 20 Desember 2026
+
+
+
+
+RINCIAN HPP PER UNIT
+
+Bahan (termasuk susut)                                                       Rp 59.400
+Tenaga kerja                                                                 Rp 15.000
+Setup (dibagi order)                                                          Rp 3.000
+Overhead                                                                      Rp 1.000
+HPP / unit                                                                  Rp 78.400
+
+HARGA JUAL
+
+Harga rekomendasi                                                           Rp 130.667
+Pembulatan                                                           Tanpa pembulatan
+Laba / unit                                                                  Rp 52.267
+Margin                                                                    40% (Sehat)
+
+TIER HARGA (ECERAN DIKURANGI DISKON)
+
+Eceran                                                        Rp 130.667 | margin 40%
+Reseller                                                      Rp 104.534 | margin 25%
+Grosir (min 12)                                                Rp 98.000 | margin 20%
+
+HARGA PER CHANNEL (AGAR MARGIN BERSIH TETAP)
+
+Offline / langsung                                       Rp 130.667 | bersih Rp 130.667
+Shopee                                                   Rp 156.800 | bersih Rp 141.120
+Tokopedia / TikTok Shop                                  Rp 154.175 | bersih Rp 140.070
+Channel reseller (diskon 20%)                            Rp 196.000 | bersih Rp 156.800
+Channel grosir (diskon 25%)                              Rp 224.000 | bersih Rp 168.000
+
+
+
+
+Dibuat dengan HargaPas - kalkulator harga jual offline
+KARTU HPP
+
+Kue <img src=x onerror="window.__xss=1">
+"audit"
+Makanan & Minuman | 20 Desember 2026
+
+
+
+
+RINCIAN HPP PER UNIT
+
+Bahan (termasuk susut)                                                      Rp 8.400
+Tenaga kerja                                                                Rp 2.000
+Kemasan                                                                     Rp 1.500
+Overhead                                                                    Rp 1.000
+HPP / unit                                                                Rp 12.900
+
+HARGA JUAL
+
+Harga rekomendasi                                                          Rp 21.500
+Pembulatan                                                         Tanpa pembulatan
+Laba / unit                                                                 Rp 8.600
+Margin                                                                 40% (Sehat)
+
+TIER HARGA (ECERAN DIKURANGI DISKON)
+
+Eceran                                                       Rp 21.500 | margin 40%
+Reseller                                                     Rp 17.200 | margin 25%
+Grosir (min 12)                                              Rp 16.125 | margin 20%
+
+HARGA PER CHANNEL (AGAR MARGIN BERSIH TETAP)
+
+Offline / langsung                                       Rp 21.500 | bersih Rp 21.500
+Shopee                                                   Rp 25.800 | bersih Rp 23.220
+Tokopedia / TikTok Shop                                  Rp 26.991 | bersih Rp 23.697
+Channel reseller (diskon 20%)                            Rp 32.250 | bersih Rp 25.800
+Channel grosir (diskon 25%)                              Rp 36.858 | bersih Rp 27.644
+
+
+
+
+Dibuat dengan HargaPas - kalkulator harga jual offline
+KARTU HPP
+
+Tas audit
+
+Kerajinan Handmade | 20 Desember 2026
+
+
+
+
+RINCIAN HPP PER UNIT
+
+Bahan (termasuk susut)                                                      Rp 50.000
+Overhead                                                                     Rp 1.000
+HPP / unit                                                                 Rp 51.000
+
+HARGA JUAL
+
+Harga rekomendasi                                                           Rp 72.900
+Pembulatan                                                          Psikologis (xx.900)
+Laba / unit                                                                 Rp 21.900
+Margin                                                                   30% (Sehat)
+
+TIER HARGA (ECERAN DIKURANGI DISKON)
+
+Eceran                                                        Rp 72.900 | margin 30%
+Reseller                                                     Rp 58.320 | margin 12,6%
+Grosir (min 12)                                               Rp 54.675 | margin 6,7%
+
+HARGA PER CHANNEL (AGAR MARGIN BERSIH TETAP)
+
+Offline / langsung                                        Rp 72.900 | bersih Rp 72.900
+Shopee                                                    Rp 85.900 | bersih Rp 77.310
+Tokopedia / TikTok Shop                                   Rp 84.900 | bersih Rp 76.684
+Channel reseller (diskon 20%)                            Rp 102.900 | bersih Rp 82.320
+Channel grosir (diskon 25%)                              Rp 113.900 | bersih Rp 85.425
+
+
+
+
+Dibuat dengan HargaPas - kalkulator harga jual offline
+

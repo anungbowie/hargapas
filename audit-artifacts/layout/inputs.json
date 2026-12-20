@@ -1,0 +1,416 @@
+[
+ {
+  "label": "Nama produk",
+  "type": "text",
+  "inputmode": null,
+  "h": 47
+ },
+ {
+  "label": "Hasil per batch",
+  "type": "text",
+  "inputmode": "decimal",
+  "h": 47
+ },
+ {
+  "label": "Jumlah pakai",
+  "type": "text",
+  "inputmode": "decimal",
+  "h": 47
+ },
+ {
+  "label": "Satuan",
+  "type": "select-one",
+  "inputmode": null,
+  "h": 47
+ },
+ {
+  "label": "Susut",
+  "type": "text",
+  "inputmode": "decimal",
+  "h": 47
+ },
+ {
+  "label": "Jumlah pakai",
+  "type": "text",
+  "inputmode": "decimal",
+  "h": 47
+ },
+ {
+  "label": "Satuan",
+  "type": "select-one",
+  "inputmode": null,
+  "h": 47
+ },
+ {
+  "label": "Susut",
+  "type": "text",
+  "inputmode": "decimal",
+  "h": 47
+ },
+ {
+  "label": "Tambah bahan dari daftar",
+  "type": "select-one",
+  "inputmode": null,
+  "h": 47
+ },
+ {
+  "label": "Ongkos jahit per pcs",
+  "type": "text",
+  "inputmode": "numeric",
+  "h": 47
+ },
+ {
+  "label": "Kemasan per unit",
+  "type": "text",
+  "inputmode": "numeric",
+  "h": 47
+ },
+ {
+  "label": "Biaya setup",
+  "type": "text",
+  "inputmode": "numeric",
+  "h": 47
+ },
+ {
+  "label": "Jumlah per order",
+  "type": "text",
+  "inputmode": "numeric",
+  "h": 47
+ },
+ {
+  "label": "Nama biaya",
+  "type": "text",
+  "inputmode": null,
+  "h": 47
+ },
+ {
+  "label": "Jumlah",
+  "type": "text",
+  "inputmode": "numeric",
+  "h": 47
+ },
+ {
+  "label": "Dihitung per",
+  "type": "select-one",
+  "inputmode": null,
+  "h": 47
+ },
+ {
+  "label": "Target margin",
+  "type": "text",
+  "inputmode": "decimal",
+  "h": 47
+ },
+ {
+  "label": "Pembulatan harga",
+  "type": "select-one",
+  "inputmode": null,
+  "h": 47
+ },
+ {
+  "label": "Pakai harga jual sendiri",
+  "type": "checkbox",
+  "inputmode": null,
+  "h": 32
+ },
+ {
+  "label": "Harga kompetitor (opsional)",
+  "type": "text",
+  "inputmode": "numeric",
+  "h": 47
+ },
+ {
+  "label": "Diskon reseller",
+  "type": "text",
+  "inputmode": "decimal",
+  "h": 47
+ },
+ {
+  "label": "Diskon grosir",
+  "type": "text",
+  "inputmode": "decimal",
+  "h": 47
+ },
+ {
+  "label": "Min. grosir",
+  "type": "text",
+  "inputmode": "numeric",
+  "h": 47
+ },
+ {
+  "label": "Catatan (opsional)",
+  "type": "textarea",
+  "inputmode": null,
+  "h": 80
+ },
+ {
+  "screen": "#/bahan/baru",
+  "label": "Nama bahan",
+  "type": "text",
+  "inputmode": null
+ },
+ {
+  "screen": "#/bahan/baru",
+  "label": "Harga per kg",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Nama usaha (opsional)",
+  "type": "text",
+  "inputmode": null
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Nama",
+  "type": "text",
+  "inputmode": null
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Per bulan",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Nama",
+  "type": "text",
+  "inputmode": null
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Per bulan",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Nama",
+  "type": "text",
+  "inputmode": null
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Per bulan",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Nama",
+  "type": "text",
+  "inputmode": null
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Per bulan",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Target produksi per bulan (semua produk)",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Margin dianggap tipis di bawah",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Batas minimum (alert)",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "Target margin default",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": null
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": null
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": null
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": null
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": null
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "decimal"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "numeric"
+ },
+ {
+  "screen": "#/pengaturan",
+  "label": "",
+  "type": "text",
+  "inputmode": "numeric"
+ }
+]

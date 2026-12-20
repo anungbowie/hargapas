@@ -1,4 +1,4 @@
-import { D, Decimal, bpToFraction, toRp, type Bp, type Rp } from './money';
+import { D, Decimal, MAX_RP, bpToFraction, toRp, type Bp, type Rp } from './money';
 import { convertQty, type Unit } from './units';
 
 export interface MaterialLine {
@@ -149,6 +149,7 @@ export function calcHpp(input: HppInput): HppBreakdown {
 
   const variable = materials.plus(labor).plus(packaging).plus(other).plus(setup).plus(machine);
   const hpp = variable.plus(oh.value);
+  if (hpp.gt(MAX_RP)) errors.push('HPP per unit melebihi Rp 1 triliun. Cek lagi jumlah pakai dan satuan (mis. gram vs kg).');
 
   return {
     materials: toRp(materials),

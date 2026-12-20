@@ -1,0 +1,90 @@
+{
+ "noThrottle": {
+  "homeRenderMs": [
+   122,
+   108,
+   125
+  ],
+  "cards": 206,
+  "tabBahanMs": 51,
+  "tabHargaMs": 70,
+  "tabProdukMs": 44,
+  "openFormMs": 32,
+  "inputLatencyMs": [
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   33,
+   33
+  ],
+  "typing6charsMs": 29,
+  "sliderMaterialMs": [
+   29,
+   25,
+   33,
+   96,
+   25,
+   30,
+   33,
+   32,
+   33,
+   33
+  ],
+  "sliderVolumeMs": [
+   30,
+   33,
+   33,
+   33,
+   33
+  ]
+ },
+ "cpu4x": {
+  "homeRenderMs": [
+   432,
+   398,
+   389
+  ],
+  "cards": 206,
+  "tabBahanMs": 148,
+  "tabHargaMs": 327,
+  "tabProdukMs": 193,
+  "openFormMs": 77,
+  "inputLatencyMs": [
+   30,
+   32,
+   31,
+   32,
+   32,
+   31,
+   32,
+   32,
+   32,
+   32
+  ],
+  "typing6charsMs": 164,
+  "sliderMaterialMs": [
+   149,
+   104,
+   100,
+   93,
+   83,
+   97,
+   99,
+   77,
+   77,
+   84
+  ],
+  "sliderVolumeMs": [
+   70,
+   82,
+   73,
+   91,
+   50
+  ]
+ }
+}

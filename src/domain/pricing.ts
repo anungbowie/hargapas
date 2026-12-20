@@ -24,6 +24,15 @@ export function priceFromProfit(hpp: Rp, profit: Rp): Result<Rp> {
 }
 
 export function priceByMethod(hpp: Rp, method: PricingMethod, value: number): Result<Rp> {
+  const r = priceByMethodRaw(hpp, method, value);
+  if (r.ok && r.value > MAX_PRICE) return { ok: false, error: 'Harga jual melebihi batas hitung (Rp 1.000 triliun). Cek lagi angka biaya.' };
+  return r;
+}
+
+/** Batas aman harga (jauh di bawah Number.MAX_SAFE_INTEGER). */
+export const MAX_PRICE = 1_000_000_000_000_000;
+
+function priceByMethodRaw(hpp: Rp, method: PricingMethod, value: number): Result<Rp> {
   if (method === 'markup') return priceFromMarkup(hpp, value);
   if (method === 'margin') return priceFromMargin(hpp, value);
   return priceFromProfit(hpp, value);

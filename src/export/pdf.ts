@@ -43,15 +43,27 @@ function drawCard(doc: Doc, r: ProductReport, o: { W: number; H: number; M: numb
   doc.setFontSize(8);
   doc.text(`KARTU HPP${o.business !== '-' ? ` - ${o.business.toUpperCase()}` : ''}`, M, 9);
   doc.setFontSize(15);
-  const title = doc.splitTextToSize(pdfSafe(r.product.name), W - 2 * M - 14);
-  doc.text(title.slice(0, 2), M, 17);
+  const lines: string[] = doc.splitTextToSize(pdfSafe(r.product.name, 120), W - 2 * M - 14);
+  const title = lines.length > 2 ? [lines[0], `${lines[1].replace(/\s*\S{0,3}$/, '')}...`] : lines;
+  doc.text(title, M, 17);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   doc.text(`${pdfSafe(r.typeName)} | ${dateLabel()}`, M, 30);
 
   let y = 43;
   doc.setTextColor(28, 20, 51);
+  const ensureSpace = (need: number) => {
+    if (y + need > H - 12) {
+      doc.addPage();
+      y = 16;
+      doc.setFontSize(8);
+      doc.setTextColor(95, 88, 128);
+      doc.text(`${pdfSafe(r.product.name, 60)} (lanjutan)`, M, 9);
+      doc.setTextColor(28, 20, 51);
+    }
+  };
   const row = (label: string, value: string, bold = false) => {
+    ensureSpace(6);
     doc.setFont('helvetica', bold ? 'bold' : 'normal');
     doc.setFontSize(bold ? 10 : 9);
     doc.text(label, M, y);
@@ -59,6 +71,7 @@ function drawCard(doc: Doc, r: ProductReport, o: { W: number; H: number; M: numb
     y += bold ? 6.5 : 5.5;
   };
   const section = (t: string) => {
+    ensureSpace(16);
     y += 2;
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
@@ -89,14 +102,13 @@ function drawCard(doc: Doc, r: ProductReport, o: { W: number; H: number; M: numb
   row('Margin', `${c.marginBp === null ? '-' : formatBp(c.marginBp)} (${r.statusLabel})`, true);
 
   if (r.tiers.length) {
-    section('Tier harga');
+    section('Tier harga (eceran dikurangi diskon)');
     r.tiers.forEach((t) => row(`${t.label}${t.tier === 'grosir' ? ` (min ${t.minQty})` : ''}`, `${formatRp(t.price)}  |  margin ${t.marginBp === null ? '-' : formatBp(t.marginBp)}`));
   }
 
-  if (r.channels.length && y < H - 40) {
-    section('Harga per channel');
+  if (r.channels.length) {
+    section('Harga per channel (agar margin bersih tetap)');
     r.channels.forEach((ch) => {
-      if (y > H - 16) return;
       row(pdfSafe(ch.channel.name, 40), ch.ok && ch.rounded !== null ? `${formatRp(ch.rounded)}  |  bersih ${formatRp(ch.breakdown!.net)}` : 'Tidak bisa dihitung');
     });
   }
@@ -104,5 +116,5 @@ function drawCard(doc: Doc, r: ProductReport, o: { W: number; H: number; M: numb
   doc.setFontSize(7);
   doc.setTextColor(95, 88, 128);
   doc.setFont('helvetica', 'normal');
-  doc.text('Dibuat dengan HargaPas - kalkulator harga jual offline', M, H - 6);
+  doc.text('Dibuat dengan HargaPas - kalkulator harga jual offline', M, doc.internal.pageSize.getHeight() - 6);
 }

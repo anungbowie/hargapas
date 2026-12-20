@@ -8,6 +8,8 @@ export const BACKUP_SCHEMA_VERSION = 1;
 
 const rp = z.number().int().min(0).max(MAX_RP);
 const bp = z.number().int().min(0).max(10000);
+/** Susut boleh sampai 500% (sama dengan batas di form). */
+const wasteBp = z.number().int().min(0).max(50000);
 const qty = z.number().finite().min(0).max(1e9);
 const unit = z.enum(UNITS);
 const str = (max = 200) => z.string().max(max);
@@ -50,7 +52,7 @@ const historySchema = z.object({ id: z.number().int().optional(), materialId: id
 
 const productSchema = z.object({
   id, name: str(120), typeId: id, batchYield: qty,
-  recipe: z.array(z.object({ materialId: id, qty, qtyUnit: unit, wasteBp: bp })).max(200),
+  recipe: z.array(z.object({ materialId: id, qty, qtyUnit: unit, wasteBp })).max(200),
   labor,
   packagingPerUnit: rp,
   otherCosts: z.array(z.object({ label: str(80), amount: rp, per: z.enum(['unit', 'batch']) })).max(50),

@@ -14,6 +14,10 @@ export function parseRupiah(input: string | number | null | undefined, opts: { a
   const cleaned = raw.replace(/^rp\s*/i, '').replace(/\s/g, '');
   // Format Indonesia: titik = ribuan, koma = desimal. Rupiah dibulatkan.
   if (!/^[0-9.]*(,[0-9]*)?$/.test(cleaned)) return { ok: false, error: 'Hanya angka' };
+  const intPart = cleaned.split(',')[0];
+  // Titik ribuan harus berpola benar: 1.250.000 (bukan 1.2.3 atau 12.5)
+  if (intPart.includes('.') && !/^\d{1,3}(\.\d{3})+$/.test(intPart))
+    return { ok: false, error: 'Format ribuan salah. Contoh: 12.500 atau 12500' };
   const normalized = cleaned.replace(/\./g, '').replace(',', '.');
   if (normalized === '' || normalized === '.') return { ok: false, error: 'Hanya angka' };
   const n = Number(normalized);
@@ -27,7 +31,12 @@ function checkRp(n: number): Parsed<Rp> {
   return { ok: true, value: Math.round(n) };
 }
 
-/** Parse angka desimal (jumlah pakai, jam, dll). "1,2" atau "1.2" -> 1.2 */
+/**
+ * Parse angka desimal (jumlah pakai, jam, persen).
+ * - Koma = desimal: "1,25" -> 1.25; titik + koma: "1.250,5" -> 1250.5
+ * - SATU titik = desimal (keyboard desimal iPhone sering hanya punya "."): "0.250" -> 0.25, "1.250" -> 1.25
+ * - Dua titik atau lebih berpola ribuan: "1.000.000" -> 1000000
+ */
 export function parseDecimal(input: string | number | null | undefined, opts: { allowEmpty?: boolean; max?: number } = {}): Parsed<number> {
   const max = opts.max ?? 1_000_000_000;
   if (typeof input === 'number') {
@@ -41,8 +50,12 @@ export function parseDecimal(input: string | number | null | undefined, opts: { 
   if (raw.startsWith('-')) return { ok: false, error: 'Tidak boleh negatif' };
   const s = raw.replace(/\s/g, '');
   let normalized: string;
-  if (s.includes(',')) normalized = s.replace(/\./g, '').replace(',', '.');
-  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) normalized = s.replace(/\./g, ''); // 1.000 = seribu
+  if (s.includes(',')) {
+    const intPart = s.split(',')[0];
+    if (intPart.includes('.') && !/^\d{1,3}(\.\d{3})+$/.test(intPart)) return { ok: false, error: 'Format angka salah. Contoh: 1,25 atau 1.250,5' };
+    normalized = s.replace(/\./g, '').replace(',', '.');
+  } else if (/^\d{1,3}(\.\d{3}){2,}$/.test(s)) normalized = s.replace(/\./g, ''); // 1.000.000
+  else if ((s.match(/\./g) ?? []).length > 1) return { ok: false, error: 'Format angka salah. Pakai koma untuk desimal, mis. 1,25' };
   else normalized = s;
   if (!/^\d*\.?\d*$/.test(normalized) || normalized === '' || normalized === '.') return { ok: false, error: 'Hanya angka' };
   const n = Number(normalized);

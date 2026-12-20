@@ -57,7 +57,11 @@ const check = (name, ok, info = '') => { results.push({ name, ok, info }); conso
   // Input tidak valid tidak boleh lolos
   await page.getByLabel('Target margin').fill('-5');
   check('Input negatif ditolak', await page.getByText('Tidak boleh negatif').isVisible());
-  check('Tombol simpan nonaktif saat ada error', await page.getByRole('button', { name: /Simpan produk/ }).isDisabled());
+  // error didaftarkan lewat effect; beri waktu satu render
+  const simpanBtn = page.getByRole('button', { name: /Simpan produk/ });
+  let disabled = false;
+  for (let i = 0; i < 20 && !disabled; i++) { disabled = await simpanBtn.isDisabled(); if (!disabled) await page.waitForTimeout(100); }
+  check('Tombol simpan nonaktif saat ada error', disabled);
   await page.getByLabel('Target margin').fill('40');
   await page.getByRole('button', { name: /Simpan produk/ }).click();
   await page.waitForTimeout(400);

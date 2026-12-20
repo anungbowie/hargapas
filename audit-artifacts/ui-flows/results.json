@@ -1,0 +1,247 @@
+[
+ {
+  "name": "Onboarding 3 layar -> mulai dari kosong",
+  "ok": true,
+  "info": "637 ms"
+ },
+ {
+  "name": "4 bahan tampil di tab Bahan",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "UI S2 Kaos: sticky HPP = Rp 77.400",
+  "ok": true,
+  "info": "Rp 77.400"
+ },
+ {
+  "name": "UI S2 Kaos: sticky harga = Rp 129.000",
+  "ok": true,
+  "info": "Rp 129.000"
+ },
+ {
+  "name": "UI S2 Kaos detail: reseller (−20%) Rp 103.200 & status bukan Rugi",
+  "ok": true,
+  "info": "Tier harga Harga eceran dikurangi diskon. Ini yang kamu kasih ke reseller/pembeli grosir. TIER HARGA LABA MARGIN STATUS Eceran Rp 129.000 Rp 51.600 40% Sehat Reseller (−20%) Rp 103.200 Rp 25.800 25% S"
+ },
+ {
+  "name": "Input \"0.250\" meter dibaca 0,25 (bukan 250)",
+  "ok": true,
+  "info": "er cm Susut % Biaya per batch: Rp 12.375 | HPP Rp 30.375"
+ },
+ {
+  "name": "Setelah blur nilai tampil",
+  "ok": true,
+  "info": "tampil \"0,25\""
+ },
+ {
+  "name": "UI S4 Tas: Tokopedia/TikTok = Rp 83.900, +PPN Rp 93.129",
+  "ok": true,
+  "info": "Harga per channel Harga yang harus dipasang supaya margin bersih tetap sesuai target setelah fee, voucher, diskon, PPh, dan biaya per order. Beda dengan Tier harga di atas (harga eceran dikurangi diskon reseller/grosir). CHANNEL HARGA JUAL POTONGAN DITERIMA LABA MARGIN +PPN Offline / langsung Rp 72.900 Rp 364 Rp 72.536 Rp 22.536 30,9% Rp 80.919 Shopee Rp 86.900 Rp 10.374 Rp 76.526 Rp 26.526 30,5% "
+ },
+ {
+  "name": "UI S4 Tas: margin bersih channel >= 30%",
+  "ok": true,
+  "info": "8.551 | 75.349 | 25.349 | 30,2"
+ },
+ {
+  "name": "UI S1 Kue: sticky HPP Rp 12.900 & harga Rp 21.500",
+  "ok": true,
+  "info": "Rp 12.900 / Rp 21.500"
+ },
+ {
+  "name": "UI S1 Kue detail: Shopee (fee 8% + voucher 2%) Rp 25.800 margin 40%",
+  "ok": true,
+  "info": "Harga per channel Harga yang harus dipasang supaya margin bersih tetap sesuai target setelah fee, voucher, diskon, dan biaya per order. Beda dengan Tier harga di atas (harga eceran dikurangi diskon reseller/grosir). CHANNEL HARGA JUAL POTONGAN DITERIMA LABA MARGIN Offline / langsung Rp 21.500 Rp 0 R"
+ },
+ {
+  "name": "XSS: nama/catatan ber-HTML tidak dieksekusi",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "XSS: nama tampil sebagai teks literal",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "WA: berisi harga eceran Kue Rp 21.500",
+  "ok": true,
+  "info": "\"*Daftar Harga*\\n_Update 20 Desember 2026_\\n\\n*Kue <img src=x onerror=\\\"window.xss=1\\\"> \\\"audit\\\"*\\n• Eceran: Rp 21.500\\n• Reseller: Rp 17.200\\n• Grosir (min. 12): Rp 16.125\\n\\nSilakan chat untuk orde"
+ },
+ {
+  "name": "WA: teks user tetap plain (tag HTML ditampilkan apa adanya, bukan dirender)",
+  "ok": true,
+  "info": "WA adalah teks polos; HTML tidak berbahaya di WhatsApp"
+ },
+ {
+  "name": "Simulasi: bahan +50% -> HPP baru Kaos Rp 108.100",
+  "ok": true,
+  "info": "🧪 Simulasi what-if Kaos audit Kue <img src=x onerror=\"window.__xss=1\"> \"audit\" Tas audit Target margin 40% Harga bahan naik/turun +50% Volume produksi bulanan 0% HPP baru Rp 108.100 dari Rp 78.400 Harga saran Rp 180.167 margin 40% Di harga sekarang 17,3% Rp 130.667 Dengan skenario ini margin di har"
+ },
+ {
+  "name": "Backup berisi 3 produk & 4 bahan",
+  "ok": true,
+  "info": "3/4"
+ },
+ {
+  "name": "Import bukan-json.json ditolak dengan pesan",
+  "ok": true,
+  "info": "File bukan JSON yang valid. Pastikan memilih file backup HargaPas (.json)."
+ },
+ {
+  "name": "Import app-lain.json ditolak dengan pesan",
+  "ok": true,
+  "info": "Ini bukan file backup HargaPas."
+ },
+ {
+  "name": "Import skema-rusak.json ditolak dengan pesan",
+  "ok": true,
+  "info": "Isi file backup rusak atau tidak lengkap (data.products.0.batchYield: Too small: expected number to be >=0). Data kamu t"
+ },
+ {
+  "name": "Import versi-baru.json ditolak dengan pesan",
+  "ok": true,
+  "info": "File backup ini dari versi app yang lebih baru. Perbarui app dulu, lalu coba lagi."
+ },
+ {
+  "name": "Import ref-rusak.json ditolak dengan pesan",
+  "ok": true,
+  "info": "Produk \"Kaos audit\" memakai bahan yang tidak ada di file. Data kamu tidak diubah."
+ },
+ {
+  "name": "Import kosong.json ditolak dengan pesan",
+  "ok": true,
+  "info": "File bukan JSON yang valid. Pastikan memilih file backup HargaPas (.json)."
+ },
+ {
+  "name": "Import array.json ditolak dengan pesan",
+  "ok": true,
+  "info": "Ini bukan file backup HargaPas."
+ },
+ {
+  "name": "Data tidak berubah setelah 7 file rusak",
+  "ok": true,
+  "info": "{\"products\":3,\"materials\":4,\"channels\":5,\"overheads\":1} -> {\"products\":3,\"materials\":4,\"channels\":5,\"overheads\":1}"
+ },
+ {
+  "name": "Round-trip JSON export -> wipe -> import identik (abaikan urutan key & lastBackupAt)",
+  "ok": true,
+  "info": "identik"
+ },
+ {
+  "name": "Round-trip termasuk lastBackupAt",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Data tetap ada setelah reload",
+  "ok": true,
+  "info": "3"
+ },
+ {
+  "name": "UI menerima susut 150% (maxPercent=500)",
+  "ok": true,
+  "info": "field-error count 0"
+ },
+ {
+  "name": "Backup dari produk dengan susut 150% bisa dipulihkan",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Service worker aktif & mengontrol halaman",
+  "ok": true,
+  "info": "{\"active\":true,\"state\":\"activated\",\"scope\":\"http://localhost:4173/hargapas/\",\"controller\":true}"
+ },
+ {
+  "name": "Offline: reload tetap tampil (3 produk)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Offline: buka detail produk",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Offline: export Excel tetap jalan (chunk ter-precache)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Offline: export PDF tetap jalan",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Offline: tab baru deep link #/bahan",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tidak ada error JS/console selama alur",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tidak ada request ke origin eksternal",
+  "ok": true,
+  "info": " | origin terlihat: http://localhost:4173"
+ },
+ {
+  "name": "Excel: tidak ada sel formula (<f>) dari teks user",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Excel Ringkasan: Kue HPP 12900 harga 21500",
+  "ok": true,
+  "info": "[12900,21500,21500,8600,0.4]"
+ },
+ {
+  "name": "Excel Ringkasan: Kaos HPP 78400 (incl. overhead 1.000) harga 130667",
+  "ok": true,
+  "info": "[78400,130667,130667,52267,0.4]"
+ },
+ {
+  "name": "Excel: nama dengan HTML tersimpan sebagai teks literal",
+  "ok": true,
+  "info": "Kue <img src=x onerror=\"window.__xss=1\"> \"audit\""
+ },
+ {
+  "name": "Excel Ringkasan == tabel layar (HPP, harga, reseller, grosir)",
+  "ok": true,
+  "info": "3 baris cocok"
+ },
+ {
+  "name": "Excel channel: Kue Shopee 25800, laba 10320, margin 0.4",
+  "ok": true,
+  "info": "[\"Kue <img src=x onerror=\\\"window.__xss=1\\\"> \\\"audit\\\"\",\"Shopee\",25800,2064,516,0,0,0,23220,10320,0.4,null]"
+ },
+ {
+  "name": "PDF: Kaos HPP Rp 78.400",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "PDF: Kue HPP Rp 12.900 & rekomendasi Rp 21.500",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "PDF: Kue Shopee Rp 25.800",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "PDF: nama ber-HTML tercetak literal",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "PDF: semua 5 channel tercetak di tiap kartu",
+  "ok": true,
+  "info": "halaman 3, baris channel Grosir: 0, Offline: 3"
+ }
+]

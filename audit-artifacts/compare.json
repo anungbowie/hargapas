@@ -1,0 +1,391 @@
+{
+  "report": [
+    {
+      "id": "S1-kue",
+      "independen": {
+        "hpp": 12900,
+        "price": 21500,
+        "channels": {
+          "offline": 21500,
+          "shopee": 25800
+        }
+      },
+      "app": {
+        "hpp": 12900,
+        "price": 21500,
+        "channels": {
+          "offline": 21500,
+          "shopee": 25800
+        },
+        "marginBp": 4000,
+        "channelMarginBp": {
+          "offline": 4000,
+          "shopee": 4000
+        }
+      },
+      "diffs": []
+    },
+    {
+      "id": "S2-kaos",
+      "independen": {
+        "hpp": 77400,
+        "price": 129000,
+        "reseller": 103200,
+        "channels": {
+          "offline": 129000
+        }
+      },
+      "app": {
+        "hpp": 77400,
+        "price": 129000,
+        "channels": {
+          "offline": 129000
+        },
+        "marginBp": 4000,
+        "channelMarginBp": {
+          "offline": 4000
+        }
+      },
+      "diffs": []
+    },
+    {
+      "id": "S3-rajut-jam",
+      "independen": {
+        "hpp": 26343,
+        "price": 41000,
+        "channels": {
+          "offline": 41000
+        }
+      },
+      "app": {
+        "hpp": 26343,
+        "price": 41000,
+        "channels": {
+          "offline": 41000
+        },
+        "marginBp": 3575,
+        "channelMarginBp": {
+          "offline": 3575
+        }
+      },
+      "diffs": []
+    },
+    {
+      "id": "S4-marketplace-pph",
+      "independen": {
+        "hpp": 50000,
+        "price": 71900,
+        "channels": {
+          "tokotiktok": 83900
+        }
+      },
+      "app": {
+        "hpp": 50000,
+        "price": 71900,
+        "channels": {
+          "tokotiktok": 83900
+        },
+        "marginBp": 3046,
+        "channelMarginBp": {
+          "tokotiktok": 3021
+        }
+      },
+      "diffs": []
+    },
+    {
+      "id": "S5-markup",
+      "independen": {
+        "hpp": 30000,
+        "price": 48000,
+        "channels": {
+          "offline": 48000,
+          "shopee": 60000
+        }
+      },
+      "app": {
+        "hpp": 30000,
+        "price": 48000,
+        "channels": {
+          "offline": 48000,
+          "shopee": 60000
+        },
+        "marginBp": 3750,
+        "channelMarginBp": {
+          "offline": 3750,
+          "shopee": 3792
+        }
+      },
+      "diffs": []
+    },
+    {
+      "id": "S6-laba-rp",
+      "independen": {
+        "hpp": 10000,
+        "price": 15000,
+        "channels": {
+          "shopee": 18056
+        }
+      },
+      "app": {
+        "hpp": 10000,
+        "price": 15000,
+        "channels": {
+          "shopee": 18056
+        },
+        "marginBp": 3333,
+        "channelMarginBp": {
+          "shopee": 2769
+        }
+      },
+      "diffs": []
+    },
+    {
+      "id": "S7-penyebut-nol",
+      "independen": {
+        "hpp": 10000,
+        "price": 33334,
+        "channels": {
+          "mahal": "penyebut 0 bp <= 0"
+        }
+      },
+      "app": {
+        "hpp": 10000,
+        "price": 33334,
+        "channels": {
+          "mahal": "Total potongan 30% + target margin 70% = 100%, sudah 100% atau lebih. Harga tidak mungkin dihitung. Turunkan target margin atau kurangi fee/voucher/diskon."
+        },
+        "marginBp": 7000,
+        "channelMarginBp": {
+          "mahal": null
+        }
+      },
+      "diffs": []
+    },
+    {
+      "id": "S8-triliun",
+      "independen": {
+        "hpp": 1000000000000,
+        "price": 1666666667000,
+        "channels": {
+          "shopee": 2000000003000
+        }
+      },
+      "app": {
+        "hpp": 1000000000000,
+        "price": 1666666667000,
+        "channels": {
+          "shopee": 2000000003000
+        },
+        "marginBp": 4000,
+        "channelMarginBp": {
+          "shopee": 4000
+        }
+      },
+      "diffs": []
+    }
+  ],
+  "mismatches": 0,
+  "rounding": [
+    {
+      "p": 21150,
+      "m": "r500",
+      "e": 21500,
+      "app": 21500
+    },
+    {
+      "p": 21500,
+      "m": "r500",
+      "e": 21500,
+      "app": 21500
+    },
+    {
+      "p": 21150,
+      "m": "r1000",
+      "e": 22000,
+      "app": 22000
+    },
+    {
+      "p": 21000,
+      "m": "r1000",
+      "e": 21000,
+      "app": 21000
+    },
+    {
+      "p": 21500,
+      "m": "psych",
+      "e": 21900,
+      "app": 21900
+    },
+    {
+      "p": 21900,
+      "m": "psych",
+      "e": 21900,
+      "app": 21900
+    },
+    {
+      "p": 21901,
+      "m": "psych",
+      "e": 22900,
+      "app": 22900
+    },
+    {
+      "p": 500,
+      "m": "psych",
+      "e": 900,
+      "app": 900
+    },
+    {
+      "p": 1,
+      "m": "psych",
+      "e": 900,
+      "app": 900
+    },
+    {
+      "p": 900,
+      "m": "psych",
+      "e": 900,
+      "app": 900
+    },
+    {
+      "p": 901,
+      "m": "psych",
+      "e": 1900,
+      "app": 1900
+    },
+    {
+      "p": 1,
+      "m": "r500",
+      "e": 500,
+      "app": 500
+    },
+    {
+      "p": 1,
+      "m": "none",
+      "e": 1,
+      "app": 1
+    }
+  ],
+  "edge": {
+    "calcHpp yield 0": [
+      "Hasil per batch harus lebih dari 0."
+    ],
+    "calcHpp yield NaN": [
+      "Hasil per batch harus lebih dari 0."
+    ],
+    "calcHpp nilai negatif (perUnit -5000)": 0,
+    "calcHpp NaN kemasan": 0,
+    "calcHpp Infinity kemasan": 0,
+    "calcHpp satuan tidak cocok kg vs liter": [
+      "Satuan \"x\" tidak cocok (liter vs kg)."
+    ],
+    "priceFromMargin 100%": {
+      "ok": false,
+      "error": "Margin harus di bawah 100%. Margin 100% artinya harga tak terhingga."
+    },
+    "priceFromMargin 99,99%": {
+      "ok": true,
+      "value": 10000000
+    },
+    "priceFromMargin negatif": {
+      "ok": false,
+      "error": "HPP dan margin tidak boleh negatif."
+    },
+    "priceFromMarkup HPP 0": {
+      "ok": true,
+      "value": 0
+    },
+    "marginOf harga 0": null,
+    "channelPrice penyebut tepat 0": {
+      "ok": false,
+      "error": "Total potongan 60% + target margin 40% = 100%, sudah 100% atau lebih. Harga tidak mungkin dihitung. Turunkan target margin atau kurangi fee/voucher/diskon."
+    },
+    "channelPrice penyebut negatif": {
+      "ok": false,
+      "error": "Total potongan 95% + target margin 40% = 135%, sudah 100% atau lebih. Harga tidak mungkin dihitung. Turunkan target margin atau kurangi fee/voucher/diskon."
+    },
+    "channelPrice NaN fee": {
+      "ok": false,
+      "error": "Ada angka biaya yang kosong atau negatif."
+    },
+    "channelPrice target laba, potongan 100%": {
+      "ok": false,
+      "error": "Total potongan 100% + target margin 0% = 100%, sudah 100% atau lebih. Harga tidak mungkin dihitung. Turunkan target margin atau kurangi fee/voucher/diskon."
+    },
+    "channelBreakdown harga 0": null,
+    "roundPrice NaN": 0,
+    "roundPrice negatif": 0,
+    "roundPrice 0 psych": 0,
+    "roundPrice 1e15 psych": 1000000000000900,
+    "parseRupiah \"\"": {
+      "ok": false,
+      "error": "Wajib diisi"
+    },
+    "parseRupiah \"-1\"": {
+      "ok": false,
+      "error": "Tidak boleh negatif"
+    },
+    "parseRupiah \"abc\"": {
+      "ok": false,
+      "error": "Hanya angka"
+    },
+    "parseRupiah \"1.000.000.000.001\"": {
+      "ok": false,
+      "error": "Angka terlalu besar (maks Rp 1 triliun)"
+    },
+    "parseRupiah \"1.000.000.000.000\"": {
+      "ok": true,
+      "value": 1000000000000
+    },
+    "parseRupiah \"NaN\"": {
+      "ok": false,
+      "error": "Hanya angka"
+    },
+    "parseRupiah \"1e5\"": {
+      "ok": false,
+      "error": "Hanya angka"
+    },
+    "parseRupiah \"1.2.3\"": {
+      "ok": true,
+      "value": 123
+    },
+    "parseDecimal \"1,25\"": {
+      "ok": true,
+      "value": 1.25
+    },
+    "parseDecimal \"1.25\"": {
+      "ok": true,
+      "value": 1.25
+    },
+    "parseDecimal \"1.250\" (ambigu)": {
+      "ok": true,
+      "value": 1250
+    },
+    "parseDecimal \"0.250\"": {
+      "ok": true,
+      "value": 250
+    },
+    "parseDecimal \"Infinity\"": {
+      "ok": false,
+      "error": "Hanya angka"
+    },
+    "parsePercent \"100,5\"": {
+      "ok": false,
+      "error": "Maksimal 100%"
+    },
+    "parsePercent \"8,555\"": {
+      "ok": true,
+      "value": 856
+    },
+    "calcHpp Rp1T x 1e9 (melebihi MAX_SAFE_INTEGER?)": {
+      "hpp": 1e+21,
+      "safe": false,
+      "exact": "1e+21"
+    }
+  },
+  "sweep": {
+    "n": 19919,
+    "bad": [],
+    "badCount": 0,
+    "maxOverBp": 0.2930351735383283
+  }
+}
