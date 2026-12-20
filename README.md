@@ -1,0 +1,105 @@
+# HargaPas – Kalkulator Harga Jual
+
+**Harga pas, cuan jelas.** Aplikasi gratis untuk UMKM: hitung **HPP per unit** dan **harga jual** produk.
+Bisa dipakai di iPhone, Android, dan laptop. Tanpa login, tanpa server, bisa **offline**.
+
+👉 Buka app: **https://anungbowie.github.io/hargapas/**
+
+Cocok untuk 6 jenis produksi (bisa ditambah sendiri):
+makanan & minuman · garmen & jahit · kerajinan handmade · percetakan & sablon · manufaktur & assembly · jasa.
+
+---
+
+## 1. Install ke layar utama
+
+Cukup sekali buka link di atas, lalu:
+
+**iPhone / iPad (Safari)**
+1. Buka link di **Safari**. Kalau link terbuka di dalam WhatsApp/Instagram, ketuk ⋯ lalu "Buka di Safari".
+2. Ketuk tombol **Bagikan** (kotak dengan panah ke atas).
+3. Pilih **Tambah ke Layar Utama**, lalu **Tambah**.
+
+**Android (Chrome)**
+1. Buka link di **Chrome**.
+2. Ketuk menu **⋮** di kanan atas.
+3. Pilih **Install app** atau **Tambahkan ke layar utama**.
+
+Setelah itu buka HargaPas dari ikon di layar utama. App tetap jalan tanpa internet.
+
+## 2. Cara pakai singkat
+
+1. **Pengaturan** (menu ⋮): isi overhead bulanan (sewa, listrik, internet, penyusutan alat) dan target produksi per bulan. Cek fee channel jualan (Shopee, Tokopedia/TikTok Shop, dll.).
+2. **Bahan**: masukkan bahan baku dan harga per satuan (kg, gram, liter, ml, pcs, meter). Gram↔kg dan ml↔liter dikonversi otomatis. Bisa juga import dari Excel/CSV.
+3. **Tambah produk**: ikuti langkahnya. HPP dan harga jual langsung muncul di bar bawah.
+4. **Harga**: lihat ringkasan, simulasi what-if, perbandingan channel, break-even. Lalu **Salin teks WhatsApp**, **Excel**, atau **PDF kartu HPP**.
+
+Data contoh (1 produk per jenis produksi) bisa dihapus sekali klik di **Pengaturan → Data contoh**.
+
+### Markup vs margin
+- **Markup** dihitung dari HPP. HPP Rp 10.000, markup 50% → harga **Rp 15.000**.
+- **Margin** dihitung dari harga jual. HPP Rp 10.000, margin 50% → harga **Rp 20.000**.
+
+### Rumus yang dipakai
+| Hitungan | Rumus |
+|---|---|
+| HPP / unit | bahan × (1 + susut%) + tenaga kerja + kemasan + biaya lain + setup ÷ jumlah order + jam mesin + alokasi overhead |
+| Markup | harga = HPP × (1 + markup%) |
+| Target margin | harga = HPP ÷ (1 − margin%) |
+| Target laba | harga = HPP + laba |
+| Harga per channel | (HPP + biaya tetap per order) ÷ (1 − fee% − voucher% − diskon% − pajak% − margin%). Kalau penyebut ≤ 0 muncul peringatan, bukan angka. |
+| PPN 11% (kalau PKP) | ditambahkan di atas harga (dibayar pembeli) |
+| Break-even | biaya tetap bulanan ÷ (harga − biaya variabel per unit) |
+| Pembulatan | selalu ke atas: kelipatan 500, 1.000, atau psikologis xx.900 |
+
+Uang dihitung dalam rupiah bulat dan persen dalam basis point, bukan angka pecahan komputer (float). Jadi tidak ada selisih "Rp 0,0000001".
+
+## 3. Backup & pindah HP (PENTING)
+
+Data **hanya tersimpan di HP ini** (di memori browser). Kalau data Safari/Chrome dihapus, HP di-reset, atau ganti HP, data hilang **kecuali kamu punya backup**.
+
+- **Backup**: menu ⋮ → **Backup & pulihkan** → **Backup & bagikan**. Kirim file `.json` ke WhatsApp (chat ke diri sendiri), Google Drive, atau email. Di laptop: **Unduh file backup**.
+- **Pulihkan / pindah HP**: buka app di HP baru → menu ⋮ → **Backup & pulihkan** → **Pulihkan dari file** → pilih file `.json`. App menampilkan isi file dan minta konfirmasi sebelum menimpa data.
+- App mengingatkan kalau sudah **lebih dari 7 hari** belum backup.
+- File yang rusak atau bukan backup HargaPas ditolak. Data lama tetap aman.
+
+## 4. Menambah jenis produksi baru
+
+Menu ⋮ → **Pengaturan** → **Jenis produksi** → **Tambah jenis produksi**.
+Isi nama (mis. "Kosmetik"), pilih ikon & warna, centang komponen biaya yang perlu muncul di form (bahan, tenaga kerja, jam mesin, kemasan, biaya lain, biaya setup), pilih cara hitung tenaga kerja default, dan nama satuan hasil (pcs / porsi / job). Selesai, jenis baru langsung bisa dipilih saat tambah produk.
+
+## 5. Import bahan dari Excel/CSV
+
+File `.xlsx` atau `.csv` dengan 3 kolom: **nama, satuan, harga**.
+
+| nama | satuan | harga |
+|---|---|---|
+| Tepung terigu | kg | 12000 |
+| Kain katun | meter | 45000 |
+
+Bahan yang namanya sudah ada akan diperbarui harganya (tercatat di riwayat harga). Baris yang salah ditandai dan dilewati.
+
+## 6. Privasi
+
+- Tidak ada akun, tidak ada server, tidak ada iklan, tidak ada pelacakan.
+- App tidak mengirim data ke mana pun. Satu-satunya koneksi internet adalah memuat file app ini dari GitHub Pages.
+- Kamu bisa cek: setelah dibuka sekali, matikan internet, app tetap jalan normal.
+
+---
+
+## Untuk pengembang
+
+Stack: Vite + React + TypeScript, vite-plugin-pwa (Workbox), Dexie (IndexedDB, database `hargajual_app`), zod, decimal.js-light, write-excel-file / read-excel-file, jsPDF.
+
+```bash
+npm ci
+npm test          # unit test rumus, data, backup
+npm run build     # hasil di dist/
+npm run preview   # http://localhost:4173/hargapas/
+```
+
+- Rumus murni ada di `src/domain/` dengan unit test di `src/domain/__tests__/`, termasuk kasus wajib Kue, Kaos, dan error potongan ≥ 100%.
+- Setiap push ke `main`, GitHub Actions menjalankan typecheck → unit test → build → cek dist → deploy ke GitHub Pages. Kalau test gagal, deploy tidak jalan.
+- Kalau nama repo berubah, ganti konstanta `REPO` di `vite.config.ts` dan `BASE` di `scripts/check-dist.mjs`.
+- Hasil audit: lihat [AUDIT.md](AUDIT.md).
+
+Lisensi: MIT.
