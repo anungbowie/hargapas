@@ -1,0 +1,9 @@
+PASS v1 terpasang, SW mengontrol halaman toast offline-ready terlihat saat ini: false
+PASS v1 tidak punya penanda v2 
+PASS Banner "Versi baru tersedia" muncul 
+PASS Tombol "Perbarui" ada 
+PASS Sebelum klik Perbarui masih v1 
+PASS Klik Perbarui me-reload ke v2 reload=true meta=v2
+PASS Data tetap ada setelah update 6 produk
+PASS Banner hilang setelah update 
+PASS Tidak ada 404 selama alur update 

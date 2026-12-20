@@ -162,6 +162,10 @@
 
 - [ ] **iPhone Safari → Bagikan → Tambah ke Layar Utama**: ikon (apple-touch-icon 180×180) tampil benar, judul "HargaPas", buka standalone tanpa bar Safari, status bar `black-translucent` tidak menutupi header (notch/Dynamic Island, `viewport-fit=cover`).
 - [ ] iPhone: data yang diisi di Safari **tidak** muncul di app layar utama (penyimpanan terpisah) — pastikan README/onboarding menjelaskannya.
+- [ ] iPhone **Safari asli**: banner kuning "Untuk iPhone: ketuk Bagikan > …" muncul di paling atas; setelah dipasang dan dibuka dari ikon, banner **tidak** muncul (cek `navigator.standalone` di perangkat nyata).
+- [ ] iPhone: onboarding di Safari punya langkah "Pasang ke Layar Utama dulu"; di app dari ikon langkah itu tidak ada dan ada tombol "Sudah isi data di Safari? Pindahkan ke sini".
+- [ ] iPhone: alur pindah data nyata — Safari → Backup & bagikan → **Simpan ke File** → buka dari ikon → Pulihkan → pilih file dari app Files → data muncul.
+- [ ] iPad (iPadOS mengaku Mac): banner tetap muncul di Safari.
 - [ ] iPhone: tutup app 1–2 minggu, buka lagi → data masih ada? (eviction ITP), dan status "penyimpanan permanen" di layar Backup.
 - [ ] **Android Chrome**: muncul prompt/menu "Install app", ikon maskable tidak terpotong di launcher (bentuk bulat/squircle), splash memakai `background_color #f6f3ff`.
 - [ ] Keyboard nyata: field desimal (Jumlah pakai, Jam kerja) di Gboard/Samsung Keyboard/iOS — tombol desimal "." atau ","? Ketik `0,25` dan `0.25` dan `0.250` (lihat T1); field rupiah keyboard angka saja.
@@ -219,3 +223,123 @@ Dicek ulang setelah perbaikan pada commit `039c505` (deploy live sukses, 20 Des 
 **Catatan perubahan skrip auditor:** `audit/ui-flows.cjs` hanya diubah locator-nya — seksi "Tier harga"/"Harga per channel" kini dicari lewat heading (teks penjelasan baru juga memuat kata "Tier harga", memicu strict-mode Playwright), dan regex PDF menerima nama channel baru. Logika cek tidak diubah. `e2e/smoke.cjs`: cek "Tombol simpan nonaktif" kini menunggu satu render (maks. 2 s) karena error didaftarkan lewat effect — sebelumnya kadang dibaca terlalu cepat.
 
 **Belum bisa diuji dari sesi cloud:** perangkat iPhone/Android nyata (install, keyboard, Web Share file, eviction Safari) — lihat checklist tes manual di atas.
+
+
+---
+
+## Tambahan: penyimpanan iPhone (Safari vs layar utama) — 20 Des 2026
+
+**Masalah:** di iOS, data situs di Safari dan data app yang dipasang ke layar utama tersimpan terpisah. Pengguna yang mengisi data di Safari lalu memasang app akan melihat app kosong, seolah datanya hilang. Ini melengkapi T16 (yang baru menambah penjelasan di README).
+
+**Perbaikan** (commit `736fce8`):
+- `src/pwa/platform.ts`: deteksi iOS (termasuk iPadOS yang mengaku Mac, lewat `maxTouchPoints`), mode layar utama (`navigator.standalone` atau `display-mode: standalone/fullscreen`), dan browser iOS non-Safari (Chrome/Firefox/Edge/Instagram/Facebook/LINE/TikTok). Semua fungsi murni.
+- Banner di paling atas beranda kalau dibuka di Safari biasa, dengan teks persis: *"Untuk iPhone: ketuk Bagikan > Tambah ke Layar Utama DULU, baru isi data. Data di Safari dan di ikon layar utama tersimpan terpisah."* Banner bisa ditutup, tapi hanya untuk tab itu.
+- Onboarding iOS/Safari: langkah "Pasang ke Layar Utama dulu" **sebelum** langkah data contoh, dan "Lewati" tidak melompatinya. Di app layar utama ada tombol "Sudah isi data di Safari? Pindahkan ke sini".
+- Cara pakai: panduan 3 langkah "Pindahkan data dari Safari" (`#/bantuan/pindah-safari`), dengan penanda posisi pengguna (Safari / app layar utama). Layar Backup di Safari memberi pengingat.
+
+### Cek ulang area PWA & Data (live `https://anungbowie.github.io/hargapas/`, commit `736fce8`)
+
+| Area | Cek | Hasil | Bukti |
+|---|---|---|---|
+| Data / PWA | Unit test deteksi platform (UA nyata iPhone/iPad/Mac/Android/Windows, Chrome iOS, Instagram) | LULUS 15/15 (total 140/140) | `src/pwa/__tests__/platform.test.ts`, CI |
+| PWA | `e2e/ios.cjs`: banner, posisi, onboarding, Cara pakai, sembunyikan per tab, Android tanpa banner | LULUS 28/28 lokal & live | `audit-artifacts/recheck-ios/ios-live.json` |
+| Data | Pindah data Safari → layar utama (2 penyimpanan terpisah): produk dibuat di Safari, tidak ada di layar utama, muncul setelah Pulihkan | LULUS | sama (`e2e/ios.cjs`) |
+| PWA | `audit/pwa-check.cjs` live | LULUS 17/17 | `recheck-ios/pwa-check-live.txt` |
+| PWA | `audit/update-flow.cjs` (banner "Perbarui") | LULUS 9/9 | `recheck-ios/update-flow.txt` |
+| PWA | Lighthouse live (mobile) | **100 / 100 / 100 / 100**, CLS 0, LCP 0,9 s | `recheck-ios/lighthouse-live.json` |
+| Data | `e2e/smoke.cjs` live (backup, file rusak ditolak, round-trip) | LULUS 18/18 | `recheck-ios/smoke-live.txt` |
+| Data | `audit/ui-flows.cjs` live (7 file rusak ditolak, round-trip identik, susut 150%) | LULUS 49/49 | `recheck-ios/ui-flows-live.txt` |
+| PWA | Safari & layar utama iPhone **asli** | CATATAN | Belum bisa dari sesi cloud. Safari diemulasikan di Chromium (UA iPhone + layar sentuh); mode layar utama diemulasikan dengan `navigator.standalone = true`, properti yang sama yang dipasang iOS. Lihat checklist manual. |
+
+### Perubahan pada skrip auditor (keterbukaan)
+
+Skrip versi asli tidak ada di git, karena folder `audit/` baru di-commit setelah diedit. Versi asli direkonstruksi dengan membalik perintah `sed` yang tercatat di sesi kerja. Diff lengkap: `audit-artifacts/recheck-ios/diff-ui-flows.patch` dan `diff-smoke.patch`.
+
+**`audit/ui-flows.cjs`**: hanya locator dan regex yang diubah; nilai yang dicek tidak diubah.
+
+```diff
+--- audit/ui-flows.cjs (asli auditor)
++++ audit/ui-flows.cjs (sekarang)
+@@ -77,7 +77,7 @@
+   await page.getByRole('button', { name: /Simpan produk/ }).click();
+   await page.waitForTimeout(400);
+   const kaosId = decodeURIComponent(page.url().split('#/produk/')[1] || '');
+-  const tierTxt = norm(await page.locator('section', { hasText: 'Tier harga' }).innerText());
++  const tierTxt = norm(await page.locator('section', { has: page.getByRole('heading', { name: 'Tier harga', exact: true }) }).innerText());
+   check('UI S2 Kaos detail: reseller (−20%) Rp 103.200 & status bukan Rugi', /Reseller \(−20%\) Rp 103\.200 Rp 25\.800 25%/.test(tierTxt), tierTxt.slice(0, 200));
+   await page.screenshot({ path: path.join(OUT, 'S2-kaos-detail.png'), fullPage: true });
+ 
+@@ -115,7 +115,7 @@
+   await page.getByRole('button', { name: /Simpan produk/ }).click();
+   await page.waitForTimeout(400);
+   const tasId = decodeURIComponent(page.url().split('#/produk/')[1] || '');
+-  const chTxt = norm(await page.locator('section', { hasText: 'Harga per channel' }).innerText());
++  const chTxt = norm(await page.locator('section', { has: page.getByRole('heading', { name: 'Harga per channel', exact: true }) }).innerText());
+   check('UI S4 Tas: Tokopedia/TikTok = Rp 83.900, +PPN Rp 93.129', /Tokopedia \/ TikTok Shop Rp 83\.900 .* Rp 93\.129/.test(chTxt), chTxt.slice(0, 400));
+   // margin bersih >= 30%
+   const m = chTxt.match(/Tokopedia \/ TikTok Shop Rp 83\.900 Rp ([\d.]+) Rp ([\d.]+) Rp ([\d.]+) ([\d,]+)%/);
+@@ -157,7 +157,7 @@
+   await page.getByRole('button', { name: /Simpan produk/ }).click();
+   await page.waitForTimeout(400);
+   const kueId = decodeURIComponent(page.url().split('#/produk/')[1] || '');
+-  const chK = norm(await page.locator('section', { hasText: 'Harga per channel' }).innerText());
++  const chK = norm(await page.locator('section', { has: page.getByRole('heading', { name: 'Harga per channel', exact: true }) }).innerText());
+   check('UI S1 Kue detail: Shopee (fee 8% + voucher 2%) Rp 25.800 margin 40%', /Shopee Rp 25\.800 Rp 2\.580 Rp 23\.220 Rp 10\.320 40%/.test(chK), chK.slice(0, 300));
+   check('XSS: nama/catatan ber-HTML tidak dieksekusi', await page.evaluate(() => window.__xss === undefined && window.__xss2 === undefined && !document.querySelector('img[src="x"]')), '');
+   check('XSS: nama tampil sebagai teks literal', (await page.locator('.screen-title, h1').first().innerText()).includes('<img'), '');
+@@ -347,7 +347,7 @@
+     check('PDF: nama ber-HTML tercetak literal', txt.includes('<img'), '');
+     const pages = (txt.match(/\f/g) || []).length;
+     const chanCount = (txt.match(/Offline \/ langsung/g) || []).length;
+-    check('PDF: semua 5 channel tercetak di tiap kartu', (txt.match(/Grosir\s+Rp/g) || []).length >= 0 && (txt.match(/^\s*Grosir\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length === 3, `halaman ${pages}, baris channel Grosir: ${(txt.match(/^\s*Grosir\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length}, Offline: ${chanCount}`);
++    check('PDF: semua 5 channel tercetak di tiap kartu', (txt.match(/Grosir\s+Rp/g) || []).length >= 0 && (txt.match(/^\s*(Grosir|Channel grosir \(diskon 25%\))\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length === 3, `halaman ${pages}, baris channel Grosir: ${(txt.match(/^\s*(Grosir|Channel grosir \(diskon 25%\))\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length}, Offline: ${chanCount}`);
+   } catch (e) { check('Parse PDF', false, e.stack); }
+ 
+   fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(results, null, 1));
+```
+
+- Locator `section` + `hasText: 'Tier harga'` diganti locator berdasarkan **heading**, karena teks penjelasan baru di section "Harga per channel" juga menyebut "Tier harga". **Bukti perlunya:** skrip asli dijalankan ke build yang benar (tanpa mutasi) berhenti dengan `strict mode violation: locator('section').filter({ hasText: 'Tier harga' }) resolved to 2 elements`.
+- Regex PDF menerima nama channel baru "Channel grosir (diskon 25%)" (perbaikan T5). Pesan diagnostiknya ikut diperbarui hari ini; sebelumnya masih memakai regex lama, sehingga info "baris channel Grosir" selalu tertulis 0 walau cek LULUS.
+
+**`e2e/smoke.cjs`**: jeda tunggu maksimal 2 detik (polling tiap 100 ms) sebelum menilai tombol Simpan.
+
+```diff
+diff --git a/e2e/smoke.cjs b/e2e/smoke.cjs
+index 241ab00..b8cab91 100644
+--- a/e2e/smoke.cjs
++++ b/e2e/smoke.cjs
+@@ -57,7 +57,11 @@ const check = (name, ok, info = '') => { results.push({ name, ok, info }); conso
+   // Input tidak valid tidak boleh lolos
+   await page.getByLabel('Target margin').fill('-5');
+   check('Input negatif ditolak', await page.getByText('Tidak boleh negatif').isVisible());
+-  check('Tombol simpan nonaktif saat ada error', await page.getByRole('button', { name: /Simpan produk/ }).isDisabled());
++  // error didaftarkan lewat effect; beri waktu satu render
++  const simpanBtn = page.getByRole('button', { name: /Simpan produk/ });
++  let disabled = false;
++  for (let i = 0; i < 20 && !disabled; i++) { disabled = await simpanBtn.isDisabled(); if (!disabled) await page.waitForTimeout(100); }
++  check('Tombol simpan nonaktif saat ada error', disabled);
+   await page.getByLabel('Target margin').fill('40');
+   await page.getByRole('button', { name: /Simpan produk/ }).click();
+   await page.waitForTimeout(400);
+```
+
+Jeda ini **tidak bisa** membuat cek lulus palsu: polling berhenti saat tombol **nonaktif**. Kalau tombol tetap aktif selama 2 detik, hasilnya FAIL.
+
+### Uji mutasi: fitur sengaja dirusak, tes harus gagal
+
+Setiap mutasi diterapkan ke satu file, di-build ke folder terpisah, dilayani di port lain (hash bundle yang dilayani dicocokkan dengan hasil build), lalu file dikembalikan dengan `git checkout`.
+
+| # | Fitur yang dirusak (file) | Tes | Hasil |
+|---|---|---|---|
+| M1 | Tombol Simpan mengabaikan error (`ProductForm.tsx`: hapus `errors.count === 0`) | `e2e/smoke.cjs` | **FAIL** "Tombol simpan nonaktif saat ada error", walau sudah menunggu 2 s |
+| M2 | Harga tier salah (`compute.ts`: harga + Rp 1.000) | `audit/ui-flows.cjs` (locator Tier harga) | **FAIL** "UI S2 Kaos detail: reseller (−20%) Rp 103.200…", terbaca Rp 104.… dari section yang benar |
+| M3 | PPN salah 10% (`channel.ts`) | `audit/ui-flows.cjs` (locator Harga per channel) | **FAIL** "UI S4 Tas: Tokopedia/TikTok = Rp 83.900, +PPN Rp 93.129" |
+| M4 | PDF hanya mencetak 4 channel (`pdf.ts`) | `audit/ui-flows.cjs` (regex PDF baru) | **FAIL** "PDF: semua 5 channel tercetak…" (baris Grosir: 0) |
+| M5 | Deteksi iPhone dimatikan (`platform.ts`) | `e2e/ios.cjs` + unit test | **FAIL** e2e (langkah pasang hilang) + 5 unit test gagal |
+| M6 | Langkah pasang dihapus dari onboarding | `e2e/ios.cjs` | **FAIL** "onboarding punya 4 titik", "Lewati berhenti di langkah pasang" |
+| M7 | "Lewati" melompati langkah pasang | `e2e/ios.cjs` | **FAIL** "Lewati berhenti di langkah pasang…" |
+| M8 | `navigator.standalone` diabaikan | `e2e/ios.cjs` + unit test | **FAIL** "Layar utama: onboarding 3 langkah", 2 unit test gagal |
+| M9 | iPadOS tidak terdeteksi | unit test | **FAIL** 2 test (iPad) |
+| M10 | Chrome iOS dianggap Safari | unit test | **FAIL** 1 test |
+
+Catatan: percobaan pertama M2–M4 tidak menghasilkan output. Ternyata server preview M1 masih menempati port, sehingga M2–M4 sempat menguji build yang salah. Hasil itu dibuang; runner diperbaiki (proses vite dimatikan langsung, hash bundle dicek), lalu M2–M4 diulang dengan hasil di atas.

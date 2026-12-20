@@ -1,0 +1,38 @@
+--- audit/ui-flows.cjs (asli auditor)
++++ audit/ui-flows.cjs (sekarang)
+@@ -77,7 +77,7 @@
+   await page.getByRole('button', { name: /Simpan produk/ }).click();
+   await page.waitForTimeout(400);
+   const kaosId = decodeURIComponent(page.url().split('#/produk/')[1] || '');
+-  const tierTxt = norm(await page.locator('section', { hasText: 'Tier harga' }).innerText());
++  const tierTxt = norm(await page.locator('section', { has: page.getByRole('heading', { name: 'Tier harga', exact: true }) }).innerText());
+   check('UI S2 Kaos detail: reseller (−20%) Rp 103.200 & status bukan Rugi', /Reseller \(−20%\) Rp 103\.200 Rp 25\.800 25%/.test(tierTxt), tierTxt.slice(0, 200));
+   await page.screenshot({ path: path.join(OUT, 'S2-kaos-detail.png'), fullPage: true });
+ 
+@@ -115,7 +115,7 @@
+   await page.getByRole('button', { name: /Simpan produk/ }).click();
+   await page.waitForTimeout(400);
+   const tasId = decodeURIComponent(page.url().split('#/produk/')[1] || '');
+-  const chTxt = norm(await page.locator('section', { hasText: 'Harga per channel' }).innerText());
++  const chTxt = norm(await page.locator('section', { has: page.getByRole('heading', { name: 'Harga per channel', exact: true }) }).innerText());
+   check('UI S4 Tas: Tokopedia/TikTok = Rp 83.900, +PPN Rp 93.129', /Tokopedia \/ TikTok Shop Rp 83\.900 .* Rp 93\.129/.test(chTxt), chTxt.slice(0, 400));
+   // margin bersih >= 30%
+   const m = chTxt.match(/Tokopedia \/ TikTok Shop Rp 83\.900 Rp ([\d.]+) Rp ([\d.]+) Rp ([\d.]+) ([\d,]+)%/);
+@@ -157,7 +157,7 @@
+   await page.getByRole('button', { name: /Simpan produk/ }).click();
+   await page.waitForTimeout(400);
+   const kueId = decodeURIComponent(page.url().split('#/produk/')[1] || '');
+-  const chK = norm(await page.locator('section', { hasText: 'Harga per channel' }).innerText());
++  const chK = norm(await page.locator('section', { has: page.getByRole('heading', { name: 'Harga per channel', exact: true }) }).innerText());
+   check('UI S1 Kue detail: Shopee (fee 8% + voucher 2%) Rp 25.800 margin 40%', /Shopee Rp 25\.800 Rp 2\.580 Rp 23\.220 Rp 10\.320 40%/.test(chK), chK.slice(0, 300));
+   check('XSS: nama/catatan ber-HTML tidak dieksekusi', await page.evaluate(() => window.__xss === undefined && window.__xss2 === undefined && !document.querySelector('img[src="x"]')), '');
+   check('XSS: nama tampil sebagai teks literal', (await page.locator('.screen-title, h1').first().innerText()).includes('<img'), '');
+@@ -347,7 +347,7 @@
+     check('PDF: nama ber-HTML tercetak literal', txt.includes('<img'), '');
+     const pages = (txt.match(/\f/g) || []).length;
+     const chanCount = (txt.match(/Offline \/ langsung/g) || []).length;
+-    check('PDF: semua 5 channel tercetak di tiap kartu', (txt.match(/Grosir\s+Rp/g) || []).length >= 0 && (txt.match(/^\s*Grosir\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length === 3, `halaman ${pages}, baris channel Grosir: ${(txt.match(/^\s*Grosir\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length}, Offline: ${chanCount}`);
++    check('PDF: semua 5 channel tercetak di tiap kartu', (txt.match(/Grosir\s+Rp/g) || []).length >= 0 && (txt.match(/^\s*(Grosir|Channel grosir \(diskon 25%\))\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length === 3, `halaman ${pages}, baris channel Grosir: ${(txt.match(/^\s*(Grosir|Channel grosir \(diskon 25%\))\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length}, Offline: ${chanCount}`);
+   } catch (e) { check('Parse PDF', false, e.stack); }
+ 
+   fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(results, null, 1));

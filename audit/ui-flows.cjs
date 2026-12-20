@@ -347,7 +347,7 @@ const XSS = '<img src=x onerror="window.__xss=1">';
     check('PDF: nama ber-HTML tercetak literal', txt.includes('<img'), '');
     const pages = (txt.match(/\f/g) || []).length;
     const chanCount = (txt.match(/Offline \/ langsung/g) || []).length;
-    check('PDF: semua 5 channel tercetak di tiap kartu', (txt.match(/Grosir\s+Rp/g) || []).length >= 0 && (txt.match(/^\s*(Grosir|Channel grosir \(diskon 25%\))\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length === 3, `halaman ${pages}, baris channel Grosir: ${(txt.match(/^\s*Grosir\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length}, Offline: ${chanCount}`);
+    check('PDF: semua 5 channel tercetak di tiap kartu', (txt.match(/Grosir\s+Rp/g) || []).length >= 0 && (txt.match(/^\s*(Grosir|Channel grosir \(diskon 25%\))\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length === 3, `halaman ${pages}, baris channel Grosir: ${(txt.match(/^\s*(Grosir|Channel grosir \(diskon 25%\))\s+Rp [\d.]+\s+\|\s+bersih/gm) || []).length}, Offline: ${chanCount}`);
   } catch (e) { check('Parse PDF', false, e.stack); }
 
   fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(results, null, 1));
