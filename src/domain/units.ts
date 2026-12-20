@@ -1,4 +1,4 @@
-import { D, Decimal } from './money';
+import { D, Decimal, type DecValue } from './money';
 
 export const UNITS = ['kg', 'gr', 'liter', 'ml', 'pcs', 'meter', 'cm', 'jam'] as const;
 export type Unit = (typeof UNITS)[number];
@@ -32,7 +32,7 @@ export function areCompatible(a: Unit, b: Unit): boolean {
 }
 
 /** Konversi jumlah antar satuan. Mengembalikan null kalau satuan tidak sejenis (mis. kg ke liter). */
-export function convertQty(qty: Decimal.Value, from: Unit, to: Unit): Decimal | null {
+export function convertQty(qty: DecValue, from: Unit, to: Unit): Decimal | null {
   if (!areCompatible(from, to)) return null;
   return D(qty).times(FACTOR[from].toBase).div(FACTOR[to].toBase);
 }

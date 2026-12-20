@@ -101,10 +101,6 @@ export async function exportBackup(database: HargaDB = db): Promise<BackupFile> 
   return { app: BACKUP_APP, schemaVersion: BACKUP_SCHEMA_VERSION, exportedAt: new Date().toISOString(), data } as BackupFile;
 }
 
-export function backupFileName(d = new Date()): string {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `hargapas-backup-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
-}
 
 export type ValidateResult =
   | { ok: true; backup: BackupFile; summary: { products: number; materials: number; exportedAt: string } }
@@ -154,14 +150,4 @@ export async function importBackup(backup: BackupFile, database: HargaDB = db): 
   });
 }
 
-export async function markBackupDone(database: HargaDB = db) {
-  const s = await database.settings.get('app');
-  if (s) await database.settings.put({ ...s, lastBackupAt: Date.now() });
-}
-
-export const BACKUP_REMINDER_DAYS = 7;
-
-export function needsBackupReminder(lastBackupAt: number | null, createdAt: number, now = Date.now()): boolean {
-  const ref = lastBackupAt ?? createdAt;
-  return now - ref > BACKUP_REMINDER_DAYS * 86_400_000;
-}
+export { backupFileName, markBackupDone, needsBackupReminder, BACKUP_REMINDER_DAYS } from './backupMeta';

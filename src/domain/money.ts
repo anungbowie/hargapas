@@ -16,7 +16,8 @@ export const BP_FULL = 10000;
 /** Batas atas wajar untuk satu nilai rupiah: Rp 1 triliun. */
 export const MAX_RP = 1_000_000_000_000;
 
-export const D = (v: Decimal.Value): Decimal => new Decimal(v);
+export type DecValue = number | string | Decimal;
+export const D = (v: DecValue): Decimal => new Decimal(v);
 
 export function bpToFraction(bp: Bp): Decimal {
   return D(bp).div(BP_FULL);

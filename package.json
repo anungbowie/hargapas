@@ -15,9 +15,12 @@
     "decimal.js-light": "^2.5.1",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
+    "jspdf": "^4.2.1",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "read-excel-file": "^9.3.30",
+    "write-excel-file": "^4.1.21",
     "zod": "^4.6.7"
   },
   "devDependencies": {
