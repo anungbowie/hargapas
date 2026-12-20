@@ -365,3 +365,16 @@ ol.howto li::marker { font-weight: 800; color: var(--primary); }
   .pill-btn { padding: 0 11px; font-size: 0.84rem; }
   .pill-btn.icon { width: 40px; padding: 0; }
 }
+
+/* ===== iPhone: peringatan Safari vs layar utama ===== */
+.ios-banner { position: relative; margin: 0 0 12px; padding: 14px 14px 14px 14px; border-radius: 18px; background: var(--tipis-bg); color: var(--tipis); border: 2px solid var(--tipis); box-shadow: var(--shadow-sm); }
+.ios-banner-text { margin: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.45; padding-right: 30px; color: inherit; }
+.ios-banner .small { margin: 0; color: inherit; }
+.ios-banner-btn { background: var(--tipis); color: #fff; min-height: 44px; }
+.ios-banner-btn.ghost { background: transparent; color: var(--tipis); border: 1.5px solid var(--tipis); }
+.ios-banner-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center; background: transparent; border: 0; color: inherit; border-radius: 12px; cursor: pointer; }
+@media (prefers-color-scheme: dark) { .ios-banner-btn { color: #1c1300; } }
+.onboard-steps { text-align: left; background: rgba(255,255,255,.12); border-radius: 16px; padding: 14px 14px 14px 34px; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.onboard-steps li::marker { font-weight: 800; color: var(--lime); }
+.onboard-title { font-size: 1.7rem; font-weight: 800; text-align: center; letter-spacing: -0.02em; margin: 0; }
+.link-btn { background: none; border: 0; padding: 10px 0; margin: -10px 0; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; min-height: 44px; }

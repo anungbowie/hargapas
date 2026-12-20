@@ -1,0 +1,142 @@
+[
+ {
+  "name": "Safari: onboarding punya 4 titik langkah (ada langkah pasang)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Safari: \"Lewati\" berhenti di langkah pasang, bukan langsung isi data",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Safari: langkah pasang berisi Bagikan → Tambah ke Layar Utama → buka dari ikon",
+  "ok": true,
+  "info": "[\"Ketuk Bagikan  di bawah layar Safari.\",\"Pilih Tambah ke Layar Utama, lalu Tambah.\",\"Tutup Safari, buka HargaPas dari ikon di layar utama. Lanjutkan perkenalan di sana.\"]"
+ },
+ {
+  "name": "Safari: langkah data contoh muncul SETELAH langkah pasang",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Safari: tidak ada tombol \"Pindahkan ke sini\" (itu hanya untuk app layar utama)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Safari: banner peringatan tampil",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Safari: teks banner persis",
+  "ok": true,
+  "info": "Untuk iPhone: ketuk Bagikan > Tambah ke Layar Utama DULU, baru isi data. Data di Safari dan di ikon layar utama tersimpan terpisah."
+ },
+ {
+  "name": "Safari: banner di paling atas (di atas header)",
+  "ok": true,
+  "info": "banner y=0, header y=234.125"
+ },
+ {
+  "name": "Safari: banner tidak melebar keluar layar 390 px",
+  "ok": true,
+  "info": "{\"x\":16,\"y\":0,\"width\":358,\"height\":222.125}"
+ },
+ {
+  "name": "Safari: produk tersimpan di Safari",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Cara pakai: panduan \"Pindahkan data dari Safari\" 3 langkah",
+  "ok": true,
+  "info": "[\"Di Safari: buka HargaPas → menu ⋮ → Backup & pulihkan → Backup & bagikan → pilih Simpan ke File (atau kirim ke WhatsApp/chat diri sendiri).\",\"Pasang & buka app: di Safari ketuk Bagikan → Tambah ke Layar Utama (kalau belum), lalu buka HargaPas dari ikon di layar utama.\",\"Di app layar utama: menu ⋮ → Backup & pulihkan → Pilih file backup → pilih file dari langkah 1 → Ya, timpa. Selesai, datanya pindah.\"]"
+ },
+ {
+  "name": "Cara pakai: tombol banner menggulir ke panduan, judul tidak tertutup header",
+  "ok": true,
+  "info": "judul y=101, header bawah=65"
+ },
+ {
+  "name": "Cara pakai (Safari): penanda \"Kamu sekarang di Safari\"",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Backup (Safari): pengingat pindah data tampil",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Backup (Safari): file berisi produk dari Safari",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Banner bisa disembunyikan",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Banner tetap tersembunyi saat reload di tab yang sama",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Banner muncul lagi di tab baru",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Layar utama: onboarding 3 langkah (tanpa langkah pasang)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Layar utama: langsung ke langkah data",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Layar utama: penyimpanan terpisah, produk Safari TIDAK ada",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Layar utama: \"Pindahkan ke sini\" membuka panduan pindah",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Layar utama: banner Safari TIDAK tampil",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Layar utama: setelah Pulihkan, produk dari Safari ada",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Layar utama: halaman Backup tanpa pengingat Safari",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Android: onboarding 3 langkah",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Android: banner iPhone tidak tampil",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tidak ada error JS",
+  "ok": true,
+  "info": ""
+ }
+]

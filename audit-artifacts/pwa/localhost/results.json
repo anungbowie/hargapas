@@ -49,7 +49,7 @@
   {
    "name": "Precache terisi",
    "ok": true,
-   "info": "{\"keys\":[\"workbox-precache-v2-http://localhost:4173/hargapas/\"],\"n\":23}"
+   "info": "{\"keys\":[\"workbox-precache-v2-http://localhost:4173/hargapas/\"],\"n\":21}"
   },
   {
    "name": "Deep link /#/harga tampil (tab Harga, tidak blank)",

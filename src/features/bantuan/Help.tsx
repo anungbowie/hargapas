@@ -1,13 +1,17 @@
-import { useState } from 'react';
-import { Screen, Segmented } from '../../ui/kit';
-import { back, go } from '../../hooks/route';
-
-function detectOS(): 'ios' | 'android' {
-  return /iphone|ipad|ipod|macintosh/i.test(navigator.userAgent) && 'ontouchend' in document ? 'ios' : 'android';
-}
+import { useEffect, useRef, useState } from 'react';
+import { Screen, Segmented, Notice } from '../../ui/kit';
+import { back, go, useRoute } from '../../hooks/route';
+import { iosMode, isIOS, platform } from '../../pwa/platform';
 
 export function Help() {
-  const [os, setOs] = useState<'ios' | 'android'>(detectOS);
+  const env = platform();
+  const mode = iosMode(env);
+  const [os, setOs] = useState<'ios' | 'android'>(() => (isIOS(env) ? 'ios' : 'android'));
+  const [, section] = useRoute();
+  const moveRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (section === 'pindah-safari') moveRef.current?.scrollIntoView({ block: 'start' });
+  }, [section]);
   return (
     <Screen title="Cara pakai" onBack={() => back('produk')}>
       <div className="stack-lg">
@@ -20,6 +24,7 @@ export function Help() {
               <li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas) di bawah layar.</li>
               <li>Geser ke bawah, pilih <b>Tambah ke Layar Utama</b> (Add to Home Screen).</li>
               <li>Ketuk <b>Tambah</b>. Ikon HargaPas muncul di layar utama, buka dari situ.</li>
+              <li><b>Isi data di app dari ikon</b>, bukan di Safari. Keduanya tersimpan terpisah.</li>
             </ol>
           ) : (
             <ol className="howto">
@@ -30,6 +35,20 @@ export function Help() {
             </ol>
           )}
           <p className="small muted">Setelah dibuka sekali, app bisa dipakai tanpa internet.</p>
+        </section>
+
+        <section className="card stack" id="pindah-safari" ref={moveRef} aria-labelledby="pindah-safari-title" style={{ scrollMarginTop: 84 }}>
+          <h2 className="section-title" id="pindah-safari-title">🔁 Pindahkan data dari Safari (iPhone)</h2>
+          <p className="small">Terlanjur isi data di Safari, lalu ikon di layar utama kosong? Datanya tidak hilang, hanya beda tempat. Pindahkan dengan 3 langkah:</p>
+          {mode === 'ios-browser' && <Notice kind="warn">Kamu sekarang di <b>Safari</b>. Mulai dari langkah 1 di sini.</Notice>}
+          {mode === 'ios-standalone' && <Notice kind="info">Kamu sekarang di <b>app layar utama</b>. Langkah 1 dikerjakan di Safari dulu, lalu kembali ke sini untuk langkah 3.</Notice>}
+          <ol className="howto" data-testid="pindah-safari-steps">
+            <li><b>Di Safari:</b> buka HargaPas → menu ⋮ → <b>Backup & pulihkan</b> → <b>Backup & bagikan</b> → pilih <b>Simpan ke File</b> (atau kirim ke WhatsApp/chat diri sendiri).</li>
+            <li><b>Pasang &amp; buka app:</b> di Safari ketuk <b>Bagikan</b> → <b>Tambah ke Layar Utama</b> (kalau belum), lalu buka <b>HargaPas dari ikon</b> di layar utama.</li>
+            <li><b>Di app layar utama:</b> menu ⋮ → <b>Backup & pulihkan</b> → <b>Pilih file backup</b> → pilih file dari langkah 1 → <b>Ya, timpa</b>. Selesai, datanya pindah.</li>
+          </ol>
+          <p className="small muted">Setelah pindah, pakai HargaPas dari ikon saja. Data lama di Safari boleh dibiarkan atau dihapus lewat Pengaturan iPhone → Safari.</p>
+          <button className="btn btn-primary btn-sm" onClick={() => go('backup')}>{mode === 'ios-standalone' ? 'Buka Pulihkan (langkah 3)' : 'Buka Backup (langkah 1)'}</button>
         </section>
 
         <section className="card stack">

@@ -9,6 +9,7 @@ import { requestPersistence } from '../../data/db';
 import { canShareFiles, download, shareOrDownload } from '../../export/share';
 import { Dialog, Notice, Screen, useToast } from '../../ui/kit';
 import { back, go } from '../../hooks/route';
+import { iosMode, platform } from '../../pwa/platform';
 
 export function lastBackupLabel(ts: number | null): string {
   if (!ts) return 'Belum pernah';
@@ -69,6 +70,12 @@ export function BackupScreen({ data }: { data: AppData }) {
   return (
     <Screen title="Backup & pulihkan" onBack={() => back('produk')}>
       <div className="stack-lg">
+        {iosMode(platform()) === 'ios-browser' && (
+          <Notice kind="warn">
+            Kamu membuka HargaPas di <b>Safari</b>. Untuk memindahkan data ke app layar utama: backup di sini → buka HargaPas dari ikon → <b>Pulihkan dari file</b>.{' '}
+            <button className="link-btn" onClick={() => go('bantuan/pindah-safari')}>Lihat 3 langkahnya</button>
+          </Notice>
+        )}
         <section className="card stack">
           <div className="row"><ShieldCheck color="var(--primary)" /><h2 className="section-title">Backup terakhir</h2></div>
           <p className="bold" style={{ color: remind ? 'var(--rugi)' : 'var(--sehat)' }}>{lastBackupLabel(data.settings.lastBackupAt)}</p>

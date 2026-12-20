@@ -119,3 +119,29 @@ export function OnboardIllus({ step }: { step: 0 | 1 | 2 }) {
     </svg>
   );
 }
+
+/** HP dengan tombol Bagikan → ikon HargaPas di layar utama. */
+export function InstallIllus() {
+  return (
+    <svg viewBox="0 0 260 220" role="img" aria-label="Tombol Bagikan lalu ikon HargaPas di layar utama">
+      <circle cx="130" cy="110" r="96" fill="#fff" opacity=".1" />
+      <rect x="40" y="36" width="80" height="150" rx="16" fill={DEEP} />
+      <rect x="46" y="44" width="68" height="134" rx="11" fill="#fff" />
+      <rect x="54" y="54" width="52" height="8" rx="4" fill="#ddd6fe" />
+      <rect x="54" y="68" width="40" height="8" rx="4" fill="#ddd6fe" />
+      <rect x="46" y="152" width="68" height="26" rx="0" fill="#ede9fe" />
+      <g transform="translate(80 165)" stroke={VIOLET} strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M-6 -2v8h12v-8" /><path d="M0 2v-12" /><path d="M-4 -7l4-4 4 4" />
+      </g>
+      <circle cx="80" cy="165" r="14" fill="none" stroke={LIME} strokeWidth="3" />
+      <path d="M128 110q20-18 44-6" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeDasharray="2 7" />
+      <path d="M166 96l8 8-11 3" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="150" y="36" width="80" height="150" rx="16" fill={DEEP} />
+      <rect x="156" y="44" width="68" height="134" rx="11" fill={VIOLET} />
+      {[0, 1, 2].map((r) => [0, 1, 2].map((c) => (r === 1 && c === 1 ? null : <rect key={`${r}${c}`} x={166 + c * 18} y={62 + r * 22} width="12" height="12" rx="3" fill="#fff" opacity=".35" />)))}
+      <rect x="180" y="80" width="20" height="20" rx="5" fill={LIME} />
+      <text x="190" y="94" textAnchor="middle" fontSize="8" fontWeight="800" fill={DEEP} fontFamily="sans-serif">Rp</text>
+      <path d="M210 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill={LIME} />
+    </svg>
+  );
+}

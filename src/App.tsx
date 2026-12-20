@@ -17,6 +17,7 @@ import { Help } from './features/bantuan/Help';
 import { Onboarding } from './features/bantuan/Onboarding';
 import { Menu } from './features/Menu';
 import { Notice } from './ui/kit';
+import { IosInstallBanner } from './pwa/IosInstallBanner';
 
 const TABS = [
   { key: 'produk', label: 'Produk', icon: Package },
@@ -53,6 +54,7 @@ export default function App() {
   return (
     <div key="app" className="app">
       <div className="container page-pad" aria-hidden={overlay ? true : undefined}>
+        <IosInstallBanner />
         <Header data={data} />
         <div className="tabs-wrap">
           <div className="tabs" role="tablist" aria-label="Menu utama">

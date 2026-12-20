@@ -1,7 +1,7 @@
 {
  "app": "hargapas",
  "schemaVersion": 1,
- "exportedAt": "2026-12-20T14:40:19.823Z",
+ "exportedAt": "2026-12-20T14:50:59.747Z",
  "data": {
   "settings": [
    {
@@ -20,7 +20,7 @@
     "defaultRounding": "r500",
     "lastBackupAt": null,
     "onboardingDone": true,
-    "createdAt": 1797777608147
+    "createdAt": 1797778247487
    }
   ],
   "productionTypes": [
@@ -131,61 +131,61 @@
   ],
   "materials": [
    {
-    "id": "2da7eef4-dd50-48f2-9501-49a5bdf04afa",
-    "name": "Tas mentah",
-    "unit": "pcs",
-    "pricePerUnit": 50000,
-    "updatedAt": 1797777610152
-   },
-   {
-    "id": "543f8f89-c64d-4ed5-877d-519ec1f86887",
-    "name": "Tepung <img src=x onerror=\"window.__xss=1\">",
-    "unit": "kg",
-    "pricePerUnit": 12000,
-    "updatedAt": 1797777610668
-   },
-   {
-    "id": "6bf8d7f5-bc7b-4fb1-b199-5aebfa4a74c4",
+    "id": "04f233a1-2b5b-4ffe-933a-5e80d7ef49cc",
     "name": "Kain cotton",
     "unit": "meter",
     "pricePerUnit": 45000,
-    "updatedAt": 1797777609103
+    "updatedAt": 1797778248429
    },
    {
-    "id": "7d54e5e2-576c-4de1-be56-af9d9a3139e7",
+    "id": "28cd9c3e-fb4b-480a-89f2-3f63afe169a1",
     "name": "Bahan kue paket",
     "unit": "pcs",
     "pricePerUnit": 8000,
-    "updatedAt": 1797777609619
+    "updatedAt": 1797778248961
+   },
+   {
+    "id": "5a62a102-f087-4f00-a5df-b7774b6b57e8",
+    "name": "Tepung <img src=x onerror=\"window.__xss=1\">",
+    "unit": "kg",
+    "pricePerUnit": 12000,
+    "updatedAt": 1797778250028
+   },
+   {
+    "id": "86f11351-43b1-4552-8577-2e401d1836a6",
+    "name": "Tas mentah",
+    "unit": "pcs",
+    "pricePerUnit": 50000,
+    "updatedAt": 1797778249494
    }
   ],
   "priceHistory": [
    {
-    "materialId": "6bf8d7f5-bc7b-4fb1-b199-5aebfa4a74c4",
+    "materialId": "04f233a1-2b5b-4ffe-933a-5e80d7ef49cc",
     "price": 45000,
     "unit": "meter",
-    "changedAt": 1797777609103,
+    "changedAt": 1797778248429,
     "id": 15
    },
    {
-    "materialId": "7d54e5e2-576c-4de1-be56-af9d9a3139e7",
+    "materialId": "28cd9c3e-fb4b-480a-89f2-3f63afe169a1",
     "price": 8000,
     "unit": "pcs",
-    "changedAt": 1797777609619,
+    "changedAt": 1797778248961,
     "id": 16
    },
    {
-    "materialId": "2da7eef4-dd50-48f2-9501-49a5bdf04afa",
+    "materialId": "86f11351-43b1-4552-8577-2e401d1836a6",
     "price": 50000,
     "unit": "pcs",
-    "changedAt": 1797777610152,
+    "changedAt": 1797778249494,
     "id": 17
    },
    {
-    "materialId": "543f8f89-c64d-4ed5-877d-519ec1f86887",
+    "materialId": "5a62a102-f087-4f00-a5df-b7774b6b57e8",
     "price": 12000,
     "unit": "kg",
-    "changedAt": 1797777610668,
+    "changedAt": 1797778250028,
     "id": 18
    }
   ],
@@ -196,7 +196,7 @@
     "batchYield": 1,
     "recipe": [
      {
-      "materialId": "2da7eef4-dd50-48f2-9501-49a5bdf04afa",
+      "materialId": "86f11351-43b1-4552-8577-2e401d1836a6",
       "qty": 1,
       "qtyUnit": "pcs",
       "wasteBp": 0
@@ -220,9 +220,9 @@
      "grosirMinQty": 12
     },
     "notes": "",
-    "id": "44b09a66-de6f-43c2-bcac-1f816f3a3a22",
-    "createdAt": 1797777615397,
-    "updatedAt": 1797777615968
+    "id": "670924ab-7ead-4366-a9b1-d9962537e6e8",
+    "createdAt": 1797778254968,
+    "updatedAt": 1797778255427
    },
    {
     "name": "Kaos audit",
@@ -230,7 +230,7 @@
     "batchYield": 1,
     "recipe": [
      {
-      "materialId": "6bf8d7f5-bc7b-4fb1-b199-5aebfa4a74c4",
+      "materialId": "04f233a1-2b5b-4ffe-933a-5e80d7ef49cc",
       "qty": 1.2,
       "qtyUnit": "meter",
       "wasteBp": 1000
@@ -257,9 +257,9 @@
      "cost": 150000,
      "orderQty": 50
     },
-    "id": "66f70e46-f58a-4974-bf9a-650791ee9421",
-    "createdAt": 1797777611130,
-    "updatedAt": 1797777611784
+    "id": "8fc210be-dbbf-4df2-9d08-7dbb32357c0c",
+    "createdAt": 1797778250491,
+    "updatedAt": 1797778251310
    },
    {
     "name": "Kue <img src=x onerror=\"window.__xss=1\"> \"audit\"",
@@ -267,7 +267,7 @@
     "batchYield": 1,
     "recipe": [
      {
-      "materialId": "7d54e5e2-576c-4de1-be56-af9d9a3139e7",
+      "materialId": "28cd9c3e-fb4b-480a-89f2-3f63afe169a1",
       "qty": 1,
       "qtyUnit": "pcs",
       "wasteBp": 500
@@ -290,14 +290,14 @@
      "grosirMinQty": 12
     },
     "notes": "Catatan <img src=x onerror=\"window.__xss=1\"> <script>window.__xss2=1</script>",
-    "id": "8a310550-b427-4bf6-ab1e-1288d8560147",
-    "createdAt": 1797777617662,
-    "updatedAt": 1797777618317
+    "id": "c2eda160-7055-41fc-907c-88f2dbe155b6",
+    "createdAt": 1797778257157,
+    "updatedAt": 1797778257859
    }
   ],
   "overheads": [
    {
-    "id": "b9d294e0-740d-4085-adcf-d06f693f6aec",
+    "id": "d967c64b-27f4-4a8b-a5b4-cb33f87c007f",
     "name": "",
     "monthlyRp": 1000
    }

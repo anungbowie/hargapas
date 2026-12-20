@@ -1,0 +1,222 @@
+{
+ "app": "hargapas",
+ "schemaVersion": 1,
+ "exportedAt": "2026-12-20T14:50:16.032Z",
+ "data": {
+  "settings": [
+   {
+    "id": "app",
+    "businessName": "",
+    "thinBelowBp": 2000,
+    "minMarginBp": 2000,
+    "defaultMarginBp": 4000,
+    "overheadMethod": "perUnit",
+    "monthlyUnits": 2000,
+    "monthlyHours": 200,
+    "pphEnabled": false,
+    "pphBp": 50,
+    "ppnEnabled": false,
+    "ppnBp": 1100,
+    "defaultRounding": "r500",
+    "lastBackupAt": null,
+    "onboardingDone": true,
+    "createdAt": 1797778213432
+   }
+  ],
+  "productionTypes": [
+   {
+    "id": "garmen",
+    "name": "Garmen & Jahit",
+    "icon": "shirt",
+    "color": "#3b82f6",
+    "description": "Kain per meter + waste, aksesoris, ongkos jahit, finishing",
+    "sections": [
+     "bahan",
+     "tenaga",
+     "setup",
+     "kemasan",
+     "biayaLain"
+    ],
+    "defaultLaborMode": "perUnit",
+    "unitLabel": "pcs",
+    "builtin": true,
+    "order": 2
+   },
+   {
+    "id": "jasa",
+    "name": "Jasa",
+    "icon": "service",
+    "color": "#10b981",
+    "description": "Jam kerja, transport, alat/bahan habis pakai",
+    "sections": [
+     "tenaga",
+     "bahan",
+     "biayaLain"
+    ],
+    "defaultLaborMode": "hourly",
+    "unitLabel": "job",
+    "builtin": true,
+    "order": 6
+   },
+   {
+    "id": "kerajinan",
+    "name": "Kerajinan Handmade",
+    "icon": "craft",
+    "color": "#ec4899",
+    "description": "Bahan, jam kerja per unit, tarif per jam",
+    "sections": [
+     "bahan",
+     "tenaga",
+     "kemasan",
+     "biayaLain"
+    ],
+    "defaultLaborMode": "hourly",
+    "unitLabel": "pcs",
+    "builtin": true,
+    "order": 3
+   },
+   {
+    "id": "makanan",
+    "name": "Makanan & Minuman",
+    "icon": "food",
+    "color": "#f97316",
+    "description": "Bahan baku, susut, kemasan, gas/listrik, tenaga kerja",
+    "sections": [
+     "bahan",
+     "tenaga",
+     "kemasan",
+     "biayaLain"
+    ],
+    "defaultLaborMode": "hourly",
+    "unitLabel": "porsi",
+    "builtin": true,
+    "order": 1
+   },
+   {
+    "id": "manufaktur",
+    "name": "Manufaktur & Assembly",
+    "icon": "factory",
+    "color": "#6366f1",
+    "description": "BOM, jam mesin, tenaga kerja langsung",
+    "sections": [
+     "bahan",
+     "mesin",
+     "tenaga",
+     "kemasan",
+     "biayaLain"
+    ],
+    "defaultLaborMode": "hourly",
+    "unitLabel": "unit",
+    "builtin": true,
+    "order": 5
+   },
+   {
+    "id": "percetakan",
+    "name": "Percetakan & Sablon",
+    "icon": "print",
+    "color": "#06b6d4",
+    "description": "Bahan, setup cost dibagi jumlah order, ongkos cetak per pcs",
+    "sections": [
+     "bahan",
+     "setup",
+     "tenaga",
+     "kemasan",
+     "biayaLain"
+    ],
+    "defaultLaborMode": "perUnit",
+    "unitLabel": "pcs",
+    "builtin": true,
+    "order": 4
+   }
+  ],
+  "materials": [],
+  "priceHistory": [],
+  "products": [
+   {
+    "name": "Bolu Safari Unik",
+    "typeId": "makanan",
+    "batchYield": 10,
+    "recipe": [],
+    "labor": {
+     "mode": "hourly",
+     "hoursPerBatch": 0,
+     "ratePerHour": 0
+    },
+    "packagingPerUnit": 0,
+    "otherCosts": [],
+    "pricing": {
+     "method": "margin",
+     "value": 4000
+    },
+    "rounding": "r500",
+    "tiers": {
+     "resellerDiscountBp": 2000,
+     "grosirDiscountBp": 2500,
+     "grosirMinQty": 12
+    },
+    "notes": "",
+    "id": "f8d8d4a0-6475-4e07-84a0-d1b4aaf9333d",
+    "createdAt": 1797778214097,
+    "updatedAt": 1797778214528
+   }
+  ],
+  "overheads": [],
+  "channels": [
+   {
+    "id": "grosir",
+    "name": "Channel grosir (diskon 25%)",
+    "feeBp": 0,
+    "voucherBp": 0,
+    "discountBp": 2500,
+    "serviceFeeRp": 0,
+    "shippingSubsidyRp": 0,
+    "enabled": true,
+    "order": 5
+   },
+   {
+    "id": "offline",
+    "name": "Offline / langsung",
+    "feeBp": 0,
+    "voucherBp": 0,
+    "discountBp": 0,
+    "serviceFeeRp": 0,
+    "shippingSubsidyRp": 0,
+    "enabled": true,
+    "order": 1
+   },
+   {
+    "id": "reseller",
+    "name": "Channel reseller (diskon 20%)",
+    "feeBp": 0,
+    "voucherBp": 0,
+    "discountBp": 2000,
+    "serviceFeeRp": 0,
+    "shippingSubsidyRp": 0,
+    "enabled": true,
+    "order": 4
+   },
+   {
+    "id": "shopee",
+    "name": "Shopee",
+    "feeBp": 800,
+    "voucherBp": 200,
+    "discountBp": 0,
+    "serviceFeeRp": 1250,
+    "shippingSubsidyRp": 0,
+    "enabled": true,
+    "order": 2
+   },
+   {
+    "id": "tokotiktok",
+    "name": "Tokopedia / TikTok Shop",
+    "feeBp": 650,
+    "voucherBp": 200,
+    "discountBp": 0,
+    "serviceFeeRp": 1000,
+    "shippingSubsidyRp": 0,
+    "enabled": true,
+    "order": 3
+   }
+  ]
+ }
+}

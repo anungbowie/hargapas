@@ -26,7 +26,20 @@ Cukup sekali buka link di atas, lalu:
 
 Setelah itu buka HargaPas dari ikon di layar utama. App tetap jalan tanpa internet.
 
-> **Penting untuk iPhone:** data di Safari dan data di app layar utama itu **terpisah**. Produk yang kamu isi di Safari tidak muncul otomatis di ikon layar utama. Jadi setelah install, **pakai selalu dari ikon layar utama**. Kalau terlanjur mengisi di Safari: Backup di Safari → buka dari ikon → Pulihkan dari file.
+> **Penting untuk iPhone:** data di Safari dan data di app layar utama itu **terpisah**. Produk yang kamu isi di Safari tidak muncul otomatis di ikon layar utama. Jadi **pasang dulu ke layar utama, baru isi data**, dan pakai selalu dari ikon.
+>
+> HargaPas membantu ini secara otomatis:
+> - Kalau dibuka di Safari biasa (bukan dari ikon), muncul **banner kuning di paling atas**: *"Untuk iPhone: ketuk Bagikan > Tambah ke Layar Utama DULU, baru isi data. Data di Safari dan di ikon layar utama tersimpan terpisah."* Banner bisa ditutup (✕), tapi muncul lagi saat app dibuka ulang di Safari.
+> - Perkenalan awal di iPhone/Safari punya langkah **"Pasang ke Layar Utama dulu"** sebelum langkah isi data contoh. Tombol "Lewati" tidak melompati langkah ini.
+> - Kalau dibuka dari Chrome/Instagram/WhatsApp di iPhone, banner juga mengingatkan untuk membuka link di Safari.
+
+### Terlanjur isi data di Safari? Pindahkan dalam 3 langkah
+
+1. **Di Safari:** buka HargaPas → menu ⋮ → **Backup & pulihkan** → **Backup & bagikan** → pilih **Simpan ke File** (atau kirim ke WhatsApp/chat diri sendiri).
+2. **Pasang & buka app:** ketuk **Bagikan** → **Tambah ke Layar Utama** (kalau belum), lalu buka **HargaPas dari ikon**.
+3. **Di app layar utama:** menu ⋮ → **Backup & pulihkan** → **Pilih file backup** → pilih file dari langkah 1 → **Ya, timpa**.
+
+Panduan yang sama ada di app: **Cara pakai → Pindahkan data dari Safari**, atau tombol **"Sudah isi data di Safari? Pindahkan"** di banner. Di app layar utama yang baru dipasang, perkenalan awal punya tombol **"Sudah isi data di Safari? Pindahkan ke sini"**.
 
 ### Update ke versi terbaru
 App memeriksa versi baru otomatis saat dibuka (perlu internet). Kalau ada, muncul tulisan **"Versi baru tersedia"** → ketuk **Perbarui**. Bisa juga cek manual: menu ⋮ → **Cek pembaruan**. Data kamu tidak hilang saat update.
@@ -109,8 +122,12 @@ npm ci
 npm test          # unit test rumus, data, backup
 npm run build     # hasil di dist/
 npm run preview   # http://localhost:4173/hargapas/
+# uji di browser (butuh Playwright + Chromium, server preview menyala):
+node e2e/smoke.cjs   # alur utama
+node e2e/ios.cjs     # banner Safari iPhone, onboarding, pindah data Safari → layar utama
 ```
 
+- Deteksi iPhone/iPad dan mode layar utama ada di `src/pwa/platform.ts` (fungsi murni, diuji dengan user agent nyata di `src/pwa/__tests__/platform.test.ts`). iPadOS terdeteksi walau mengaku Mac (lewat layar sentuh); mode layar utama dari `navigator.standalone` atau `display-mode: standalone`.
 - Rumus murni ada di `src/domain/` dengan unit test di `src/domain/__tests__/`, termasuk kasus wajib Kue, Kaos, dan error potongan ≥ 100%.
 - Setiap push ke `main`, GitHub Actions menjalankan typecheck → unit test → build → cek dist → deploy ke GitHub Pages. Kalau test gagal, deploy tidak jalan.
 - Kalau nama repo berubah, ganti konstanta `REPO` di `vite.config.ts` dan `BASE` di `scripts/check-dist.mjs`.
