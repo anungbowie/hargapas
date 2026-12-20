@@ -2,7 +2,7 @@
  {
   "name": "Onboarding 3 layar -> mulai dari kosong",
   "ok": true,
-  "info": "637 ms"
+  "info": "1284 ms"
  },
  {
   "name": "4 bahan tampil di tab Bahan",
@@ -107,7 +107,7 @@
  {
   "name": "Import ref-rusak.json ditolak dengan pesan",
   "ok": true,
-  "info": "Produk \"Kaos audit\" memakai bahan yang tidak ada di file. Data kamu tidak diubah."
+  "info": "Produk \"Tas audit\" memakai bahan yang tidak ada di file. Data kamu tidak diubah."
  },
  {
   "name": "Import kosong.json ditolak dengan pesan",
@@ -152,7 +152,7 @@
  {
   "name": "Service worker aktif & mengontrol halaman",
   "ok": true,
-  "info": "{\"active\":true,\"state\":\"activated\",\"scope\":\"http://localhost:4173/hargapas/\",\"controller\":true}"
+  "info": "{\"active\":true,\"state\":\"activated\",\"scope\":\"https://anungbowie.github.io/hargapas/\",\"controller\":true}"
  },
  {
   "name": "Offline: reload tetap tampil (3 produk)",
@@ -187,7 +187,7 @@
  {
   "name": "Tidak ada request ke origin eksternal",
   "ok": true,
-  "info": " | origin terlihat: http://localhost:4173"
+  "info": " | origin terlihat: https://anungbowie.github.io"
  },
  {
   "name": "Excel: tidak ada sel formula (<f>) dari teks user",

@@ -180,4 +180,42 @@
 
 ## Status akhir
 
-Menunggu perbaikan oleh developer
+Dicek ulang setelah perbaikan pada commit `039c505` (deploy live sukses, 20 Des 2026).
+
+**Ringkas:** tidak ada temuan KRITIS. Ketiga temuan TINGGI (T1–T3) **sudah diperbaiki dan lulus cek ulang**. Temuan SEDANG/RENDAH juga diperbaiki, kecuali T11 yang sengaja tidak diubah (alasan di tabel).
+
+| Temuan | Tingkat | Status | Perbaikan | Bukti cek ulang |
+|---|---|---|---|---|
+| T1 `0.250` dibaca 250 | TINGGI | DIPERBAIKI | `parseDecimal`: satu titik = desimal; `0.250` → 0,25; titik berkelompok ≥2 (`1.250.000`) = ribuan. Hint "Dibaca sebagai …" muncul saat mengetik titik/koma | unit test regresi (`validasi-format.test.ts`); `ui-flows`: "Input "0.250" meter dibaca 0,25" (biaya batch Rp 12.375) LULUS lokal & live |
+| T2 Backup susut > 100% ditolak | TINGGI | DIPERBAIKI | skema `wasteBp` max 50000 (sama dengan UI 500%) | test "backup susut 500% round-trip"; `ui-flows`: "Backup dari produk dengan susut 150% bisa dipulihkan" LULUS |
+| T3 Harga di kartu terpotong "…" | TINGGI | DIPERBAIKI | `.kv-value` boleh turun baris, tanpa ellipsis | `layout.cjs` 360/390/768/1366: 0 elemen angka terpotong (satu-satunya `clipped` = judul layar dengan nama 50 huruf tanpa spasi, disengaja; nama lengkap kini tampil di kartu harga) |
+| T4 CLS 0,46 | SEDANG | DIPERBAIKI | penyebab sebenarnya: React memakai ulang `div` loader sebagai kontainer app (bukan hanya font) → loader & app diberi `key` berbeda; render menunggu font maks. 1,2 s | Lighthouse lokal **99/100/100/100** (CLS 0, LCP 2,3 s); live **99/100/100/100** (CLS 0, LCP 2,0 s, TBT 70 ms) — `audit-artifacts/lighthouse-after/` |
+| T5 Dua arti Reseller/Grosir | SEDANG | DIPERBAIKI | channel bawaan diganti nama "Channel reseller (diskon 20%)" / "Channel grosir (diskon 25%)" + migrasi Dexie v2 untuk data lama; penjelasan tier vs channel di Detail, Harga, README | `ui-flows` PDF berisi nama channel baru LULUS |
+| T6 `1.2.3` diterima | RENDAH | DIPERBAIKI | rupiah: titik harus berkelompok 3 digit, selain itu error jelas | unit test |
+| T7 Tombol < 44 px | RENDAH | DIPERBAIKI | `.btn-sm`, chip, langkah, segmented min-height 44 px | `layout.cjs` tap targets |
+| T8 Tabel tak bisa difokus | RENDAH | DIPERBAIKI | `.table-scroll` `tabIndex=0`, `role=region`, `aria-label`, gaya fokus | axe: 0 pelanggaran di 7 halaman |
+| T9 Header > 360 px | RENDAH | DIPERBAIKI | ikon "Cara pakai" disembunyikan < 380 px, `min-width:0` | `layout.cjs`: tidak ada overflow dokumen di 360×640 |
+| T10 PDF bisa memotong isi | RENDAH | DIPERBAIKI | `ensureSpace` → halaman "(lanjutan)"; judul maks 2 baris dengan "..." | `ui-flows` export PDF LULUS |
+| T11 WA menghapus `_ * ~ \`` | RENDAH | DITERIMA (tidak diubah) | Karakter itu adalah penanda format WhatsApp; zero-width space bisa ikut tersalin ke tempat lain dan membingungkan. Nama produk jarang memakainya; dampaknya hanya kosmetik di teks WA (PDF/Excel tetap utuh) | – |
+| T12 Precache duplikat | RENDAH | DIPERBAIKI | `includeAssets` dihapus, `includeManifestIcons:false`, `globIgnores` html2canvas/purify | `dist/sw.js` 21 entri, 1.796 KiB, tanpa duplikat; `pwa-check` 17/17 live |
+| T13 npm audit 4 moderate | RENDAH | DIPERBAIKI | `overrides` glob ^15.0.9 & minimatch ^11.0.19 (build & test lulus) | `npm audit`: **0 kerentanan** |
+| T14 devDeps tak terpakai | RENDAH | DIPERBAIKI | `@testing-library/react`, `jsdom` dihapus | build & test lulus |
+| T15 Overflow angka | RENDAH | DIPERBAIKI | error jika HPP > Rp 1 T atau harga > `MAX_PRICE` | unit test overflow |
+| T16 README kurang | RENDAH | DIPERBAIKI | bagian Safari vs layar utama, update versi, cara mengetik angka, tier vs channel | README |
+
+**Hasil cek ulang lengkap**
+
+| Cek | Lokal | Live (`https://anungbowie.github.io/hargapas/`) |
+|---|---|---|
+| Unit test (`npm test`, juga di GitHub Actions) | 125/125 LULUS | CI hijau |
+| `tsc -b`, `check-dist` | LULUS | – |
+| `e2e/smoke.cjs` | 18/18 | 18/18 |
+| `audit/ui-flows.cjs` | 49/49 | semua LULUS |
+| `audit/pwa-check.cjs` | 17/17 | 17/17 |
+| `audit/layout.cjs` + axe | 0 overflow, 0 pelanggaran | – |
+| Lighthouse (mobile) | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| `npm audit` | 0 kerentanan | – |
+
+**Catatan perubahan skrip auditor:** `audit/ui-flows.cjs` hanya diubah locator-nya — seksi "Tier harga"/"Harga per channel" kini dicari lewat heading (teks penjelasan baru juga memuat kata "Tier harga", memicu strict-mode Playwright), dan regex PDF menerima nama channel baru. Logika cek tidak diubah. `e2e/smoke.cjs`: cek "Tombol simpan nonaktif" kini menunggu satu render (maks. 2 s) karena error didaftarkan lewat effect — sebelumnya kadang dibaca terlalu cepat.
+
+**Belum bisa diuji dari sesi cloud:** perangkat iPhone/Android nyata (install, keyboard, Web Share file, eviction Safari) — lihat checklist tes manual di atas.
