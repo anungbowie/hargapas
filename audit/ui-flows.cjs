@@ -14,8 +14,9 @@ const norm = (s) => s.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 const XSS = '<img src=x onerror="window.__xss=1">';
 
 (async () => {
-  const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true, isMobile: true, hasTouch: true });
+  const remote = !/^https?:\/\/(localhost|127\.)/.test(APP);
+  const browser = await chromium.launch(remote && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true, isMobile: true, hasTouch: true, ignoreHTTPSErrors: remote });
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(APP).origin });
   const page = await ctx.newPage();
   const errs = []; const external = []; const allReq = new Set();

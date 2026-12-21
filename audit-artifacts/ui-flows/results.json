@@ -2,7 +2,7 @@
  {
   "name": "Onboarding 3 layar -> mulai dari kosong",
   "ok": true,
-  "info": "671 ms"
+  "info": "1562 ms"
  },
  {
   "name": "4 bahan tampil di tab Bahan",
@@ -67,7 +67,7 @@
  {
   "name": "WA: berisi harga eceran Kue Rp 21.500",
   "ok": true,
-  "info": "\"*Daftar Harga*\\n_Update 20 Desember 2026_\\n\\n*Kue <img src=x onerror=\\\"window.xss=1\\\"> \\\"audit\\\"*\\n• Eceran: Rp 21.500\\n• Reseller: Rp 17.200\\n• Grosir (min. 12): Rp 16.125\\n\\nSilakan chat untuk orde"
+  "info": "\"*Daftar Harga*\\n_Update 21 Desember 2026_\\n\\n*Kue <img src=x onerror=\\\"window.xss=1\\\"> \\\"audit\\\"*\\n• Eceran: Rp 21.500\\n• Reseller: Rp 17.200\\n• Grosir (min. 12): Rp 16.125\\n\\nSilakan chat untuk orde"
  },
  {
   "name": "WA: teks user tetap plain (tag HTML ditampilkan apa adanya, bukan dirender)",
@@ -152,7 +152,7 @@
  {
   "name": "Service worker aktif & mengontrol halaman",
   "ok": true,
-  "info": "{\"active\":true,\"state\":\"activated\",\"scope\":\"http://localhost:4173/hargapas/\",\"controller\":true}"
+  "info": "{\"active\":true,\"state\":\"activated\",\"scope\":\"https://anungbowie.github.io/hargapas/\",\"controller\":true}"
  },
  {
   "name": "Offline: reload tetap tampil (3 produk)",
@@ -187,7 +187,7 @@
  {
   "name": "Tidak ada request ke origin eksternal",
   "ok": true,
-  "info": " | origin terlihat: http://localhost:4173"
+  "info": " | origin terlihat: https://anungbowie.github.io"
  },
  {
   "name": "Excel: tidak ada sel formula (<f>) dari teks user",

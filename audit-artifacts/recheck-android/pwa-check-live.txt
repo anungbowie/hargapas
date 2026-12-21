@@ -1,4 +1,4 @@
-PASS Manifest dapat diambil (200, JSON) | 200 application/manifest+json; charset=utf-8
+PASS Manifest dapat diambil (200, JSON) | 200 application/manifest+json
 PASS start_url & scope di bawah base path | start_url=/hargapas/ scope=/hargapas/ id=/hargapas/
 PASS name/short_name/display/theme_color/background_color | HargaPas standalone #6d28d9 #f6f3ff
 PASS Ikon 192, 512, 512 maskable dideklarasikan | 192x192:any, 512x512:any, 512x512:maskable
@@ -6,10 +6,10 @@ PASS Ikon icons/icon-192.png ada & ukurannya sesuai | 200 192x192
 PASS Ikon icons/icon-512.png ada & ukurannya sesuai | 200 512x512
 PASS Ikon icons/maskable-512.png ada & ukurannya sesuai | 200 512x512
 PASS Halaman tidak blank (root berisi konten) 
-PASS Service worker aktif & mengontrol, scope = base path | {"scope":"https://anungbowie.github.io/hargapas/","active":"activated","script":"https://anungbowie.github.io/hargapas/sw.js","controller":true}
-PASS Precache terisi | {"keys":["workbox-precache-v2-https://anungbowie.github.io/hargapas/"],"n":21}
+PASS Service worker aktif & mengontrol, scope = base path | {"scope":"http://localhost:4173/hargapas/","active":"activated","script":"http://localhost:4173/hargapas/sw.js","controller":true}
+PASS Precache terisi | {"keys":["workbox-precache-v2-http://localhost:4173/hargapas/"],"n":21}
 PASS Deep link /#/harga tampil (tab Harga, tidak blank) 
-PASS Info: GET sub-path tak dikenal (tanpa SW) | status 404 (hash routing, jadi sub-path tidak dipakai app)
+PASS Info: GET sub-path tak dikenal (tanpa SW) | status 200 (hash routing, jadi sub-path tidak dipakai app)
 PASS Offline: reload deep link #/harga tetap jalan 
 PASS Offline: tab baru detail produk 
 PASS Tidak ada respons 4xx/5xx 

@@ -1,0 +1,4 @@
+dibuka dari cache SW lama: HargaPas v0.2.0 · data tersimpan di perangkat ini https://anungbowie.github.io/hargapas/assets/index-BsVVf9_P.js
+banner "Versi baru tersedia" muncul: true
+setelah Perbarui: HargaPas v0.2.0 · data tersimpan di perangkat ini https://anungbowie.github.io/hargapas/assets/index-CGncNfIT.js | banner masih ada: false
+data contoh masih ada: 6 produk

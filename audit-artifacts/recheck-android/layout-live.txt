@@ -1,0 +1,35 @@
+360x640   produk          docOverflow=false (scrollW 360/360) offenders=0 clipped=0
+360x640   bahan           docOverflow=false (scrollW 360/360) offenders=0 clipped=0
+360x640   harga           docOverflow=false (scrollW 360/360) offenders=0 clipped=0
+360x640   detail          docOverflow=false (scrollW 360/360) offenders=0 clipped=0
+360x640   detail-panjang  docOverflow=false (scrollW 360/360) offenders=0 clipped=1
+360x640   form            docOverflow=false (scrollW 360/360) offenders=0 clipped=0
+360x640   form-harga      docOverflow=false (scrollW 360/360) offenders=0 clipped=0
+390x844   produk          docOverflow=false (scrollW 390/390) offenders=0 clipped=0
+390x844   bahan           docOverflow=false (scrollW 390/390) offenders=0 clipped=0
+390x844   harga           docOverflow=false (scrollW 390/390) offenders=0 clipped=0
+390x844   detail          docOverflow=false (scrollW 390/390) offenders=0 clipped=0
+390x844   detail-panjang  docOverflow=false (scrollW 390/390) offenders=0 clipped=1
+390x844   form            docOverflow=false (scrollW 390/390) offenders=0 clipped=0
+390x844   form-harga      docOverflow=false (scrollW 390/390) offenders=0 clipped=0
+768x1024  produk          docOverflow=false (scrollW 768/768) offenders=0 clipped=0
+768x1024  bahan           docOverflow=false (scrollW 768/768) offenders=0 clipped=0
+768x1024  harga           docOverflow=false (scrollW 768/768) offenders=0 clipped=0
+768x1024  detail          docOverflow=false (scrollW 768/768) offenders=0 clipped=0
+768x1024  detail-panjang  docOverflow=false (scrollW 768/768) offenders=0 clipped=1
+768x1024  form            docOverflow=false (scrollW 768/768) offenders=0 clipped=0
+768x1024  form-harga      docOverflow=false (scrollW 768/768) offenders=0 clipped=0
+1366x768  produk          docOverflow=false (scrollW 1366/1366) offenders=0 clipped=0
+1366x768  bahan           docOverflow=false (scrollW 1366/1366) offenders=0 clipped=0
+1366x768  harga           docOverflow=false (scrollW 1366/1366) offenders=0 clipped=0
+1366x768  detail          docOverflow=false (scrollW 1366/1366) offenders=0 clipped=0
+1366x768  detail-panjang  docOverflow=false (scrollW 1366/1366) offenders=0 clipped=0
+1366x768  form            docOverflow=false (scrollW 1366/1366) offenders=0 clipped=0
+1366x768  form-harga      docOverflow=false (scrollW 1366/1366) offenders=0 clipped=0
+axe produk: tidak ada pelanggaran
+axe bahan: tidak ada pelanggaran
+axe harga: tidak ada pelanggaran
+axe detail: tidak ada pelanggaran
+axe detail-panjang: tidak ada pelanggaran
+axe form: tidak ada pelanggaran
+axe form-harga: tidak ada pelanggaran

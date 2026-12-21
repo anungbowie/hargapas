@@ -1,7 +1,7 @@
 {
  "app": "hargapas",
  "schemaVersion": 1,
- "exportedAt": "2026-12-20T15:49:37.582Z",
+ "exportedAt": "2026-12-21T04:20:23.075Z",
  "data": {
   "settings": [
    {
@@ -18,9 +18,9 @@
     "ppnEnabled": false,
     "ppnBp": 1100,
     "defaultRounding": "r500",
-    "lastBackupAt": 1797781775730,
+    "lastBackupAt": 1797826821292,
     "onboardingDone": true,
-    "createdAt": 1797781760945
+    "createdAt": 1797826806251
    }
   ],
   "productionTypes": [
@@ -131,73 +131,73 @@
   ],
   "materials": [
    {
-    "id": "126d126c-5b5e-491d-bdd9-4abdbe0c45dc",
+    "id": "1eb548fd-a53d-4e20-b52c-c4f8a3520840",
     "name": "Tas mentah",
     "unit": "pcs",
     "pricePerUnit": 50000,
-    "updatedAt": 1797781762881
+    "updatedAt": 1797826808258
    },
    {
-    "id": "1d49dbd6-2f93-4297-8d4f-f740a4fff3ac",
-    "name": "Tepung <img src=x onerror=\"window.__xss=1\">",
-    "unit": "kg",
-    "pricePerUnit": 12000,
-    "updatedAt": 1797781763413
-   },
-   {
-    "id": "e2c2343b-0695-4f2c-a670-6906f17affac",
+    "id": "70da7672-4fab-4dca-9463-b70b3e7e91d6",
     "name": "Bahan kue paket",
     "unit": "pcs",
     "pricePerUnit": 8000,
-    "updatedAt": 1797781762364
+    "updatedAt": 1797826807742
    },
    {
-    "id": "f1dcffee-f092-42dd-a382-ca4942cf117d",
+    "id": "d09c2c8f-419d-4ac6-96ec-fc8f230b3f0d",
     "name": "Kain cotton",
     "unit": "meter",
     "pricePerUnit": 45000,
-    "updatedAt": 1797781761831
+    "updatedAt": 1797826807226
+   },
+   {
+    "id": "f8b65f64-7ca2-4304-a27e-69b69076410d",
+    "name": "Tepung <img src=x onerror=\"window.__xss=1\">",
+    "unit": "kg",
+    "pricePerUnit": 12000,
+    "updatedAt": 1797826808777
    }
   ],
   "priceHistory": [
    {
     "id": 15,
-    "materialId": "f1dcffee-f092-42dd-a382-ca4942cf117d",
+    "materialId": "d09c2c8f-419d-4ac6-96ec-fc8f230b3f0d",
     "price": 45000,
     "unit": "meter",
-    "changedAt": 1797781761831
+    "changedAt": 1797826807226
    },
    {
     "id": 16,
-    "materialId": "e2c2343b-0695-4f2c-a670-6906f17affac",
+    "materialId": "70da7672-4fab-4dca-9463-b70b3e7e91d6",
     "price": 8000,
     "unit": "pcs",
-    "changedAt": 1797781762364
+    "changedAt": 1797826807742
    },
    {
     "id": 17,
-    "materialId": "126d126c-5b5e-491d-bdd9-4abdbe0c45dc",
+    "materialId": "1eb548fd-a53d-4e20-b52c-c4f8a3520840",
     "price": 50000,
     "unit": "pcs",
-    "changedAt": 1797781762881
+    "changedAt": 1797826808258
    },
    {
     "id": 18,
-    "materialId": "1d49dbd6-2f93-4297-8d4f-f740a4fff3ac",
+    "materialId": "f8b65f64-7ca2-4304-a27e-69b69076410d",
     "price": 12000,
     "unit": "kg",
-    "changedAt": 1797781763413
+    "changedAt": 1797826808777
    }
   ],
   "products": [
    {
-    "id": "1e35fb62-c3b3-4b87-9c81-0ba54052d4dc",
+    "id": "1bb919a2-98de-4aff-bc4f-d4db91215f48",
     "name": "Tas audit",
     "typeId": "kerajinan",
     "batchYield": 1,
     "recipe": [
      {
-      "materialId": "126d126c-5b5e-491d-bdd9-4abdbe0c45dc",
+      "materialId": "1eb548fd-a53d-4e20-b52c-c4f8a3520840",
       "qty": 1,
       "qtyUnit": "pcs",
       "wasteBp": 0
@@ -221,17 +221,17 @@
      "grosirMinQty": 12
     },
     "notes": "",
-    "createdAt": 1797781768192,
-    "updatedAt": 1797781768664
+    "createdAt": 1797826813633,
+    "updatedAt": 1797826814091
    },
    {
-    "id": "3d185e5c-ca6c-41ab-ba3a-a8a60e65fb98",
+    "id": "4d106c5b-7057-4629-88f9-d033afdf7c3a",
     "name": "Kue <img src=x onerror=\"window.__xss=1\"> \"audit\"",
     "typeId": "makanan",
     "batchYield": 1,
     "recipe": [
      {
-      "materialId": "e2c2343b-0695-4f2c-a670-6906f17affac",
+      "materialId": "70da7672-4fab-4dca-9463-b70b3e7e91d6",
       "qty": 1,
       "qtyUnit": "pcs",
       "wasteBp": 500
@@ -254,8 +254,8 @@
      "grosirMinQty": 12
     },
     "notes": "Catatan <img src=x onerror=\"window.__xss=1\"> <script>window.__xss2=1</script>",
-    "createdAt": 1797781770375,
-    "updatedAt": 1797781771130
+    "createdAt": 1797826815766,
+    "updatedAt": 1797826816424
    },
    {
     "name": "Kaos audit",
@@ -263,7 +263,7 @@
     "batchYield": 1,
     "recipe": [
      {
-      "materialId": "f1dcffee-f092-42dd-a382-ca4942cf117d",
+      "materialId": "d09c2c8f-419d-4ac6-96ec-fc8f230b3f0d",
       "qty": 1.2,
       "qtyUnit": "meter",
       "wasteBp": 15000
@@ -290,17 +290,17 @@
      "grosirMinQty": 12
     },
     "notes": "",
-    "id": "b1e63d01-84e4-42e7-85e0-e4ccf55820dd",
-    "createdAt": 1797781763874,
-    "updatedAt": 1797781776898
+    "id": "52d4a32d-f057-4d34-b1d0-cff8e6db37d2",
+    "createdAt": 1797826809239,
+    "updatedAt": 1797826822392
    }
   ],
   "overheads": [
    {
-    "id": "d7fe5e2c-e49e-45c6-8f23-3b80dc035fba",
+    "id": "8c7cc997-b299-41c8-9557-838494366e5f",
     "name": "",
     "monthlyRp": 1000,
-    "createdAt": 1797781769797
+    "createdAt": 1797826815207
    }
   ],
   "channels": [

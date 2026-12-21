@@ -178,6 +178,10 @@
 - [ ] Rotasi layar (manifest `orientation: portrait`), font sistem besar (Dynamic Type / Android font scale 130%) — cek kartu produk (T3) dan sticky bar.
 - [ ] Gerakan back Android / swipe back iOS di form yang belum disimpan → dialog "Keluar tanpa simpan?".
 - [ ] Slider simulasi dengan jari (touch) — nilai bergerak per langkah 5%, tidak ikut menggulir halaman.
+- [ ] **Android: bahan baru berulang.** Form Tambah produk → Bahan → "Bahan baru" 5× (mis. Keju kg 57.000). Tiap bahan langsung muncul di resep. Lalu tab Bahan 5× dengan keyboard terbuka.
+- [ ] Tombol Simpan: kosongkan nama → tombol pudar + alasan tertulis; isi → aktif; saat simpan → "Menyimpan…"; kalau gagal → kotak merah, isian tetap ada.
+- [ ] Pindah ke app lain beberapa menit di tengah form, kembali, lalu Simpan → tersimpan atau kotak merah (tidak boleh diam).
+- [ ] Pengaturan: tambah overhead 3× dan channel 3× sambil mengetik cepat → baris baru di bawah/langsung terbuka, nama tidak tercampur.
 - [ ] HP low-end (RAM 2–3 GB) dengan ratusan produk: buka tab Harga & geser slider (uji di sini: 327 ms / ≤149 ms pada CPU 4×).
 
 ---
@@ -343,3 +347,99 @@ Setiap mutasi diterapkan ke satu file, di-build ke folder terpisah, dilayani di 
 | M10 | Chrome iOS dianggap Safari | unit test | **FAIL** 1 test |
 
 Catatan: percobaan pertama M2–M4 tidak menghasilkan output. Ternyata server preview M1 masih menempati port, sehingga M2–M4 sempat menguji build yang salah. Hasil itu dibuang; runner diperbaiki (proses vite dimatikan langsung, hash bundle dicek), lalu M2–M4 diulang dengan hasil di atas.
+
+---
+
+## Tambahan: bug "Simpan bahan tidak merespons" di Android — 21 Des 2026
+
+**Laporan:** Android Chrome (app terpasang). Form Tambah produk → langkah Bahan → sheet "Bahan baru". Bahan pertama (kulit lumpia) berhasil. Bahan kedua (Keju, kg, Rp 57.000): Simpan tidak merespons, tidak ada pesan, tombol tampak terang dengan teks gelap.
+
+### Reproduksi (emulasi Android 360×800, touch, UA Chrome Android, keyboard = viewport 360×440)
+
+Diuji pada kode lama (commit `46c80fb`, sebelum perbaikan; skrip yang sama dengan `e2e/bahan-berulang.cjs` dan `e2e/form-berulang.cjs`).
+
+| Yang dicoba di kode lama | Hasil |
+|---|---|
+| Tab Bahan, 4–5 bahan berturut-turut (keyboard terbuka, ketik per huruf, ketuk cepat, back Android) | Semua tersimpan, tidak terulang |
+| Sheet "Bahan baru" di form produk, 5 bahan | Tiap simpan menutup sheet dan masuk IndexedDB, tapi **tidak pernah masuk ke baris resep** (5/5) |
+| Mode gelap | Tombol primer aktif memang `#a78bfa` dengan teks `#140a2e` ("terang, teks gelap"). Artinya tombolnya **aktif**, bukan nonaktif |
+| App di-background lalu dibuka (CDP freeze/resume), DB dibuka versi lain, mode gelap | Gejala "tidak merespons" tidak muncul |
+| Penulisan IndexedDB dibuat gagal (`IDBObjectStore.put` melempar error) | **Gejala persis sama:** tombol tetap aktif, 3 ketukan tidak berbuat apa-apa, sheet tetap terbuka, tidak ada pesan. Hanya ada `unhandledrejection` di konsol |
+
+### Penyebab: mana yang terbukti
+
+| Dugaan | Putusan | Bukti |
+|---|---|---|
+| Error IndexedDB ditelan | **Terbukti sebagai mekanisme** | Tidak ada `try/catch` di `QuickMaterial.onSave`. Injeksi error mereproduksi gejala persis. Pemicu nyata di HP pengguna **belum terbukti**. Kandidat terkuat: koneksi IndexedDB ditutup Chrome Android setelah app lama di background, atau penyimpanan penuh |
+| Bahan baru dicari di data lama (`useLiveQuery` belum ter-update) | **Terbukti** | `addLine` mencari `data.materials` yang belum berisi bahan baru lalu diam-diam keluar. IndexedDB berisi "Gula", dropdown juga, tapi baris resep 0. Pilih manual → 1 |
+| Flag saving tidak di-reset | Tidak ada di kode lama | Kode lama memang tidak punya flag saving. Mutasi N1 membuktikan tes baru menangkapnya kalau muncul |
+| State sheet dipakai ulang (key sama) | Tidak ada di kode lama | Sheet di-unmount saat ditutup. Mutasi N5 membuktikan tes baru menangkapnya |
+| Validasi memakai nilai basi | Tidak terlihat langsung | Ada ras satu frame: status error kolom didaftarkan lewat `useEffect` sesudah layar digambar, jadi tombol bisa nonaktif sesaat setelah mengetik. Sekali terlihat di uji live (ketuk 0 ms). Diperbaiki dengan `useLayoutEffect` |
+| Handler klik terikat ke instance lama | Tidak terlihat | – |
+
+### Perbaikan
+
+- **`useSaveAction` + `SaveButton` (`src/ui/kit.tsx`)** dipakai di sheet Bahan baru, editor bahan, editor jenis produksi, dan Simpan produk:
+  - tiga status yang selalu jelas: **aktif**, **Menyimpan…** (ikon berputar, tombol terkunci), atau **nonaktif dengan alasan tertulis** di bawah tombol;
+  - tiap kegagalan menampilkan kotak merah (`role="alert"`), isian tetap ada, dan tombol kembali aktif (`finally`);
+  - kunci `busy` mencegah tersimpan dua kali saat diketuk ganda.
+- **`withDbRetry` (`src/data/errors.ts`):** kalau koneksi IndexedDB terputus, DB dibuka ulang lalu dicoba sekali lagi. `friendlyError` menerjemahkan error (penyimpanan penuh, versi lain terbuka, koneksi terputus).
+- **Pengaman global:** `unhandledrejection` kini memunculkan toast error, jadi tidak ada lagi kegagalan yang diam.
+- **Sheet Bahan baru:** di-mount ulang dengan `key` baru tiap dibuka. `saveMaterial` mengembalikan bahan yang tersimpan, lalu bahan itu langsung ditambahkan ke resep tanpa menunggu `useLiveQuery`.
+- **Validasi tanpa jeda:** `TextField` dan `NumberField` mendaftarkan error lewat `useLayoutEffect`.
+
+### Pola serupa di form lain (tiap form 3× berturut-turut, ketik cepat 0 ms dan 150 ms)
+
+| Form | Kode lama | Sesudah perbaikan |
+|---|---|---|
+| Tambah overhead | **Gagal.** Baris baru muncul di posisi acak (urutan UUID), sehingga ketikan masuk ke baris yang salah ("SewaS tempat 1ewa tempat 2"). Nominal sebenarnya tersimpan benar. Catatan: klaim sementara "nominal tersimpan 0" keliru; locator tesnya salah (`Per bulan` juga cocok dengan "Target produksi per bulan") dan sudah dibetulkan | Baris baru selalu di bawah (`createdAt`), langsung fokus, input memakai state lokal. 3/3 tepat |
+| Tambah channel | **Gagal.** Channel baru tidak terbuka. Ketikan tercampur nama bawaan ("Channel baruToko uji 1") | Form channel baru langsung terbuka dan fokus di nama. 3/3 tepat |
+| Tambah jenis produksi | Jalan, tapi tombol nonaktif tanpa alasan | Sheet bersih tiap dibuka, alasan tertulis. 3/3 |
+| Tambah produk + tier | Jalan | 3/3 |
+| Ubah tier | Jalan | 3/3 |
+| Ubah bahan (harga) | Jalan | 3/3, riwayat harga 4 entri |
+
+Skor kode lama: `form-berulang` 11/19, `bahan-berulang` berhenti setelah 18 cek (bahan pertama dari sheet tidak masuk resep).
+
+### Tes regresi baru
+
+- **`e2e/bahan-berulang.cjs` (64 cek):**
+  - 5 bahan lewat sheet di form produk (2 dengan keyboard terbuka): sheet bersih, alasan nonaktif, status Menyimpan…, sheet tertutup, bahan otomatis masuk baris resep;
+  - jalur gagal: error dari injeksi tampil, isian tetap ada, tombol aktif lagi, coba ulang berhasil;
+  - ketuk ganda hanya menyimpan 1;
+  - status tombol dibaca dalam tugas JS yang sama dengan ketikan;
+  - 5 bahan lewat tab Bahan (3 dengan keyboard terbuka);
+  - setelah reload: 12 bahan di daftar dan dropdown, dan resep 5 baris tetap utuh.
+- **`e2e/form-berulang.cjs` (19 cek):** overhead, channel, jenis produksi, produk + tier, tier, ubah bahan, masing-masing 3×.
+- **Unit test (`errors.test.ts`):** `friendlyError`, `isConnectionError`, `withDbRetry`, dan `saveMaterial` mengembalikan bahan. Total 150 unit test.
+
+### Uji mutasi (di salinan repo sekali pakai; repo asli tidak disentuh)
+
+| # | Mutasi | Hasil |
+|---|---|---|
+| N1 | `setSaving(false)` dihapus (bug yang diminta) | **FAIL** "tombol Simpan kembali aktif", lalu tes macet di bahan berikutnya |
+| N2 | Bahan baru dicari di data lama | **FAIL** 5/5 "otomatis masuk baris resep" |
+| N3 | Error ditelan | **FAIL** "pesan error terlihat" |
+| N4 | Kunci `busy` dihapus | **FAIL** ketuk ganda |
+| N5 | Sheet tetap ter-mount, tidak di-reset | **FAIL**: sheet #2 terbuka berisi "Kulit lumpia" |
+| N6 | Overhead tanpa urutan | **FAIL** |
+| N7 | Input overhead terikat ke nilai DB | **FAIL** |
+| N8 | Channel baru tidak dibuka | **FAIL** 3 cek |
+| N9 | `useLayoutEffect` dikembalikan ke `useEffect` | Awalnya **lolos** 4/4 (ras satu frame tidak muncul di emulasi). Ditambah cek yang membaca status tombol di tugas JS yang sama dengan ketikan, sekarang **FAIL 3/3** (`state=invalid`) |
+
+### Hasil cek ulang live (`https://anungbowie.github.io/hargapas/`, commit `cc83363`, artefak `audit-artifacts/recheck-android/`)
+
+| Area | Tes | Hasil |
+|---|---|---|
+| Kegunaan | `bahan-berulang` | 64/64 |
+| Kegunaan | `form-berulang` 0 ms (3×) dan 150 ms | 19/19 tiap run |
+| Kegunaan | `audit/ui-flows.cjs` | 49/49 |
+| Kegunaan | `smoke` | 18/18 |
+| Kegunaan | `ios` | 28/28 |
+| Kegunaan | `audit/layout.cjs` | Tanpa overflow di 4 viewport. axe: tanpa pelanggaran. Satu-satunya teks terpotong: judul panjang tanpa spasi (ellipsis disengaja) |
+| PWA | `pwa-check` | 17/17 |
+| PWA | `update-flow` lokal | Semua PASS |
+| PWA | Lighthouse mobile | Performance 99, Accessibility 100, Best Practices 100, SEO 100 |
+| PWA | Banner update di profil berisi versi lama (v0.1.0 → v0.2.0, lalu build `BsVVf9_P` → `CGncNfIT`) | "Versi baru tersedia" muncul. Perbarui memuat build baru, banner hilang, 6 produk tetap ada |
+
+**Belum terbukti:** pemicu nyata kegagalan di HP pengguna. Yang terbukti adalah mekanismenya (error tertelan) dan bahwa sekarang setiap kegagalan terlihat dan bisa dicoba ulang. Kalau muncul lagi di HP, isi kotak merah di bawah tombol Simpan akan menyebut penyebabnya.

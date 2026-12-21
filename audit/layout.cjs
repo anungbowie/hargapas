@@ -37,11 +37,12 @@ const overflowProbe = (rootSel) => {
 };
 
 (async () => {
-  const browser = await chromium.launch();
+  const remote = !/^https?:\/\/(localhost|127\.)/.test(APP);
+  const browser = await chromium.launch(remote && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
   const summary = [];
   let axeAll = {};
   for (const [w, h] of VPS) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: w < 800, hasTouch: w < 800, bypassCSP: true, deviceScaleFactor: 1 });
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: w < 800, hasTouch: w < 800, bypassCSP: true, deviceScaleFactor: 1, ignoreHTTPSErrors: remote });
     const page = await ctx.newPage();
     await page.goto(APP);
     await page.getByRole('button', { name: 'Lewati' }).click();

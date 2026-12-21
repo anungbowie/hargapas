@@ -39,8 +39,10 @@ PASS Gagal simpan: pesan error terlihat di sheet Penyimpanan HP penuh. Hapus fot
 PASS Gagal simpan: sheet tetap terbuka, isian tidak hilang 
 PASS Gagal simpan: tombol Simpan kembali aktif (flag menyimpan di-reset) 
 PASS Coba lagi setelah gagal: tersimpan dan masuk resep 
-PASS Tap ganda: hanya 1 "Bawang putih" tersimpan [["24ec4a9f",1797825695820]] [["put","Bawang putih",9230]]
+PASS Tombol Simpan langsung aktif tepat setelah nama diketik state=ready
+PASS Tap ganda: hanya 1 "Bawang putih" tersimpan [["b79d002f",1797826645097]] [["put","Bawang putih",9512]]
 PASS Produk tersimpan dengan 5 baris resep dari sheet 5 baris
+PASS Tombol Simpan aktif seketika (tugas JS yang sama dengan ketikan) state=ready
 PASS Tab Bahan #1: form dibuka bersih 
 PASS Tab Bahan #1: Simpan aktif & terjangkau (keyboard terbuka) y=299 layar=440
 PASS Tab Bahan #1: kembali ke daftar, "Tepung terigu" ada 
@@ -61,4 +63,4 @@ PASS Setelah reload: semua 12 bahan ada di dropdown resep 12 opsi
 PASS Setelah reload: resep produk masih 5 bahan yang benar ["Kulit lumpia","Keju","Telur","Minyak goreng","Daun bawang"]
 PASS Tidak ada error JS tak tertangani []
 
-62/62 lulus
+64/64 lulus
