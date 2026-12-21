@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AlertTriangle, ArrowLeft, CheckCircle2, Info, XCircle } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, CheckCircle2, Info, Loader2, XCircle } from 'lucide-react';
+import { friendlyError, withDbRetry } from '../data/errors';
 import { parseDecimal, parsePercent, parseRupiah } from '../domain/validate';
 import { formatNumber } from '../domain/format';
 import { bpToPercent } from '../domain/money';
@@ -224,26 +225,81 @@ type ConfirmOpts = { title: string; message: ReactNode; confirmLabel?: string; d
 const ConfirmCtx = createContext<(o: ConfirmOpts) => Promise<boolean>>(async () => false);
 export const useConfirm = () => useContext(ConfirmCtx);
 
-type ToastItem = { id: number; text: string };
-const ToastCtx = createContext<(text: string) => void>(() => {});
+type ToastItem = { id: number; text: string; kind: 'ok' | 'error' };
+type ToastFn = (text: string, kind?: 'ok' | 'error') => void;
+const ToastCtx = createContext<ToastFn>(() => {});
 export const useToast = () => useContext(ToastCtx);
+
+/* ---------------- Aksi simpan ---------------- */
+/**
+ * Satu-satunya jalur untuk tombol Simpan: flag "menyimpan" selalu dikembalikan (finally),
+ * kegagalan ditampilkan sebagai pesan, dan koneksi IndexedDB yang ditutup browser dicoba ulang sekali.
+ */
+export function useSaveAction() {
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const busy = useRef(false);
+  const run = useCallback(async (fn: () => Promise<void>) => {
+    if (busy.current) return; // cegah tap ganda
+    busy.current = true;
+    setSaving(true);
+    setError(null);
+    try {
+      await withDbRetry(fn);
+    } catch (e) {
+      console.error('Gagal menyimpan', e);
+      setError(friendlyError(e));
+    } finally {
+      busy.current = false;
+      setSaving(false);
+    }
+  }, []);
+  return { saving, error, run, clearError: () => setError(null) };
+}
+
+/**
+ * Tombol Simpan dengan status yang selalu jelas:
+ * aktif · menyimpan (ikon berputar) · nonaktif karena validasi (alasan tertulis di bawah tombol).
+ */
+export function SaveButton({ onClick, saving, disabledReason, error, label = 'Simpan', className = 'btn btn-primary', block }: {
+  onClick: () => void; saving: boolean; disabledReason?: string | null; error?: string | null; label?: ReactNode; className?: string; block?: boolean;
+}) {
+  const id = useId();
+  const disabled = saving || !!disabledReason;
+  return (
+    <div className="save-wrap" style={block ? { gridColumn: '1 / -1' } : undefined}>
+      <button className={`${className} ${block ? 'btn-block' : ''}`} onClick={onClick} disabled={disabled} aria-busy={saving || undefined}
+        aria-describedby={disabledReason || error ? id : undefined} data-state={saving ? 'saving' : disabledReason ? 'invalid' : 'ready'}>
+        {saving ? <><Loader2 size={18} className="spin" aria-hidden /> Menyimpan…</> : label}
+      </button>
+      {error ? <div id={id} className="save-msg error" role="alert">{error}</div>
+        : disabledReason && !saving ? <div id={id} className="save-msg">{disabledReason}</div> : null}
+    </div>
+  );
+}
 
 export function FeedbackProvider({ children }: { children: ReactNode }) {
   const [confirm, setConfirm] = useState<(ConfirmOpts & { resolve: (v: boolean) => void }) | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const ask = useCallback((o: ConfirmOpts) => new Promise<boolean>((resolve) => setConfirm({ ...o, resolve })), []);
-  const toast = useCallback((text: string) => {
+  const toast = useCallback<ToastFn>((text, kind = 'ok') => {
     const id = Date.now() + Math.random();
-    setToasts((t) => [...t, { id, text }]);
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3200);
+    setToasts((t) => [...t.slice(-1), { id, text, kind }]); // maks. 2 sekaligus supaya tidak menutupi layar
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), kind === 'error' ? 7000 : 3200);
   }, []);
+  // Jaring pengaman: error async yang lolos dari handler mana pun tetap terlihat oleh pengguna.
+  useEffect(() => {
+    const onRej = (ev: PromiseRejectionEvent) => { toast(friendlyError(ev.reason), 'error'); };
+    window.addEventListener('unhandledrejection', onRej);
+    return () => window.removeEventListener('unhandledrejection', onRej);
+  }, [toast]);
   const close = (v: boolean) => { confirm?.resolve(v); setConfirm(null); };
   return (
     <ConfirmCtx.Provider value={ask}>
       <ToastCtx.Provider value={toast}>
         {children}
         <div className="toasts" aria-live="polite">
-          {toasts.map((t) => <div key={t.id} className="toast"><CheckCircle2 size={18} />{t.text}</div>)}
+          {toasts.map((t) => <div key={t.id} className={`toast ${t.kind === 'error' ? 'toast-error' : ''}`} role={t.kind === 'error' ? 'alert' : undefined}>{t.kind === 'error' ? <XCircle size={18} /> : <CheckCircle2 size={18} />}{t.text}</div>)}
         </div>
         {confirm && (
           <Dialog title={confirm.title} onClose={() => close(false)}>

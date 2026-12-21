@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus, Save, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Loader2, Plus, Save, Trash2 } from 'lucide-react';
 import type { AppData } from '../../hooks/data';
-import type { Product, ProductionType, RecipeLine, SectionKey } from '../../data/types';
+import type { Material, Product, ProductionType, RecipeLine, SectionKey } from '../../data/types';
 import { computeProduct } from '../../data/compute';
 import { saveMaterial, saveProduct } from '../../data/repo';
 import { formatBp, formatRp } from '../../domain/format';
@@ -10,7 +10,7 @@ import { compareCompetitor } from '../../domain/pricing';
 import { ROUNDING_LABEL, type RoundingMode } from '../../domain/rounding';
 import { DEFAULT_TIERS } from '../../domain/tiers';
 import { compatibleUnits, UNIT_LABEL, UNITS, type Unit } from '../../domain/units';
-import { Dialog, FormErrorsProvider, Notice, NumberField, Screen, Segmented, SelectField, StatusBadge, TextField, Toggle, useConfirm, useFormErrors, useToast } from '../../ui/kit';
+import { Dialog, FormErrorsProvider, Notice, NumberField, Screen, Segmented, SelectField, SaveButton, StatusBadge, TextField, Toggle, useConfirm, useFormErrors, useSaveAction, useToast } from '../../ui/kit';
 import { TypeIcon } from '../../ui/icons';
 import { back, go } from '../../hooks/route';
 
@@ -59,10 +59,12 @@ export function ProductForm({ data, product }: { data: AppData; product?: Produc
   const errors = useFormErrors();
   const confirm = useConfirm();
   const toast = useToast();
-  const [saving, setSaving] = useState(false);
+  const saveAct = useSaveAction();
+  const saving = saveAct.saving;
   const sections = new Set(type?.sections ?? []);
 
-  const set = (patch: Partial<Product>) => { setDraft((d) => ({ ...d, ...patch })); setDirty(true); };
+  // Patch boleh berupa fungsi dari draft terbaru, supaya pembaruan setelah await tidak memakai draft lama.
+  const set: SetFn = (patch) => { setDraft((d) => ({ ...d, ...(typeof patch === 'function' ? patch(d) : patch) })); setDirty(true); };
   const calc = useMemo(() => computeProduct(draft, data.ctx), [draft, data.ctx]);
   const canSave = draft.name.trim() !== '' && draft.batchYield > 0 && errors.count === 0 && !saving;
 
@@ -71,18 +73,18 @@ export function ProductForm({ data, product }: { data: AppData; product?: Produc
     back(product ? `produk/${product.id}` : 'produk');
   };
 
-  const onSave = async () => {
+  const saveBlocker = draft.name.trim() === '' ? 'Isi nama produk dulu (langkah 1 Info).'
+    : !(draft.batchYield > 0) ? 'Isi hasil per batch minimal 1.'
+    : errors.count > 0 ? 'Ada kolom yang salah. Perbaiki yang bertanda merah.' : null;
+  const onSave = () => {
     if (!canSave) return;
-    setSaving(true);
-    try {
+    return saveAct.run(async () => {
       const { id, createdAt, updatedAt: _u, ...rest } = draft;
       void _u;
       const nid = await saveProduct({ ...rest, name: rest.name.trim(), id: id || undefined, createdAt });
       toast(product ? 'Produk diperbarui' : 'Produk tersimpan 🎉');
       go(`produk/${nid}`, { replace: true });
-    } finally {
-      setSaving(false);
-    }
+    });
   };
 
   return (
@@ -173,20 +175,25 @@ export function ProductForm({ data, product }: { data: AppData; product?: Produc
           </div>
           <div className="sticky-actions">
             {stepIdx > 0 && <button className="icon-btn" style={{ height: 46 }} onClick={() => setStepIdx(stepIdx - 1)} aria-label="Langkah sebelumnya"><ChevronLeft /></button>}
-            {product && stepIdx < steps.length - 1 && <button className="btn btn-ghost btn-sm" onClick={onSave} disabled={!canSave}>Simpan</button>}
+            {product && stepIdx < steps.length - 1 && <button className="btn btn-ghost btn-sm" onClick={onSave} disabled={!canSave} aria-busy={saving || undefined}>{saving ? 'Menyimpan…' : 'Simpan'}</button>}
             {stepIdx < steps.length - 1 ? (
               <button className="btn btn-primary btn-sm" onClick={() => setStepIdx(stepIdx + 1)} disabled={step === 'info' && draft.name.trim() === ''}>Lanjut: {STEP_LABEL[steps[stepIdx + 1]]} <ChevronRight size={18} /></button>
             ) : (
-              <button className="btn btn-lime btn-sm" onClick={onSave} disabled={!canSave}><Save size={18} /> Simpan produk</button>
+              <button className="btn btn-lime btn-sm" onClick={onSave} disabled={!canSave} aria-busy={saving || undefined} aria-describedby="sb-save-msg" data-state={saving ? 'saving' : saveBlocker ? 'invalid' : 'ready'}>
+                {saving ? <><Loader2 size={18} className="spin" aria-hidden /> Menyimpan…</> : <><Save size={18} /> Simpan produk</>}
+              </button>
             )}
           </div>
+          {(saveAct.error || (saveBlocker && (stepIdx === steps.length - 1 || product))) && (
+            <div id="sb-save-msg" className={`save-msg ${saveAct.error ? 'error' : ''}`} role={saveAct.error ? 'alert' : undefined} style={{ maxWidth: 760, margin: '6px auto 0' }}>{saveAct.error ?? saveBlocker}</div>
+          )}
         </div>
       </div>
     </Screen>
   );
 }
 
-type SetFn = (p: Partial<Product>) => void;
+type SetFn = (p: Partial<Product> | ((d: Product) => Partial<Product>)) => void;
 
 function InfoStep({ data, draft, set }: { data: AppData; draft: Product; set: SetFn }) {
   const type = data.typeMap.get(draft.typeId);
@@ -219,15 +226,21 @@ function InfoStep({ data, draft, set }: { data: AppData; draft: Product; set: Se
 
 function BahanStep({ data, draft, set }: { data: AppData; draft: Product; set: SetFn }) {
   const [adding, setAdding] = useState(false);
+  const toast = useToast();
+  // Bahan yang baru dibuat lewat sheet, dipakai sampai data.materials ikut diperbarui.
+  const [created, setCreated] = useState<Map<string, Material>>(() => new Map());
   const matMap = data.ctx.materials;
-  const update = (i: number, patch: Partial<RecipeLine>) => set({ recipe: draft.recipe.map((r, j) => (j === i ? { ...r, ...patch } : r)) });
-  const remove = (i: number) => set({ recipe: draft.recipe.filter((_, j) => j !== i) });
-  const addLine = (materialId: string) => {
-    const m = matMap.get(materialId);
-    if (!m) return;
+  const findMat = (id: string) => matMap.get(id) ?? created.get(id);
+  const update = (i: number, patch: Partial<RecipeLine>) => set((d) => ({ recipe: d.recipe.map((r, j) => (j === i ? { ...r, ...patch } : r)) }));
+  const remove = (i: number) => set((d) => ({ recipe: d.recipe.filter((_, j) => j !== i) }));
+  // Menerima objek bahan langsung: bahan yang baru disimpan belum ada di data.materials
+  // (useLiveQuery memperbarui sesudahnya), jadi jangan dicari lewat matMap.
+  const addLine = (m: Material) => {
     const qtyUnit: Unit = m.unit === 'kg' ? 'gr' : m.unit === 'liter' ? 'ml' : m.unit;
-    set({ recipe: [...draft.recipe, { materialId, qty: 0, qtyUnit, wasteBp: 0 }] });
+    set((d) => (d.recipe.some((r) => r.materialId === m.id) ? {} : { recipe: [...d.recipe, { materialId: m.id, qty: 0, qtyUnit, wasteBp: 0 }] }));
   };
+  const [sheetKey, setSheetKey] = useState(0);
+  const openSheet = () => { setSheetKey((k) => k + 1); setAdding(true); };
   const unused = data.materials.filter((m) => !draft.recipe.some((r) => r.materialId === m.id));
 
   return (
@@ -236,7 +249,7 @@ function BahanStep({ data, draft, set }: { data: AppData; draft: Product; set: S
       {draft.batchYield > 1 && <Notice kind="info">Isi jumlah untuk <b>1 batch</b> (jadi {draft.batchYield} unit). App membagi otomatis.</Notice>}
       {draft.recipe.length === 0 && <p className="muted small">Belum ada bahan. Pilih dari daftar bahan atau buat bahan baru.</p>}
       {draft.recipe.map((r, i) => {
-        const m = matMap.get(r.materialId);
+        const m = findMat(r.materialId);
         if (!m) return <Notice key={i} kind="error">Bahan sudah dihapus. <button className="btn btn-sm btn-danger" onClick={() => remove(i)}>Hapus baris</button></Notice>;
         const cost = materialLineCost({ name: m.name, pricePerUnit: m.pricePerUnit, priceUnit: m.unit, qty: r.qty, qtyUnit: r.qtyUnit, wasteBp: r.wasteBp });
         return (
@@ -259,26 +272,35 @@ function BahanStep({ data, draft, set }: { data: AppData; draft: Product; set: S
       })}
       <div className="grid-2">
         <div className="input-wrap">
-          <select aria-label="Tambah bahan dari daftar" value="" onChange={(e) => e.target.value && addLine(e.target.value)}>
+          <select aria-label="Tambah bahan dari daftar" value="" onChange={(e) => { const m = matMap.get(e.target.value); if (m) addLine(m); }}>
             <option value="">+ Pilih bahan…</option>
             {unused.map((m) => <option key={m.id} value={m.id}>{m.name} ({formatRp(m.pricePerUnit)}/{UNIT_LABEL[m.unit]})</option>)}
           </select>
         </div>
-        <button className="btn btn-soft" onClick={() => setAdding(true)}><Plus size={18} /> Bahan baru</button>
+        <button className="btn btn-soft" onClick={openSheet}><Plus size={18} /> Bahan baru</button>
       </div>
-      {adding && <QuickMaterial onClose={() => setAdding(false)} onCreated={(id) => { setAdding(false); addLine(id); }} />}
+      {/* key baru setiap dibuka: sheet selalu mulai dari state bersih (isi, flag menyimpan, error). */}
+      {adding && <QuickMaterial key={sheetKey} onClose={() => setAdding(false)} onCreated={(m) => { setCreated((c) => new Map(c).set(m.id, m)); setAdding(false); addLine(m); toast(`"${m.name}" ditambahkan ke resep`); }} />}
     </div>
   );
 }
 
-export function QuickMaterial({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string) => void }) {
+export function QuickMaterial({ onClose, onCreated }: { onClose: () => void; onCreated: (m: Material) => void }) {
   const [name, setName] = useState('');
   const [unit, setUnit] = useState<Unit>('kg');
   const [price, setPrice] = useState(0);
   const errors = useFormErrors();
-  const ok = name.trim() !== '' && errors.count === 0;
+  const save = useSaveAction();
+  const reason = name.trim() === '' ? 'Isi nama bahan dulu.' : errors.count > 0 ? 'Perbaiki kolom yang bertanda merah.' : null;
+  const onSave = () => {
+    if (reason) return;
+    void save.run(async () => {
+      const { material } = await saveMaterial({ name: name.trim(), unit, pricePerUnit: price });
+      onCreated(material);
+    });
+  };
   return (
-    <Dialog title="Bahan baru" onClose={onClose}>
+    <Dialog title="Bahan baru" onClose={() => { if (!save.saving) onClose(); }}>
       <FormErrorsProvider value={errors.ctx}>
         <div className="stack">
           <TextField label="Nama bahan" value={name} onChange={setName} required autoFocus placeholder="mis. Gula aren" />
@@ -286,9 +308,9 @@ export function QuickMaterial({ onClose, onCreated }: { onClose: () => void; onC
             <SelectField label="Satuan beli" value={unit} onChange={setUnit} options={UNITS.map((u) => ({ value: u, label: UNIT_LABEL[u] }))} />
             <NumberField label={`Harga per ${UNIT_LABEL[unit]}`} prefix="Rp" value={price} onChange={setPrice} />
           </div>
-          <div className="grid-2 mt">
-            <button className="btn btn-ghost" onClick={onClose}>Batal</button>
-            <button className="btn btn-primary" disabled={!ok} onClick={async () => onCreated((await saveMaterial({ name: name.trim(), unit, pricePerUnit: price })).id)}>Simpan</button>
+          <div className="grid-2 mt" style={{ alignItems: 'start' }}>
+            <button className="btn btn-ghost" onClick={onClose} disabled={save.saving}>Batal</button>
+            <SaveButton onClick={onSave} saving={save.saving} disabledReason={reason} error={save.error} />
           </div>
         </div>
       </FormErrorsProvider>

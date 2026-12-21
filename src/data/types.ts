@@ -77,6 +77,8 @@ export interface Overhead {
   name: string;
   monthlyRp: Rp;
   isSample?: boolean;
+  /** Untuk urutan tampil (baris baru selalu di bawah). Data lama tanpa nilai ini dianggap paling awal. */
+  createdAt?: number;
 }
 
 export interface Channel extends ChannelFees {

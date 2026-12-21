@@ -22,7 +22,8 @@ export function useAppData(): AppData | null {
   const types = useLiveQuery(() => db.productionTypes.orderBy('order').toArray());
   const materials = useLiveQuery(() => db.materials.orderBy('name').toArray());
   const products = useLiveQuery(() => db.products.orderBy('updatedAt').reverse().toArray());
-  const overheads = useLiveQuery(() => db.overheads.toArray());
+  // Urut stabil: yang lama dulu, baris baru di bawah (bukan urutan acak ID).
+  const overheads = useLiveQuery(async () => (await db.overheads.toArray()).sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0) || a.id.localeCompare(b.id)));
   const channels = useLiveQuery(() => db.channels.orderBy('order').toArray());
 
   return useMemo(() => {

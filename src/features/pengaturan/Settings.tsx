@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Plus, Trash2, Pencil } from 'lucide-react';
 import type { AppData } from '../../hooks/data';
 import type { Channel, Overhead, ProductionType, SectionKey, Settings as S } from '../../data/types';
@@ -6,7 +6,8 @@ import { db, newId } from '../../data/db';
 import { deleteSampleData, updateSettings } from '../../data/repo';
 import { formatRp } from '../../domain/format';
 import { ROUNDING_LABEL, type RoundingMode } from '../../domain/rounding';
-import { Dialog, FormErrorsProvider, Notice, NumberField, Screen, Segmented, SelectField, TextField, Toggle, useConfirm, useFormErrors, useToast } from '../../ui/kit';
+import { Dialog, FormErrorsProvider, Notice, NumberField, SaveButton, Screen, Segmented, SelectField, TextField, Toggle, useConfirm, useFormErrors, useSaveAction, useToast } from '../../ui/kit';
+import { friendlyError, withDbRetry } from '../../data/errors';
 import { TYPE_COLORS, TYPE_ICONS, TypeIcon } from '../../ui/icons';
 import { back } from '../../hooks/route';
 
@@ -17,10 +18,23 @@ export function SettingsScreen({ data }: { data: AppData }) {
   const toast = useToast();
   const errors = useFormErrors();
   const [editType, setEditType] = useState<ProductionType | 'new' | null>(null);
+  const [typeKey, setTypeKey] = useState(0);
+  const openType = (t: ProductionType | 'new') => { setTypeKey((k) => k + 1); setEditType(t); };
+  const [newOverheadId, setNewOverheadId] = useState<string | null>(null);
+  const [newChannelId, setNewChannelId] = useState<string | null>(null);
+  // Semua tulisan langsung dari Pengaturan: gagal = pesan terlihat, koneksi terputus = dicoba ulang sekali.
+  const write = (fn: () => Promise<unknown>) => { withDbRetry(fn).catch((e) => toast(friendlyError(e), 'error')); };
   const sampleCount = data.products.filter((p) => p.isSample).length + data.materials.filter((m) => m.isSample).length + data.overheads.filter((o) => o.isSample).length;
 
-  const updOverhead = (o: Overhead, patch: Partial<Overhead>) => db.overheads.put({ ...o, ...patch, isSample: undefined });
-  const updChannel = (c: Channel, patch: Partial<Channel>) => db.channels.put({ ...c, ...patch });
+  // update() hanya mengubah kolom yang disentuh, jadi ketikan di satu kolom tidak menimpa kolom lain dengan nilai lama.
+  const updOverhead = (o: Overhead, patch: Partial<Overhead>) => write(() => db.overheads.update(o.id, { ...patch, isSample: undefined }));
+  const updChannel = (c: Channel, patch: Partial<Channel>) => write(() => db.channels.update(c.id, patch));
+  const addOverhead = () => { const id = newId(); setNewOverheadId(id); write(() => db.overheads.add({ id, name: '', monthlyRp: 0, createdAt: Date.now() })); };
+  const addChannel = () => {
+    const id = newId(); setNewChannelId(id);
+    const order = Math.max(0, ...data.channels.map((c) => c.order)) + 1;
+    write(() => db.channels.add({ id, name: `Channel baru ${data.channels.length + 1}`, feeBp: 0, voucherBp: 0, discountBp: 0, serviceFeeRp: 0, shippingSubsidyRp: 0, enabled: true, order }));
+  };
 
   return (
     <Screen title="Pengaturan" onBack={() => back('produk')}>
@@ -35,13 +49,9 @@ export function SettingsScreen({ data }: { data: AppData }) {
             <h2 className="section-title">🏠 Overhead bulanan</h2>
             <p className="small muted">Biaya tetap tiap bulan (sewa, listrik, internet, penyusutan alat). Dibebankan ke setiap unit produk.</p>
             {data.overheads.map((o) => (
-              <div key={o.id} className="row" style={{ alignItems: 'flex-end' }}>
-                <div className="grow"><TextField label="Nama" value={o.name} onChange={(name) => updOverhead(o, { name })} maxLength={80} /></div>
-                <div style={{ width: '42%' }}><NumberField label="Per bulan" prefix="Rp" value={o.monthlyRp} onChange={(monthlyRp) => updOverhead(o, { monthlyRp })} allowEmpty /></div>
-                <button className="icon-btn" onClick={() => db.overheads.delete(o.id)} aria-label={`Hapus ${o.name}`} style={{ marginBottom: 3 }}><Trash2 size={18} /></button>
-              </div>
+              <OverheadRow key={o.id} o={o} isNew={o.id === newOverheadId} onChange={(patch) => updOverhead(o, patch)} onDelete={() => write(() => db.overheads.delete(o.id))} />
             ))}
-            <button className="btn btn-soft btn-sm" onClick={() => db.overheads.put({ id: newId(), name: '', monthlyRp: 0 })}><Plus size={18} /> Tambah overhead</button>
+            <button className="btn btn-soft btn-sm" onClick={addOverhead}><Plus size={18} /> Tambah overhead</button>
             <div className="row between"><b>Total</b><b className="num">{formatRp(data.ctx.overheadTotal)} / bulan</b></div>
             <div className="divider" />
             <span className="field-label">Cara membagi overhead</span>
@@ -71,28 +81,10 @@ export function SettingsScreen({ data }: { data: AppData }) {
             <h2 className="section-title">🛒 Channel jual</h2>
             <Notice kind="warn">Fee marketplace sering berubah dan beda per kategori/program. Angka bawaan hanya contoh, cek di aplikasi seller kamu.</Notice>
             {data.channels.map((c) => (
-              <details key={c.id} className="card flat">
-                <summary className="row between" style={{ cursor: 'pointer', minHeight: 40 }}>
-                  <b>{c.name || 'Channel baru'}</b>
-                  <span className="small muted">{c.enabled ? `fee ${(c.feeBp / 100).toLocaleString('id-ID')}%` : 'nonaktif'}</span>
-                </summary>
-                <div className="stack mt">
-                  <Toggle label="Aktif" checked={c.enabled} onChange={(enabled) => updChannel(c, { enabled })} />
-                  <TextField label="Nama channel" value={c.name} onChange={(name) => updChannel(c, { name })} maxLength={60} />
-                  <div className="grid-3">
-                    <NumberField label="Fee/komisi" kind="percent" suffix="%" value={c.feeBp} onChange={(feeBp) => updChannel(c, { feeBp })} allowEmpty />
-                    <NumberField label="Voucher/promo" kind="percent" suffix="%" value={c.voucherBp} onChange={(voucherBp) => updChannel(c, { voucherBp })} allowEmpty />
-                    <NumberField label="Diskon" kind="percent" suffix="%" value={c.discountBp} onChange={(discountBp) => updChannel(c, { discountBp })} allowEmpty />
-                  </div>
-                  <div className="grid-2">
-                    <NumberField label="Biaya layanan / order" prefix="Rp" value={c.serviceFeeRp} onChange={(serviceFeeRp) => updChannel(c, { serviceFeeRp })} allowEmpty />
-                    <NumberField label="Ongkir ditanggung / order" prefix="Rp" value={c.shippingSubsidyRp} onChange={(shippingSubsidyRp) => updChannel(c, { shippingSubsidyRp })} allowEmpty />
-                  </div>
-                  <button className="btn btn-danger btn-sm" onClick={async () => { if (await confirm({ title: 'Hapus channel?', message: c.name, danger: true, confirmLabel: 'Hapus' })) db.channels.delete(c.id); }}><Trash2 size={16} /> Hapus channel</button>
-                </div>
-              </details>
+              <ChannelRow key={c.id} c={c} isNew={c.id === newChannelId} onChange={(patch) => updChannel(c, patch)}
+                onDelete={async () => { if (await confirm({ title: 'Hapus channel?', message: c.name, danger: true, confirmLabel: 'Hapus' })) write(() => db.channels.delete(c.id)); }} />
             ))}
-            <button className="btn btn-soft btn-sm" onClick={() => db.channels.put({ id: newId(), name: 'Channel baru', feeBp: 0, voucherBp: 0, discountBp: 0, serviceFeeRp: 0, shippingSubsidyRp: 0, enabled: true, order: data.channels.length + 1 })}><Plus size={18} /> Tambah channel</button>
+            <button className="btn btn-soft btn-sm" onClick={addChannel}><Plus size={18} /> Tambah channel</button>
           </section>
 
           <section className="card stack">
@@ -107,13 +99,13 @@ export function SettingsScreen({ data }: { data: AppData }) {
           <section className="card stack">
             <h2 className="section-title">🧩 Jenis produksi</h2>
             {data.types.map((t) => (
-              <button key={t.id} className="list-item" onClick={() => setEditType(t)}>
+              <button key={t.id} className="list-item" onClick={() => openType(t)}>
                 <TypeIcon icon={t.icon} color={t.color} />
                 <div className="grow"><div className="bold">{t.name}</div><div className="tiny muted">{t.description}</div></div>
                 <Pencil size={16} className="muted" />
               </button>
             ))}
-            <button className="btn btn-soft btn-sm" onClick={() => setEditType('new')}><Plus size={18} /> Tambah jenis produksi</button>
+            <button className="btn btn-soft btn-sm" onClick={() => openType('new')}><Plus size={18} /> Tambah jenis produksi</button>
           </section>
 
           <section className="card stack">
@@ -127,7 +119,7 @@ export function SettingsScreen({ data }: { data: AppData }) {
           </section>
         </div>
       </FormErrorsProvider>
-      {editType && <TypeEditor data={data} type={editType === 'new' ? undefined : editType} onClose={() => setEditType(null)} />}
+      {editType && <TypeEditor key={typeKey} data={data} type={editType === 'new' ? undefined : editType} onClose={() => setEditType(null)} />}
     </Screen>
   );
 }
@@ -140,7 +132,8 @@ function TypeEditor({ data, type, onClose }: { data: AppData; type?: ProductionT
   const confirm = useConfirm();
   const used = type ? data.products.filter((p) => p.typeId === type.id).length : 0;
   const toggle = (k: SectionKey) => setT({ ...t, sections: t.sections.includes(k) ? t.sections.filter((x) => x !== k) : [...t.sections, k] });
-  const ok = t.name.trim() !== '' && t.sections.length > 0 && errors.count === 0;
+  const save = useSaveAction();
+  const reason = t.name.trim() === '' ? 'Isi nama jenis produksi dulu.' : t.sections.length === 0 ? 'Pilih minimal satu komponen biaya.' : errors.count > 0 ? 'Perbaiki kolom yang bertanda merah.' : null;
   return (
     <Dialog title={type ? 'Edit jenis produksi' : 'Jenis produksi baru'} onClose={onClose}>
       <FormErrorsProvider value={errors.ctx}>
@@ -170,14 +163,54 @@ function TypeEditor({ data, type, onClose }: { data: AppData; type?: ProductionT
             <SelectField label="Tenaga kerja default" value={t.defaultLaborMode} onChange={(defaultLaborMode) => setT({ ...t, defaultLaborMode })} options={[{ value: 'hourly', label: 'Jam × tarif' }, { value: 'perUnit', label: 'Upah per unit' }]} />
             <TextField label="Nama satuan hasil" value={t.unitLabel} onChange={(unitLabel) => setT({ ...t, unitLabel })} maxLength={20} placeholder="pcs / porsi / job" />
           </div>
-          <div className="grid-2 mt">
+          <div className="grid-2 mt" style={{ alignItems: 'start' }}>
             {type && !type.builtin ? (
-              <button className="btn btn-danger" disabled={used > 0} onClick={async () => { if (await confirm({ title: 'Hapus jenis produksi?', message: t.name, danger: true, confirmLabel: 'Hapus' })) { await db.productionTypes.delete(type.id); onClose(); } }}>{used ? `Dipakai ${used}` : 'Hapus'}</button>
-            ) : <button className="btn btn-ghost" onClick={onClose}>Batal</button>}
-            <button className="btn btn-primary" disabled={!ok} onClick={async () => { await db.productionTypes.put({ ...t, name: t.name.trim(), id: t.id || newId() }); onClose(); }}>Simpan</button>
+              <button className="btn btn-danger" disabled={used > 0 || save.saving} onClick={async () => { if (await confirm({ title: 'Hapus jenis produksi?', message: t.name, danger: true, confirmLabel: 'Hapus' })) await save.run(async () => { await db.productionTypes.delete(type.id); onClose(); }); }}>{used ? `Dipakai ${used}` : 'Hapus'}</button>
+            ) : <button className="btn btn-ghost" onClick={onClose} disabled={save.saving}>Batal</button>}
+            <SaveButton onClick={() => { if (!reason) void save.run(async () => { await db.productionTypes.put({ ...t, name: t.name.trim(), id: t.id || newId() }); onClose(); }); }} saving={save.saving} disabledReason={reason} error={save.error} />
           </div>
         </div>
       </FormErrorsProvider>
     </Dialog>
+  );
+}
+
+/** Baris overhead: isi kolom disimpan di state lokal, jadi ketikan tidak menunggu IndexedDB (tidak ada huruf hilang). */
+function OverheadRow({ o, isNew, onChange, onDelete }: { o: Overhead; isNew: boolean; onChange: (p: Partial<Overhead>) => void; onDelete: () => void }) {
+  const [name, setName] = useState(o.name);
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={ref} className="row" style={{ alignItems: 'flex-end' }} data-overhead-id={o.id}>
+      <div className="grow"><TextField label="Nama" value={name} onChange={(v) => { setName(v); onChange({ name: v }); }} maxLength={80} autoFocus={isNew} placeholder="mis. Sewa tempat" /></div>
+      <div style={{ width: '42%' }}><NumberField label="Per bulan" prefix="Rp" value={o.monthlyRp} onChange={(monthlyRp) => onChange({ monthlyRp })} allowEmpty /></div>
+      <button className="icon-btn" onClick={onDelete} aria-label={`Hapus ${name || 'overhead'}`} style={{ marginBottom: 3 }}><Trash2 size={18} /></button>
+    </div>
+  );
+}
+
+/** Channel: yang baru ditambahkan langsung terbuka dan kolom namanya difokus. */
+function ChannelRow({ c, isNew, onChange, onDelete }: { c: Channel; isNew: boolean; onChange: (p: Partial<Channel>) => void; onDelete: () => void }) {
+  const [name, setName] = useState(c.name);
+  return (
+    <details className="card flat" open={isNew || undefined} data-channel-id={c.id}>
+      <summary className="row between" style={{ cursor: 'pointer', minHeight: 44 }}>
+        <b>{name || 'Channel tanpa nama'}</b>
+        <span className="small muted">{c.enabled ? `fee ${(c.feeBp / 100).toLocaleString('id-ID')}%` : 'nonaktif'}</span>
+      </summary>
+      <div className="stack mt">
+        <Toggle label="Aktif" checked={c.enabled} onChange={(enabled) => onChange({ enabled })} />
+        <TextField label="Nama channel" value={name} onChange={(v) => { setName(v); onChange({ name: v }); }} maxLength={60} autoFocus={isNew} />
+        <div className="grid-3">
+          <NumberField label="Fee/komisi" kind="percent" suffix="%" value={c.feeBp} onChange={(feeBp) => onChange({ feeBp })} allowEmpty />
+          <NumberField label="Voucher/promo" kind="percent" suffix="%" value={c.voucherBp} onChange={(voucherBp) => onChange({ voucherBp })} allowEmpty />
+          <NumberField label="Diskon" kind="percent" suffix="%" value={c.discountBp} onChange={(discountBp) => onChange({ discountBp })} allowEmpty />
+        </div>
+        <div className="grid-2">
+          <NumberField label="Biaya layanan / order" prefix="Rp" value={c.serviceFeeRp} onChange={(serviceFeeRp) => onChange({ serviceFeeRp })} allowEmpty />
+          <NumberField label="Ongkir ditanggung / order" prefix="Rp" value={c.shippingSubsidyRp} onChange={(shippingSubsidyRp) => onChange({ shippingSubsidyRp })} allowEmpty />
+        </div>
+        <button className="btn btn-danger btn-sm" onClick={onDelete}><Trash2 size={16} /> Hapus channel</button>
+      </div>
+    </details>
   );
 }

@@ -1,7 +1,7 @@
 {
  "app": "hargapas",
  "schemaVersion": 1,
- "exportedAt": "2026-12-20T14:50:16.032Z",
+ "exportedAt": "2026-12-20T15:49:10.034Z",
  "data": {
   "settings": [
    {
@@ -20,7 +20,7 @@
     "defaultRounding": "r500",
     "lastBackupAt": null,
     "onboardingDone": true,
-    "createdAt": 1797778213432
+    "createdAt": 1797781747499
    }
   ],
   "productionTypes": [
@@ -155,9 +155,9 @@
      "grosirMinQty": 12
     },
     "notes": "",
-    "id": "f8d8d4a0-6475-4e07-84a0-d1b4aaf9333d",
-    "createdAt": 1797778214097,
-    "updatedAt": 1797778214528
+    "id": "465b782c-f11c-4f3c-aa12-eee08f595545",
+    "createdAt": 1797781748134,
+    "updatedAt": 1797781748546
    }
   ],
   "overheads": [],

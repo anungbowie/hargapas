@@ -68,7 +68,7 @@ const productSchema = z.object({
   createdAt: ts, updatedAt: ts,
 });
 
-const overheadSchema = z.object({ id, name: str(80), monthlyRp: rp, isSample: z.boolean().optional() });
+const overheadSchema = z.object({ id, name: str(80), monthlyRp: rp, isSample: z.boolean().optional(), createdAt: z.number().int().nonnegative().optional() });
 const channelSchema = z.object({
   id, name: str(60), feeBp: bp, voucherBp: bp, discountBp: bp, serviceFeeRp: rp, shippingSubsidyRp: rp, enabled: z.boolean(), order: z.number().int(),
 });

@@ -53,6 +53,15 @@ App memeriksa versi baru otomatis saat dibuka (perlu internet). Kalau ada, muncu
 
 Data contoh (1 produk per jenis produksi) bisa dihapus sekali klik di **Pengaturan → Data contoh**.
 
+### Tombol Simpan: arti tampilannya
+
+- **Aktif** (warna penuh): ketuk untuk menyimpan.
+- **Menyimpan…** dengan ikon berputar: sedang menyimpan; tunggu sebentar, ketukan kedua diabaikan supaya data tidak dobel.
+- **Pudar**: belum bisa disimpan, dan **alasannya selalu tertulis tepat di bawah tombol** (mis. "Isi nama bahan dulu.").
+- **Kotak merah di bawah tombol**: penyimpanan gagal (mis. memori HP penuh, atau koneksi penyimpanan terputus setelah app lama di latar belakang). Isian tidak hilang dan tombol aktif lagi, jadi tinggal ketuk **Simpan** sekali lagi. App otomatis mencoba menyambung ulang satu kali.
+
+Menambah bahan dari dalam form produk (tombol **Bahan baru**) langsung memasukkan bahan itu ke resep; tinggal isi jumlah pakainya.
+
 ### Cara mengetik angka
 - Rupiah: `12500` atau `12.500` (titik = pemisah ribuan).
 - Desimal (jumlah pakai, jam, persen): pakai **koma**, mis. `1,25` meter atau `0,5` jam. Satu titik juga dibaca desimal (`0.25` = 0,25) karena keyboard iPhone kadang hanya punya titik.
@@ -125,6 +134,8 @@ npm run preview   # http://localhost:4173/hargapas/
 # uji di browser (butuh Playwright + Chromium, server preview menyala):
 node e2e/smoke.cjs   # alur utama
 node e2e/ios.cjs     # banner Safari iPhone, onboarding, pindah data Safari → layar utama
+node e2e/bahan-berulang.cjs  # Android: 5+5 bahan berturut-turut (sheet & tab Bahan), keyboard terbuka, gagal simpan, reload
+node e2e/form-berulang.cjs   # Android: overhead, channel, jenis produksi, produk/tier, edit bahan 3x berturut-turut
 ```
 
 - Deteksi iPhone/iPad dan mode layar utama ada di `src/pwa/platform.ts` (fungsi murni, diuji dengan user agent nyata di `src/pwa/__tests__/platform.test.ts`). iPadOS terdeteksi walau mengaku Mac (lewat layar sentuh); mode layar utama dari `navigator.standalone` atau `display-mode: standalone`.

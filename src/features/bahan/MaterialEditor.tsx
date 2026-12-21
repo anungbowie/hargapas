@@ -7,7 +7,7 @@ import { db } from '../../data/db';
 import { deleteMaterial, saveMaterial, type AffectedProduct } from '../../data/repo';
 import { formatBp, formatRp } from '../../domain/format';
 import { UNIT_LABEL, UNITS, type Unit } from '../../domain/units';
-import { Dialog, FormErrorsProvider, Notice, NumberField, Screen, SelectField, TextField, useConfirm, useFormErrors, useToast } from '../../ui/kit';
+import { Dialog, FormErrorsProvider, Notice, NumberField, SaveButton, Screen, SelectField, TextField, useConfirm, useFormErrors, useSaveAction, useToast } from '../../ui/kit';
 import { back, go } from '../../hooks/route';
 
 export function MaterialEditor({ data, material }: { data: AppData; material?: Material }) {
@@ -20,24 +20,30 @@ export function MaterialEditor({ data, material }: { data: AppData; material?: M
   const toast = useToast();
   const history = useLiveQuery(async (): Promise<PriceHistory[]> => (material ? (await db.priceHistory.where('materialId').equals(material.id).sortBy('changedAt')).reverse() : []), [material?.id]);
   const usedBy = material ? data.products.filter((p) => p.recipe.some((r) => r.materialId === material.id)) : [];
-  const ok = name.trim() !== '' && errors.count === 0;
+  const save = useSaveAction();
+  const reason = name.trim() === '' ? 'Isi nama bahan dulu.' : errors.count > 0 ? 'Perbaiki kolom yang bertanda merah.' : null;
+  const ok = reason === null;
   const unitChangedWhileUsed = material && usedBy.length > 0 && unit !== material.unit;
 
   const onSave = async () => {
     if (!ok) return;
     if (unitChangedWhileUsed && !(await confirm({ title: 'Ganti satuan?', message: 'Bahan ini dipakai di resep. Pastikan satuan pakai di resep masih sejenis (mis. kg ↔ gram).', confirmLabel: 'Tetap ganti' }))) return;
-    const res = await saveMaterial({ id: material?.id, name: name.trim(), unit, pricePerUnit: price });
-    toast(material ? 'Bahan diperbarui' : 'Bahan ditambahkan');
-    if (res.affected.length) setAffected(res.affected);
-    else back('bahan');
+    await save.run(async () => {
+      const res = await saveMaterial({ id: material?.id, name: name.trim(), unit, pricePerUnit: price });
+      toast(material ? 'Bahan diperbarui' : 'Bahan ditambahkan');
+      if (res.affected.length) setAffected(res.affected);
+      else back('bahan');
+    });
   };
   const onDelete = async () => {
     if (!material) return;
     if (!(await confirm({ title: 'Hapus bahan?', message: `"${material.name}" dan riwayat harganya akan dihapus.`, confirmLabel: 'Hapus', danger: true }))) return;
-    const r = await deleteMaterial(material.id);
-    if (!r.ok) { toast(`Masih dipakai: ${r.usedBy.slice(0, 2).join(', ')}`); return; }
-    toast('Bahan dihapus');
-    back('bahan');
+    await save.run(async () => {
+      const r = await deleteMaterial(material.id);
+      if (!r.ok) { toast(`Masih dipakai: ${r.usedBy.slice(0, 2).join(', ')}`, 'error'); return; }
+      toast('Bahan dihapus');
+      back('bahan');
+    });
   };
 
   return (
@@ -53,7 +59,7 @@ export function MaterialEditor({ data, material }: { data: AppData; material?: M
             {material && price !== material.pricePerUnit && usedBy.length > 0 && (
               <Notice kind="info">Harga baru akan langsung mengubah HPP {usedBy.length} produk. Produk yang margin-nya jadi di bawah batas akan ditandai.</Notice>
             )}
-            <button className="btn btn-primary btn-block" disabled={!ok} onClick={onSave}>Simpan bahan</button>
+            <SaveButton block label="Simpan bahan" onClick={() => void onSave()} saving={save.saving} disabledReason={reason} error={save.error} />
           </div>
 
           {material && (

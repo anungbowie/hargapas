@@ -378,3 +378,13 @@ ol.howto li::marker { font-weight: 800; color: var(--primary); }
 .onboard-steps li::marker { font-weight: 800; color: var(--lime); }
 .onboard-title { font-size: 1.7rem; font-weight: 800; text-align: center; letter-spacing: -0.02em; margin: 0; }
 .link-btn { background: none; border: 0; padding: 10px 0; margin: -10px 0; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; min-height: 44px; }
+
+/* ===== Tombol Simpan: status jelas ===== */
+.save-wrap { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.save-msg { font-size: 0.82rem; font-weight: 600; color: var(--muted, #6b6680); line-height: 1.35; }
+.save-msg.error { color: var(--rugi); background: var(--rugi-bg); padding: 8px 10px; border-radius: 10px; }
+.btn[data-state="saving"] { opacity: 0.85; cursor: progress; }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.5s; } }
+.toast-error { background: var(--rugi); color: #fff; }

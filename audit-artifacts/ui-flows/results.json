@@ -2,7 +2,7 @@
  {
   "name": "Onboarding 3 layar -> mulai dari kosong",
   "ok": true,
-  "info": "707 ms"
+  "info": "671 ms"
  },
  {
   "name": "4 bahan tampil di tab Bahan",
@@ -242,6 +242,6 @@
  {
   "name": "PDF: semua 5 channel tercetak di tiap kartu",
   "ok": true,
-  "info": "halaman 3, baris channel Grosir: 0, Offline: 3"
+  "info": "halaman 3, baris channel Grosir: 3, Offline: 3"
  }
 ]

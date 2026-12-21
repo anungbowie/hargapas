@@ -45,15 +45,16 @@ export async function deleteSampleData(database = db): Promise<{ products: numbe
   });
 }
 
-export async function saveMaterial(input: Omit<Material, 'id' | 'updatedAt'> & { id?: string }, database = db): Promise<{ id: string; affected: AffectedProduct[] }> {
+export async function saveMaterial(input: Omit<Material, 'id' | 'updatedAt'> & { id?: string }, database = db): Promise<{ id: string; material: Material; affected: AffectedProduct[] }> {
   const now = Date.now();
   const id = input.id ?? newId();
+  const material: Material = { ...input, id, updatedAt: now, isSample: undefined };
   let affected: AffectedProduct[] = [];
   await database.transaction('rw', database.tables, async () => {
     const prev = input.id ? await database.materials.get(input.id) : undefined;
     const before = prev ? await snapshotUsing(id, database) : null;
     // Data contoh yang sudah diedit user jadi milik user (tidak ikut terhapus saat "hapus data contoh").
-    await database.materials.put({ ...input, id, updatedAt: now, isSample: undefined });
+    await database.materials.put(material);
     if (!prev || prev.pricePerUnit !== input.pricePerUnit || prev.unit !== input.unit) {
       await database.priceHistory.add({ materialId: id, price: input.pricePerUnit, unit: input.unit, changedAt: now });
     }
@@ -65,7 +66,7 @@ export async function saveMaterial(input: Omit<Material, 'id' | 'updatedAt'> & {
       }).map((a) => ({ ...a, oldHpp: before.find((x) => x.id === a.id)!.hpp }));
     }
   });
-  return { id, affected };
+  return { id, material, affected };
 }
 
 export interface AffectedProduct {
