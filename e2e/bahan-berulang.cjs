@@ -95,9 +95,9 @@ const TAB = [['Tepung terigu', 'kg', '12.000'], ['Gula pasir', 'kg', '17.500'], 
   await d.getByLabel('Nama bahan').fill('Bawang putih');
   await p.evaluate(() => { window.__trace = []; const o = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function (v, ...a) { if (this.name === 'materials') window.__trace.push(['put', v && v.name, Math.round(performance.now())]); return o.call(this, v, ...a); }; });
   const b2 = d.getByRole('button', { name: 'Simpan', exact: true });
-  // tunggu tombol benar-benar aktif (registri error kolom diperbarui satu render setelah ketik)
-  await p.waitForFunction(() => document.querySelector('.dialog [data-state]')?.getAttribute('data-state') === 'ready');
-  await b2.evaluate((b) => { b.click(); b.click(); });
+  // Tanpa menunggu: tombol harus sudah aktif tepat setelah mengetik (tidak ada kedipan nonaktif).
+  const st = await b2.evaluate((b) => { const s0 = b.getAttribute('data-state'); b.click(); b.click(); return s0; });
+  check('Tombol Simpan langsung aktif tepat setelah nama diketik', st === 'ready', `state=${st}`);
   await p.waitForTimeout(500);
   const bp = (await dbAll('materials')).filter((m) => m.name === 'Bawang putih');
   check('Tap ganda: hanya 1 "Bawang putih" tersimpan', bp.length === 1, JSON.stringify(bp.map((m) => [m.id.slice(0, 8), m.updatedAt])) + ' ' + JSON.stringify(await p.evaluate(() => window.__trace || [])));
@@ -114,6 +114,23 @@ const TAB = [['Tepung terigu', 'kg', '12.000'], ['Gula pasir', 'kg', '17.500'], 
   // ===== Jalur 2: tab Bahan, 5x berturut-turut tanpa reload =====
   await p.goto(APP + '#/bahan');
   await p.waitForTimeout(400);
+
+  // Status tombol dibaca dalam tugas JS yang SAMA dengan ketikan: kalau status
+  // error baru terdaftar sesudah layar digambar, tombol masih "invalid" di sini
+  // dan ketukan cepat di HP diabaikan tanpa pesan.
+  await p.getByRole('button', { name: 'Tambah bahan' }).tap();
+  await p.getByLabel('Nama bahan').waitFor();
+  const sync = await p.evaluate(() => {
+    const inp = document.querySelector('input[type=text]');
+    const btn = [...document.querySelectorAll('button')].find((x) => x.textContent.includes('Simpan bahan'));
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(inp, 'Uji ketik');
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    return btn.getAttribute('data-state');
+  });
+  check('Tombol Simpan aktif seketika (tugas JS yang sama dengan ketikan)', sync === 'ready', `state=${sync}`);
+  await p.goto(APP + '#/bahan');
+  await p.waitForTimeout(300);
+
   for (const [i, [nm, unit, price]] of TAB.entries()) {
     const kb = i % 2 === 0; // bahan ke-1, 3, 5 dengan keyboard terbuka
     await p.getByRole('button', { name: 'Tambah bahan' }).tap();

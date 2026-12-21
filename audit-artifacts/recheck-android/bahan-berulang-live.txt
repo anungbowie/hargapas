@@ -1,0 +1,64 @@
+PASS Sheet #1: dibuka bersih (nama kosong, kg, 0, tanpa error lama) {"nama":"","satuan":"kg","harga":"0","error":0}
+PASS Sheet #1: Simpan nonaktif DENGAN alasan tertulis saat nama kosong 
+PASS Sheet #1: Simpan aktif setelah diisi 
+PASS Sheet #1: status "menyimpan" tampil saat proses ["saving"]
+PASS Sheet #1: sheet tertutup setelah simpan 
+PASS Sheet #1: "Kulit lumpia" otomatis masuk baris resep (total 1) ["Kulit lumpia"]
+PASS Sheet #1: tidak ada baris "Bahan sudah dihapus" 
+PASS Sheet #2: dibuka bersih (nama kosong, kg, 0, tanpa error lama) {"nama":"","satuan":"kg","harga":"0","error":0}
+PASS Sheet #2: Simpan nonaktif DENGAN alasan tertulis saat nama kosong 
+PASS Sheet #2: Simpan aktif setelah diisi (keyboard terbuka) 
+PASS Sheet #2: tombol Simpan terlihat di atas keyboard y=372
+PASS Sheet #2: status "menyimpan" tampil saat proses ["saving"]
+PASS Sheet #2: sheet tertutup setelah simpan 
+PASS Sheet #2: "Keju" otomatis masuk baris resep (total 2) ["Kulit lumpia","Keju"]
+PASS Sheet #2: tidak ada baris "Bahan sudah dihapus" 
+PASS Sheet #3: dibuka bersih (nama kosong, kg, 0, tanpa error lama) {"nama":"","satuan":"kg","harga":"0","error":0}
+PASS Sheet #3: Simpan nonaktif DENGAN alasan tertulis saat nama kosong 
+PASS Sheet #3: Simpan aktif setelah diisi 
+PASS Sheet #3: status "menyimpan" tampil saat proses ["saving"]
+PASS Sheet #3: sheet tertutup setelah simpan 
+PASS Sheet #3: "Telur" otomatis masuk baris resep (total 3) ["Kulit lumpia","Keju","Telur"]
+PASS Sheet #3: tidak ada baris "Bahan sudah dihapus" 
+PASS Sheet #4: dibuka bersih (nama kosong, kg, 0, tanpa error lama) {"nama":"","satuan":"kg","harga":"0","error":0}
+PASS Sheet #4: Simpan nonaktif DENGAN alasan tertulis saat nama kosong 
+PASS Sheet #4: Simpan aktif setelah diisi (keyboard terbuka) 
+PASS Sheet #4: tombol Simpan terlihat di atas keyboard y=372
+PASS Sheet #4: status "menyimpan" tampil saat proses ["saving"]
+PASS Sheet #4: sheet tertutup setelah simpan 
+PASS Sheet #4: "Minyak goreng" otomatis masuk baris resep (total 4) ["Kulit lumpia","Keju","Telur","Minyak goreng"]
+PASS Sheet #4: tidak ada baris "Bahan sudah dihapus" 
+PASS Sheet #5: dibuka bersih (nama kosong, kg, 0, tanpa error lama) {"nama":"","satuan":"kg","harga":"0","error":0}
+PASS Sheet #5: Simpan nonaktif DENGAN alasan tertulis saat nama kosong 
+PASS Sheet #5: Simpan aktif setelah diisi 
+PASS Sheet #5: status "menyimpan" tampil saat proses ["saving"]
+PASS Sheet #5: sheet tertutup setelah simpan 
+PASS Sheet #5: "Daun bawang" otomatis masuk baris resep (total 5) ["Kulit lumpia","Keju","Telur","Minyak goreng","Daun bawang"]
+PASS Sheet #5: tidak ada baris "Bahan sudah dihapus" 
+PASS Gagal simpan: pesan error terlihat di sheet Penyimpanan HP penuh. Hapus foto/video atau aplikasi yang tidak dipakai, lalu coba Simpan lagi.
+PASS Gagal simpan: sheet tetap terbuka, isian tidak hilang 
+PASS Gagal simpan: tombol Simpan kembali aktif (flag menyimpan di-reset) 
+PASS Coba lagi setelah gagal: tersimpan dan masuk resep 
+PASS Tap ganda: hanya 1 "Bawang putih" tersimpan [["24ec4a9f",1797825695820]] [["put","Bawang putih",9230]]
+PASS Produk tersimpan dengan 5 baris resep dari sheet 5 baris
+PASS Tab Bahan #1: form dibuka bersih 
+PASS Tab Bahan #1: Simpan aktif & terjangkau (keyboard terbuka) y=299 layar=440
+PASS Tab Bahan #1: kembali ke daftar, "Tepung terigu" ada 
+PASS Tab Bahan #2: form dibuka bersih 
+PASS Tab Bahan #2: Simpan aktif & terjangkau y=299 layar=800
+PASS Tab Bahan #2: kembali ke daftar, "Gula pasir" ada 
+PASS Tab Bahan #3: form dibuka bersih 
+PASS Tab Bahan #3: Simpan aktif & terjangkau (keyboard terbuka) y=299 layar=440
+PASS Tab Bahan #3: kembali ke daftar, "Susu cair" ada 
+PASS Tab Bahan #4: form dibuka bersih 
+PASS Tab Bahan #4: Simpan aktif & terjangkau y=299 layar=800
+PASS Tab Bahan #4: kembali ke daftar, "Mentega" ada 
+PASS Tab Bahan #5: form dibuka bersih 
+PASS Tab Bahan #5: Simpan aktif & terjangkau (keyboard terbuka) y=299 layar=440
+PASS Tab Bahan #5: kembali ke daftar, "Plastik kemasan" ada 
+PASS Setelah reload: 12 bahan ada di daftar Bahan 12 bahan
+PASS Setelah reload: semua 12 bahan ada di dropdown resep 12 opsi
+PASS Setelah reload: resep produk masih 5 bahan yang benar ["Kulit lumpia","Keju","Telur","Minyak goreng","Daun bawang"]
+PASS Tidak ada error JS tak tertangani []
+
+62/62 lulus

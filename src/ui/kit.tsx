@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AlertTriangle, ArrowLeft, CheckCircle2, Info, Loader2, XCircle } from 'lucide-react';
 import { friendlyError, withDbRetry } from '../data/errors';
 import { parseDecimal, parsePercent, parseRupiah } from '../domain/validate';
@@ -40,7 +40,8 @@ export function TextField({ label, value, onChange, placeholder, hint, maxLength
   const id = useId();
   const errCtx = useContext(FormErrorsContext);
   const empty = required && value.trim() === '';
-  useEffect(() => { errCtx?.set(id, !!empty); return () => errCtx?.set(id, false); }, [empty, id, errCtx]);
+  // useLayoutEffect: status error terdaftar sebelum layar digambar, jadi tombol Simpan tidak "berkedip" nonaktif setelah mengetik.
+  useLayoutEffect(() => { errCtx?.set(id, !!empty); return () => errCtx?.set(id, false); }, [empty, id, errCtx]);
   return (
     <Field label={label} hint={hint} error={empty ? 'Wajib diisi' : null} htmlFor={id}>
       <div className={`input-wrap ${empty ? 'invalid' : ''}`}>
@@ -80,8 +81,8 @@ export function NumberField({ label, value, onChange, kind = 'rupiah', prefix, s
   useEffect(() => {
     if (!focused.current) setText(display(kind, value));
   }, [value, kind]);
-  useEffect(() => { errCtx?.set(id, !!error); }, [error, id, errCtx]);
-  useEffect(() => () => errCtx?.set(id, false), [id, errCtx]);
+  useLayoutEffect(() => { errCtx?.set(id, !!error); }, [error, id, errCtx]);
+  useLayoutEffect(() => () => errCtx?.set(id, false), [id, errCtx]);
 
   const parse = (t: string) => {
     if (kind === 'rupiah') return parseRupiah(t, { allowEmpty });

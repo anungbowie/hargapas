@@ -1,0 +1,30 @@
+PASS Safari: onboarding punya 4 titik langkah (ada langkah pasang) 
+PASS Safari: "Lewati" berhenti di langkah pasang, bukan langsung isi data 
+PASS Safari: langkah pasang berisi Bagikan → Tambah ke Layar Utama → buka dari ikon ["Ketuk Bagikan  di bawah layar Safari.","Pilih Tambah ke Layar Utama, lalu Tambah.","Tutup Safari, buka HargaPas dari ikon di layar utama. Lanjutkan perkenalan di sana."]
+PASS Safari: langkah data contoh muncul SETELAH langkah pasang 
+PASS Safari: tidak ada tombol "Pindahkan ke sini" (itu hanya untuk app layar utama) 
+PASS Safari: banner peringatan tampil 
+PASS Safari: teks banner persis Untuk iPhone: ketuk Bagikan > Tambah ke Layar Utama DULU, baru isi data. Data di Safari dan di ikon layar utama tersimpan terpisah.
+PASS Safari: banner di paling atas (di atas header) banner y=0, header y=234.125
+PASS Safari: banner tidak melebar keluar layar 390 px {"x":16,"y":0,"width":358,"height":222.125}
+PASS Safari: produk tersimpan di Safari 
+PASS Cara pakai: panduan "Pindahkan data dari Safari" 3 langkah ["Di Safari: buka HargaPas → menu ⋮ → Backup & pulihkan → Backup & bagikan → pilih Simpan ke File (atau kirim ke WhatsApp/chat diri sendiri).","Pasang & buka app: di Safari ketuk Bagikan → Tambah ke Layar Utama (kalau belum), lalu buka HargaPas dari ikon di layar utama.","Di app layar utama: menu ⋮ → Backup & pulihkan → Pilih file backup → pilih file dari langkah 1 → Ya, timpa. Selesai, datanya pindah."]
+PASS Cara pakai: tombol banner menggulir ke panduan, judul tidak tertutup header judul y=101, header bawah=65
+PASS Cara pakai (Safari): penanda "Kamu sekarang di Safari" 
+PASS Backup (Safari): pengingat pindah data tampil 
+PASS Backup (Safari): file berisi produk dari Safari 
+PASS Banner bisa disembunyikan 
+PASS Banner tetap tersembunyi saat reload di tab yang sama 
+PASS Banner muncul lagi di tab baru 
+PASS Layar utama: onboarding 3 langkah (tanpa langkah pasang) 
+PASS Layar utama: langsung ke langkah data 
+PASS Layar utama: penyimpanan terpisah, produk Safari TIDAK ada 
+PASS Layar utama: "Pindahkan ke sini" membuka panduan pindah 
+PASS Layar utama: banner Safari TIDAK tampil 
+PASS Layar utama: setelah Pulihkan, produk dari Safari ada 
+PASS Layar utama: halaman Backup tanpa pengingat Safari 
+PASS Android: onboarding 3 langkah 
+PASS Android: banner iPhone tidak tampil 
+PASS Tidak ada error JS 
+
+28/28 lulus

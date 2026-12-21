@@ -205,14 +205,24 @@
   "info": ""
  },
  {
+  "name": "Tombol Simpan langsung aktif tepat setelah nama diketik",
+  "ok": true,
+  "info": "state=ready"
+ },
+ {
   "name": "Tap ganda: hanya 1 \"Bawang putih\" tersimpan",
   "ok": true,
-  "info": "[[\"a5a8c366\",1797782356895]] [[\"put\",\"Bawang putih\",8886]]"
+  "info": "[[\"600d0639\",1797826514921]] [[\"put\",\"Bawang putih\",8745]]"
  },
  {
   "name": "Produk tersimpan dengan 5 baris resep dari sheet",
   "ok": true,
   "info": "5 baris"
+ },
+ {
+  "name": "Tombol Simpan aktif seketika (tugas JS yang sama dengan ketikan)",
+  "ok": true,
+  "info": "state=ready"
  },
  {
   "name": "Tab Bahan #1: form dibuka bersih",

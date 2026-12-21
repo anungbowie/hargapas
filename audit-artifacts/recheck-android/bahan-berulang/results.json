@@ -1,0 +1,312 @@
+[
+ {
+  "name": "Sheet #1: dibuka bersih (nama kosong, kg, 0, tanpa error lama)",
+  "ok": true,
+  "info": "{\"nama\":\"\",\"satuan\":\"kg\",\"harga\":\"0\",\"error\":0}"
+ },
+ {
+  "name": "Sheet #1: Simpan nonaktif DENGAN alasan tertulis saat nama kosong",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #1: Simpan aktif setelah diisi",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #1: status \"menyimpan\" tampil saat proses",
+  "ok": true,
+  "info": "[\"saving\"]"
+ },
+ {
+  "name": "Sheet #1: sheet tertutup setelah simpan",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #1: \"Kulit lumpia\" otomatis masuk baris resep (total 1)",
+  "ok": true,
+  "info": "[\"Kulit lumpia\"]"
+ },
+ {
+  "name": "Sheet #1: tidak ada baris \"Bahan sudah dihapus\"",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #2: dibuka bersih (nama kosong, kg, 0, tanpa error lama)",
+  "ok": true,
+  "info": "{\"nama\":\"\",\"satuan\":\"kg\",\"harga\":\"0\",\"error\":0}"
+ },
+ {
+  "name": "Sheet #2: Simpan nonaktif DENGAN alasan tertulis saat nama kosong",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #2: Simpan aktif setelah diisi (keyboard terbuka)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #2: tombol Simpan terlihat di atas keyboard",
+  "ok": true,
+  "info": "y=372"
+ },
+ {
+  "name": "Sheet #2: status \"menyimpan\" tampil saat proses",
+  "ok": true,
+  "info": "[\"saving\"]"
+ },
+ {
+  "name": "Sheet #2: sheet tertutup setelah simpan",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #2: \"Keju\" otomatis masuk baris resep (total 2)",
+  "ok": true,
+  "info": "[\"Kulit lumpia\",\"Keju\"]"
+ },
+ {
+  "name": "Sheet #2: tidak ada baris \"Bahan sudah dihapus\"",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #3: dibuka bersih (nama kosong, kg, 0, tanpa error lama)",
+  "ok": true,
+  "info": "{\"nama\":\"\",\"satuan\":\"kg\",\"harga\":\"0\",\"error\":0}"
+ },
+ {
+  "name": "Sheet #3: Simpan nonaktif DENGAN alasan tertulis saat nama kosong",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #3: Simpan aktif setelah diisi",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #3: status \"menyimpan\" tampil saat proses",
+  "ok": true,
+  "info": "[\"saving\"]"
+ },
+ {
+  "name": "Sheet #3: sheet tertutup setelah simpan",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #3: \"Telur\" otomatis masuk baris resep (total 3)",
+  "ok": true,
+  "info": "[\"Kulit lumpia\",\"Keju\",\"Telur\"]"
+ },
+ {
+  "name": "Sheet #3: tidak ada baris \"Bahan sudah dihapus\"",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #4: dibuka bersih (nama kosong, kg, 0, tanpa error lama)",
+  "ok": true,
+  "info": "{\"nama\":\"\",\"satuan\":\"kg\",\"harga\":\"0\",\"error\":0}"
+ },
+ {
+  "name": "Sheet #4: Simpan nonaktif DENGAN alasan tertulis saat nama kosong",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #4: Simpan aktif setelah diisi (keyboard terbuka)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #4: tombol Simpan terlihat di atas keyboard",
+  "ok": true,
+  "info": "y=372"
+ },
+ {
+  "name": "Sheet #4: status \"menyimpan\" tampil saat proses",
+  "ok": true,
+  "info": "[\"saving\"]"
+ },
+ {
+  "name": "Sheet #4: sheet tertutup setelah simpan",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #4: \"Minyak goreng\" otomatis masuk baris resep (total 4)",
+  "ok": true,
+  "info": "[\"Kulit lumpia\",\"Keju\",\"Telur\",\"Minyak goreng\"]"
+ },
+ {
+  "name": "Sheet #4: tidak ada baris \"Bahan sudah dihapus\"",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #5: dibuka bersih (nama kosong, kg, 0, tanpa error lama)",
+  "ok": true,
+  "info": "{\"nama\":\"\",\"satuan\":\"kg\",\"harga\":\"0\",\"error\":0}"
+ },
+ {
+  "name": "Sheet #5: Simpan nonaktif DENGAN alasan tertulis saat nama kosong",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #5: Simpan aktif setelah diisi",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #5: status \"menyimpan\" tampil saat proses",
+  "ok": true,
+  "info": "[\"saving\"]"
+ },
+ {
+  "name": "Sheet #5: sheet tertutup setelah simpan",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Sheet #5: \"Daun bawang\" otomatis masuk baris resep (total 5)",
+  "ok": true,
+  "info": "[\"Kulit lumpia\",\"Keju\",\"Telur\",\"Minyak goreng\",\"Daun bawang\"]"
+ },
+ {
+  "name": "Sheet #5: tidak ada baris \"Bahan sudah dihapus\"",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Gagal simpan: pesan error terlihat di sheet",
+  "ok": true,
+  "info": "Penyimpanan HP penuh. Hapus foto/video atau aplikasi yang tidak dipakai, lalu coba Simpan lagi."
+ },
+ {
+  "name": "Gagal simpan: sheet tetap terbuka, isian tidak hilang",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Gagal simpan: tombol Simpan kembali aktif (flag menyimpan di-reset)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Coba lagi setelah gagal: tersimpan dan masuk resep",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tap ganda: hanya 1 \"Bawang putih\" tersimpan",
+  "ok": true,
+  "info": "[[\"24ec4a9f\",1797825695820]] [[\"put\",\"Bawang putih\",9230]]"
+ },
+ {
+  "name": "Produk tersimpan dengan 5 baris resep dari sheet",
+  "ok": true,
+  "info": "5 baris"
+ },
+ {
+  "name": "Tab Bahan #1: form dibuka bersih",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tab Bahan #1: Simpan aktif & terjangkau (keyboard terbuka)",
+  "ok": true,
+  "info": "y=299 layar=440"
+ },
+ {
+  "name": "Tab Bahan #1: kembali ke daftar, \"Tepung terigu\" ada",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tab Bahan #2: form dibuka bersih",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tab Bahan #2: Simpan aktif & terjangkau",
+  "ok": true,
+  "info": "y=299 layar=800"
+ },
+ {
+  "name": "Tab Bahan #2: kembali ke daftar, \"Gula pasir\" ada",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tab Bahan #3: form dibuka bersih",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tab Bahan #3: Simpan aktif & terjangkau (keyboard terbuka)",
+  "ok": true,
+  "info": "y=299 layar=440"
+ },
+ {
+  "name": "Tab Bahan #3: kembali ke daftar, \"Susu cair\" ada",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tab Bahan #4: form dibuka bersih",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tab Bahan #4: Simpan aktif & terjangkau",
+  "ok": true,
+  "info": "y=299 layar=800"
+ },
+ {
+  "name": "Tab Bahan #4: kembali ke daftar, \"Mentega\" ada",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tab Bahan #5: form dibuka bersih",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Tab Bahan #5: Simpan aktif & terjangkau (keyboard terbuka)",
+  "ok": true,
+  "info": "y=299 layar=440"
+ },
+ {
+  "name": "Tab Bahan #5: kembali ke daftar, \"Plastik kemasan\" ada",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Setelah reload: 12 bahan ada di daftar Bahan",
+  "ok": true,
+  "info": "12 bahan"
+ },
+ {
+  "name": "Setelah reload: semua 12 bahan ada di dropdown resep",
+  "ok": true,
+  "info": "12 opsi"
+ },
+ {
+  "name": "Setelah reload: resep produk masih 5 bahan yang benar",
+  "ok": true,
+  "info": "[\"Kulit lumpia\",\"Keju\",\"Telur\",\"Minyak goreng\",\"Daun bawang\"]"
+ },
+ {
+  "name": "Tidak ada error JS tak tertangani",
+  "ok": true,
+  "info": "[]"
+ }
+]

@@ -1,0 +1,20 @@
+PASS Overhead #1: baris baru (kosong) muncul paling bawah [""]
+PASS Overhead #2: baris baru (kosong) muncul paling bawah ["Sewa tempat 1",""]
+PASS Overhead #3: baris baru (kosong) muncul paling bawah ["Sewa tempat 1","Sewa tempat 2",""]
+PASS Overhead: 3 baris baru tersimpan jumlah=3
+PASS Overhead: nama & nominal tepat (ketik cepat) [["Sewa tempat 3",350000],["Sewa tempat 1",150000],["Sewa tempat 2",250000]]
+PASS Channel #1: form channel baru langsung terbuka 
+PASS Channel #2: form channel baru langsung terbuka 
+PASS Channel #3: form channel baru langsung terbuka 
+PASS Channel: 3 channel baru tersimpan jumlah=3
+PASS Channel: nama & fee tepat (ketik cepat) [["Toko uji 1",100],["Toko uji 3",300],["Toko uji 2",200]]
+PASS Jenis produksi: Simpan nonaktif DENGAN alasan saat nama kosong 
+PASS Jenis produksi #1: sheet kosong saat dibuka, Simpan aktif, sheet tertutup awal="" disabled=false
+PASS Jenis produksi #2: sheet kosong saat dibuka, Simpan aktif, sheet tertutup awal="" disabled=false
+PASS Jenis produksi #3: sheet kosong saat dibuka, Simpan aktif, sheet tertutup awal="" disabled=false
+PASS Jenis produksi: 3 tersimpan 
+PASS Produk: 3 berturut-turut tersimpan, tier reseller sesuai [["Produk 3",1300],["Produk 1",1100],["Produk 2",1200]]
+PASS Tier: edit 3x berturut-turut, nilai terakhir tersimpan (22%) 
+PASS Edit bahan 3x: harga akhir Rp 4.000 dan 4 riwayat harga harga=4000 riwayat=4
+PASS Tidak ada error konsol []
+19/19 lulus

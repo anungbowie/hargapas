@@ -1,0 +1,18 @@
+PASS Mulai kosong: tidak ada produk contoh 
+PASS Tambah bahan tampil di daftar 
+PASS HPP real-time di bar bawah = Rp 2.100 Rp 2.100
+PASS Harga real-time = Rp 3.500 Rp 3.500
+PASS Input negatif ditolak 
+PASS Tombol simpan nonaktif saat ada error 
+PASS Detail produk terbuka setelah simpan 
+PASS Nama dengan HTML tampil sebagai teks (XSS aman) 
+PASS Teks WA berisi harga eceran "*Daftar Harga*\n_Update 21 Desember 2026_\n\n*Roti \"Uji\" & <b>tebal</b>*\n• Eceran: Rp 3.500\n• Reseller: Rp 2.800\n• Grosir ("
+PASS PDF kartu HPP terunduh kartu-hpp-roti-uji-b-tebal-b-20261221.pdf
+PASS Excel terunduh hargapas-20261221.xlsx
+PASS Backup berisi 1 produk & 1 bahan 
+PASS Data tetap ada setelah reload 
+PASS File backup rusak ditolak dengan pesan 
+PASS Round-trip backup: data identik 
+PASS App jalan offline setelah reload 
+PASS Tidak ada error JS 
+PASS Tidak ada request ke luar domain app 
